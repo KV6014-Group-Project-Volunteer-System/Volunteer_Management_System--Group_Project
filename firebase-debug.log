@@ -1,0 +1,19 @@
+[debug] [2025-10-21T18:55:39.788Z] ----------------------------------------------------------------------
+[debug] [2025-10-21T18:55:39.791Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Scott\Documents\Visual Studio Code\volunteer_management_system\node_modules\firebase-tools\lib\bin\firebase.js emulators:start
+[debug] [2025-10-21T18:55:39.791Z] CLI Version:   14.20.0
+[debug] [2025-10-21T18:55:39.791Z] Platform:      win32
+[debug] [2025-10-21T18:55:39.792Z] Node Version:  v25.0.0
+[debug] [2025-10-21T18:55:39.792Z] Time:          Tue Oct 21 2025 19:55:39 GMT+0100 (British Summer Time)
+[debug] [2025-10-21T18:55:39.792Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-10-21T18:55:40.067Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-21T18:55:40.068Z] > authorizing via signed-in user (scottberston@gmail.com)
+[info] i  emulators: Starting emulators: functions, hosting, extensions {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: functions, hosting, extensions"}}
+[debug] [2025-10-21T18:55:40.075Z] Checked if tokens are valid: false, expires at: 1761070779144
+[debug] [2025-10-21T18:55:40.075Z] Checked if tokens are valid: false, expires at: 1761070779144
+[debug] [2025-10-21T18:55:40.075Z] > refreshing access token with scopes: []
+[debug] [2025-10-21T18:55:40.079Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-10-21T18:55:40.079Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-10-21T18:55:40.304Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-10-21T18:55:40.304Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-10-21T18:55:40.313Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/volunteer-management-sys-36160 [none]

@@ -1,0 +1,4 @@
+# Firebase files
+.Firebase
+.firebaserc
+node_modules

@@ -1,7 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, OAuthProvider } from "firebase/auth";
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -25,3 +25,4 @@ const analytics = getAnalytics(app);
 // Setup Authentication providers. These could be set in an env file
 export const auth = getAuth(app);
 export const google_provider = new GoogleAuthProvider();
+export const apple_provider = new OAuthProvider("apple.com");

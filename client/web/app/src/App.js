@@ -1,11 +1,10 @@
-import logo from './logo.svg';
 import './App.css';
-import { Auth } from './components/auth';
+import { AuthenticateUser } from './components/authenticate_user';
 
 function App() {
   return (
     <div className="App">
-      <Auth/>
+      <AuthenticateUser/>
     </div>
   );
 }

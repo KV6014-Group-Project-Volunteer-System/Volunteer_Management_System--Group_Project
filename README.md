@@ -1,7 +1,28 @@
 # Pre-requisites
-Before being able to run the code within this repository, you are going to need to first download NodeJS provided you haven't got it installed already. Firebase requires NodeJS in order to create the development environment on your local machine. Plus, you're going to need NodeJS to install the dependencies for both the overall project and the frontend - as it is developed in React, which uses Javascript. (To the uninitiated, NodeJS is a package manager for Javascript.) 
+Before being able to run the code within this repository, you are going to need to first download NodeJS provided you haven't got it installed already. Firebase requires NodeJS in order to create the development environment on your local machine. Plus, you're going to need NodeJS anyways just to install the dependencies for both the overall project and the frontend - as it is developed in React, which uses Javascript. (To the uninitiated, NodeJS is a package manager for Javascript.) 
 
 Here is a Link to NodeJS: https://nodejs.org/en/download/current <br> <br>
 __Note: It shouldn't take too long to download, but it may require you to restart your computer.__
 
-# Begining
+# Folder Breakdown
+* Client: This is the folder that contains all the subfolders and files for the frontend of our system. You'll notice that the only thing inside it is the ```"web"``` folder. This is because the folder is designed to contain each separate frontend system that we could (but we're not going to) develop - like iOS, Android, etc - as they would all require different code. What we are, however, building is the webpage. This is what is represented by the folder aptly named ```"app"```. TODO ...
+* Services: TODO ...
+
+# Beginning
+Once you've successfully installed NodeJS onto your computer, you're going to want to open up the project within an IDE of your choice (obviously). Next, you're going to need to download the required dependencies in order to run Firebase commands. I will describe how to do these steps using the terminal. <br> <br>
+
+Firstly, you're going to want to make sure the terminal is set to the root folder of the application. To do so, open the terminal on your IDE. I am using Visual Studio Code, so for me it is View (on the ribbon at the top of the screen) > Terminal. On Windows, the shortcut is Crtl + ' (the apostrophe).
+
+<br> <br> From here, you're location should read as: ```"~/volunteer_management_system/"``` <br> <br>
+Then, simply run the command: ```"npm install"```. This will download all the dependencies from the package.json folder in the root directory. You'll also notice you now have a new folder called "node_modules". This is where all the dependencies have now been installed.
+
+# Developing and Working on either end of the Stack
+Before you begin developing on either the frontend or backend of the stack, you're going to need to first install the required packages for either section. In this section, I am going to describe how to do the via the terminal. <br> <br>
+
+# Frontend
+To download the dependencies of the frontend, we are going to follow a very similar process to before. Firstly, we are going to now 'navigate' ourselves into the frontend application.
+# Backend
+
+
+# To Do
+As of 19:50 30/10/2025, I have yet to add the SQL database to the repository.

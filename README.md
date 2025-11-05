@@ -20,6 +20,8 @@ From here, you're location should read as: ```"~/volunteer_management_system/"``
 
 3. Now, in order for you to deploy anything on Firebase, you are going to need to sign into an account. To do so, please type and run the command: ```"npx firebase-tools login"```. Once ran, you should be presented by a few yes/no set-up questions. Choose whatever answers suit you best.
 
+If you're curious: We've used "npx" instead of "npm" as firebase-tools has been installed locally to this file rather than globally on your system. You can still use "npm" - it doesn't really matter. 
+
 4. Once you've answered these questions, you should be brought to the browser to choose an account to sign in with. __Please Note:__ You can only use an account that has been I (Scott) have provided within Firebase. These are your university account emails. Since you all have permission to the Firebase account through your emails, presumably you can log-on to the Firebase project (@https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/overview) and add your personal email under the "Usage and Permissions" screen.
 
 If you have already logged into Firebase using your personal email, please enter the following command to reset your credentials and then login again: ```"npx firebase-tools logout"```.

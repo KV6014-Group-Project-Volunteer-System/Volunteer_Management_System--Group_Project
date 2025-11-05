@@ -10,7 +10,7 @@ __Note: It shouldn't take too long to download, but it may require you to restar
 * __Services__: This is the folder that represents all the services used to do with our __backend__ of the system. At the minute, you'll notice that the only thing inside it is the ```"functions"``` folder, which is where the code to do do with Google Cloud __Functions__ is stored. The code here is written in Python and so takes a slightly different format when it comes to specificying dependencies - a ```"requirements.txt"``` file rather than a ```"package.json"``` file.
 
 # Beginning
-Once you've successfully installed NodeJS onto your computer and have opened up the project within an IDE of your choice, you're going to need to download the required dependencies in order to run the Firebase commands. I will describe how to do these steps using the terminal. <br> <br>
+Once you've successfully installed NodeJS onto your computer and have opened up the project within an IDE of your choice, you're going to need to download the required dependencies in order to run the Firebase commands. I will describe how to do these steps using the terminal.
 
 1. Firstly, you're going to want to make sure the terminal is set to the root folder of the application. To do so, open the terminal on your IDE. I am using Visual Studio Code, so for me it is View (on the ribbon at the top of the screen) > Terminal. On Windows, the shortcut is Crtl + ' (the apostrophe).
 

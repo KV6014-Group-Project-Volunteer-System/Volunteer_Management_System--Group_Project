@@ -1,12 +1,12 @@
 # Pre-requisites
-Before being able to run the code within this repository, you are going to need to first download NodeJS provided you haven't got it installed already. Firebase requires NodeJS in order to create the development environment on your local machine. Plus, you're going to need NodeJS anyways just to install the dependencies for both the overall project and the frontend - as it is developed in React, which uses Javascript. (To the uninitiated, NodeJS is a package manager for Javascript.) 
+Before being able to run the code within this repository, you're going to need to first download the NodeJS package manager provided you haven't got it installed already. Firebase requires NodeJS in order to create the development environment on your local machine. Plus, you're going to need NodeJS anyways just to install the dependencies for both the overall project and the frontend - as it is developed in React, which uses Javascript. (To the uninitiated, NodeJS is a package manager for Javascript.)
 
-Here is a Link to NodeJS: https://nodejs.org/en/download/current <br> <br>
+Here is a Link to download NodeJS: https://nodejs.org/en/download/current <br> <br>
 __Note: It shouldn't take too long to download, but it may require you to restart your computer.__
 
 # Folder Breakdown
-* Client: This is the folder that contains all the subfolders and files for the frontend of our system. You'll notice that the only thing inside it is the ```"web"``` folder. This is because the folder is designed to contain each separate frontend system that we could (but we're not going to) develop - like iOS, Android, etc - as they would all require different code. What we are, however, building is the webpage. This is what is represented by the folder aptly named ```"app"```. TODO ...
-* Services: TODO ...
+* Client: This is the folder that contains all the subfolders and files for the __frontend__ of our system. You'll notice that the only thing inside it is the ```"web"``` folder. This is because the folder is designed to contain each separate frontend system that we could (but we're not going to) develop - like iOS, Android, etc - as they would all require different code. What we are, however, building is the webpage. This is what is represented by the folder aptly named ```"app"```. TODO ...
+* Services: This is the folder that represents all the services used to do with our __backend__ of the system. At the minute, you'll notice that the only thing inside it is the ```functions``` folder, which is where the code to do do with Google Cloud __Functions__ is stored. The code here is written in Python and so takes a slightly different format when it comes to specificying dependencies - a ```requirements.txt``` file rather than a ```package.json``` file.
 
 # Beginning
 Once you've successfully installed NodeJS onto your computer, you're going to want to open up the project within an IDE of your choice (obviously). Next, you're going to need to download the required dependencies in order to run Firebase commands. I will describe how to do these steps using the terminal. <br> <br>

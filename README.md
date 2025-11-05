@@ -12,15 +12,15 @@ __Note: It shouldn't take too long to download, but it may require you to restar
 # Beginning
 Once you've successfully installed NodeJS onto your computer and have opened up the project within an IDE of your choice, you're going to need to download the required dependencies in order to run the Firebase commands. I will describe how to do these steps using the terminal. <br> <br>
 
-Firstly, you're going to want to make sure the terminal is set to the root folder of the application. To do so, open the terminal on your IDE. I am using Visual Studio Code, so for me it is View (on the ribbon at the top of the screen) > Terminal. On Windows, the shortcut is Crtl + ' (the apostrophe).<br> 
+1. Firstly, you're going to want to make sure the terminal is set to the root folder of the application. To do so, open the terminal on your IDE. I am using Visual Studio Code, so for me it is View (on the ribbon at the top of the screen) > Terminal. On Windows, the shortcut is Crtl + ' (the apostrophe).
 
 From here, you're location should read as: ```"~/volunteer_management_system/"```
 
-Then, simply run the command: ```"npm install"```. This will download all the dependencies from the package.json folder in the root directory. Once the imported dependencies have finished installing, you'll now notice you now have a new folder called "node_modules". This is where all the dependencies have now been installed.
+2. Then, simply run the command: ```"npm install"```. This will download all the dependencies from the package.json folder in the root directory. Once the imported dependencies have finished installing, you'll now notice you now have a new folder called "node_modules". This is where all the dependencies have now been installed.
 
-Now, in order for you to deploy anything on Firebase, you are going to need to sign into an account. To do so, please type and run the command: ```"npx firebase-tools login"```. Once ran, you should be presented by a few yes/no set-up questions. Choose whatever answers suit you best.
+3. Now, in order for you to deploy anything on Firebase, you are going to need to sign into an account. To do so, please type and run the command: ```"npx firebase-tools login"```. Once ran, you should be presented by a few yes/no set-up questions. Choose whatever answers suit you best.
 
-Once you've answered these questions, you should be brought to the browser to choose an account to sign in with. __Please Note:__ You can only use an account that has been I (Scott) have provided within Firebase. These are your university account emails. Since you all have permission to the Firebase account through your emails, presumably you can log-on to the Firebase project (@https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/overview) and add your personal email under the "Usage and Permissions" screen.
+4. Once you've answered these questions, you should be brought to the browser to choose an account to sign in with. __Please Note:__ You can only use an account that has been I (Scott) have provided within Firebase. These are your university account emails. Since you all have permission to the Firebase account through your emails, presumably you can log-on to the Firebase project (@https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/overview) and add your personal email under the "Usage and Permissions" screen.
 
 If you have already logged into Firebase using your personal email, please enter the following command to reset your credentials and then login again: ```"npx firebase-tools logout"```.
 

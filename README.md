@@ -27,11 +27,23 @@ If you're curious: We've used "npx" instead of "npm" as firebase-tools has been 
 If you have already logged into Firebase using your personal email, please enter the following command to reset your credentials and then login again: ```"npx firebase-tools logout"```.
 
 # Developing and Working on either end of the Stack
-Before you begin developing on either the frontend or backend of the stack, you're going to need to first install the required packages for either section. In this section, I am going to describe how to do the via the terminal. <br> <br>
+Before you begin developing on either the frontend or backend of the stack, you're going to need to first install the required packages for either section. In this section, I am going to describe how to do this using the terminal as done before.
 
 ## Frontend
-To download the dependencies of the frontend, we are going to follow a very similar process to before. Firstly, we are going to now 'navigate' ourselves into the frontend application.
+To download the dependencies of the frontend, we are going to follow a very similar process to before to what we have done before. 
+
+1. Firstly, we are going to now 'navigate' ourselves into the frontend application using the command: ```cd client/web/app```.
+  
+2. From here, we simply need to run the same NodeJS command as we have used before: ```"npm install"```.
+
 ## Backend
+The process for installing dependencies and setting up the backend are nearly identical to that of the frontend. However, as Python is an interpreted language rather than compiled, we will also need to set up a virtual environment if we want to locally test our backend. As at the time of writing (06/11/2025), the only part of our backend that we have got is the Google Cloud Functions so this is where we'll navigate to.
+
+1. If you are starting at the root folder for the application, you'll simply need to run the ```cd services/function``` command to navigate into the backend.
+1b. However, if you are continuing on from installing the frontend, we will need to run the command ```cd ../../../services/functions``` instead. For context, this command goes back 3 levels of directories before going forwards into the functions folder.
+2. Now, we just need to download the Python dependencies, which will require us to now use Pip as the package manager instead of NPM and so the command will look slightly different: ```pip 
+install -r requirements.txt```.
+3. Once the dependencies has been installed, we can now set up the Python virtual environment (venv). To do so, run the following 
 
 
 # To Do

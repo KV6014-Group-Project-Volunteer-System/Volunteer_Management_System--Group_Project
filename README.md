@@ -10,7 +10,7 @@ __Note: It shouldn't take too long to download, but it may require you to restar
 * __Services__: This is the folder that represents all the services used to do with our __backend__ of the system. At the minute, you'll notice that the only thing inside it is the ```"functions"``` folder, which is where the code to do do with Google Cloud __Functions__ is stored. The code here is written in Python and so takes a slightly different format when it comes to specificying dependencies - a ```"requirements.txt"``` file rather than a ```"package.json"``` file.
 
 # Beginning
-Once you've successfully installed NodeJS onto your computer and have opened up the project within an IDE of your choice, you're going to need to download the required dependencies in order to run the Firebase commands. I will describe how to do these steps using the terminal.
+Once you've successfully installed NodeJS onto your computer and have opened up the project within an IDE of your choice, you're going to need to download the required dependencies in order to run the Firebase commands. I will describe how to do these steps using the "Command Prompt" (cmd.exe) terminal. I presume Git Bash, Powershell and whatever Mac uses will have similar syntax.
 
 1. Firstly, you're going to want to make sure the terminal is set to the root folder of the application. To do so, open the terminal on your IDE. I am using Visual Studio Code, so for me it is View (on the ribbon at the top of the screen) > Terminal. On Windows, the shortcut is Crtl + ' (the apostrophe).
 
@@ -37,14 +37,13 @@ To download the dependencies of the frontend, we are going to follow a very simi
 2. From here, we simply need to run the same NodeJS command as we have used before: ```"npm install"```.
 
 ## Backend
-The process for installing dependencies and setting up the backend are nearly identical to that of the frontend. However, as Python is an interpreted language rather than compiled, we will also need to set up a virtual environment if we want to locally test our backend. As at the time of writing (06/11/2025), the only part of our backend that we have got is the Google Cloud Functions so this is where we'll navigate to.
+The process for installing dependencies and setting up the backend are nearly identical to that of the frontend. However, as Python is an interpreted language rather than compiled, we will also need to set up a virtual environment. As at the time of writing (06/11/2025), the only part of our backend that we have got is the Google Cloud Functions so this is where we'll navigate to.
 
 1. If you are starting at the root folder for the application, you'll simply need to run the ```cd services/function``` command to navigate into the backend.
 1b. However, if you are continuing on from installing the frontend, we will need to run the command ```cd ../../../services/functions``` instead. For context, this command goes back 3 levels of directories before going forwards into the functions folder.
-2. Now, we just need to download the Python dependencies, which will require us to now use Pip as the package manager instead of NPM and so the command will look slightly different: ```pip 
-install -r requirements.txt```.
-3. Once the dependencies has been installed, we can now set up the Python virtual environment (venv). To do so, run the following 
-
+2. Before we start installing dependencies, we will first need to create the Python virtual environment (also known as venv). To do so, run the following Python-based command in the terminal: ```python -m venv venv```. As you will see, a new folder named ```"venv"``` has been created inside of the ```"functions"``` folder.
+3. We now need to 'activate' the environment to ensure the dependencies will be installed locally to this environment and - by extension - the interpreter. __Note:__ Depending on your operating system of your laptop/computer, the following command will be slightly different as Python is installed with different folder names on different systems. For Windows users, run: ```venv\Scripts\activate.bat```. For Mac users, run ```venv\bin\activate.bat``` instead.
+4. Now, we just need to download the Python dependencies: ```pip install -r requirements.txt```. You'll know the dependencies are installed by checking ```venv/Scripts``` or ```venv/bin``` and seeing the likes of ```flask.exe``` and several firebase-related tools.
 
 # To Do
 As of 19:50 30/10/2025, I have yet to add the SQL database to the repository.

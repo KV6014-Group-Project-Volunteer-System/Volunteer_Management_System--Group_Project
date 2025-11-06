@@ -1,5 +1,5 @@
 # Pre-requisites
-Before being able to run the code within this repository, you're going to need to first download the NodeJS package manager provided you haven't got it installed already. Firebase requires NodeJS in order to create the development environment on your local machine. Plus, you're going to need NodeJS anyways just to install the dependencies for both the overall project and the frontend - as it is developed in React, which uses Javascript. (To the uninitiated, NodeJS is a package manager for Javascript.)
+Before being able to run the code within this repository, you're going to need to first download the NodeJS package manager provided you haven't got it installed already. Both Firebase and React manage their lists dependencies using JavaScript package files (in JSON) and so Node is required to run and install them.
 
 Here is a Link to download NodeJS: https://nodejs.org/en/download/current <br> <br>
 __Note: It shouldn't take too long to download, but it may require you to restart your computer.__
@@ -9,7 +9,7 @@ __Note: It shouldn't take too long to download, but it may require you to restar
   
 * __Services__: This is the folder that represents all the services used to do with our __backend__ of the system. At the minute, you'll notice that the only thing inside it is the ```"functions"``` folder, which is where the code to do do with Google Cloud __Functions__ is stored. The code here is written in Python and so takes a slightly different format when it comes to specificying dependencies - a ```"requirements.txt"``` file rather than a ```"package.json"``` file.
 
-# Beginning
+# Setting up the Project
 Once you've successfully installed NodeJS onto your computer and have opened up the project within an IDE of your choice, you're going to need to download the required dependencies in order to run the Firebase commands. I will describe how to do these steps using the "Command Prompt" (cmd.exe) terminal. I presume Git Bash, Powershell and whatever Mac uses will have similar syntax.
 
 1. Firstly, you're going to want to make sure the terminal is set to the root folder of the application. To do so, open the terminal on your IDE. I am using Visual Studio Code, so for me it is View (on the ribbon at the top of the screen) > Terminal. On Windows, the shortcut is Crtl + ' (the apostrophe).

@@ -36,6 +36,7 @@ To download the dependencies of the frontend, we are going to follow a very simi
   
 2. From here, we simply need to run the same NodeJS command as we have used before: ```"npm install"```.
 
+__Note:__ When you are deploying the frontend of the program, remember to first 'build' the platform as the ```app/build folder``` files are the ones deployed to Firebase.
 ## Backend
 The process for installing dependencies and setting up the backend are nearly identical to that of the frontend. However, as Python is an interpreted language rather than compiled, we will also need to set up a virtual environment. As at the time of writing (06/11/2025), the only part of our backend that we have got is the Google Cloud Functions so this is where we'll navigate to.
 
@@ -44,6 +45,23 @@ The process for installing dependencies and setting up the backend are nearly id
 2. Before we start installing dependencies, we will first need to create the Python virtual environment (also known as venv). To do so, run the following Python-based command in the terminal: ```python -m venv venv```. As you will see, a new folder named ```"venv"``` has been created inside of the ```"functions"``` folder.
 3. We now need to 'activate' the environment to ensure the dependencies will be installed locally to this environment and - by extension - the interpreter. __Note:__ Depending on your operating system of your laptop/computer, the following command will be slightly different as Python is installed with different folder names on different systems. For Windows users, run: ```venv\Scripts\activate.bat```. For Mac users, run ```venv\bin\activate.bat``` instead.
 4. Now, we just need to download the Python dependencies: ```pip install -r requirements.txt```. You'll know the dependencies are installed by checking ```venv/Scripts``` or ```venv/bin``` and seeing the likes of ```flask.exe``` and several firebase-related tools.
+
+# Useful Commands
+__Note:__ These commands need to be ran in their corresponding folder in order to work. For ease of use, I have provided the folders paths for each section.
+
+## React
+Folder: /volunteer_management_system/client/web/app/
+
+* ```npm run start```: Runs the frontend locally on port 3000.
+* ```npm run build```: Compiles the frontend into static files so that it is ready for deployment.
+* ```npm test```: Runs tests that have been created.
+
+## Firebase-related
+To run these commands, you will simply need to be within the root folder of the application.
+Folder: /volunteer_management_system/
+
+* ```npx firebase deploy``` --only hosting: Deploys only the frontend (the hosting) part of our website. If you attempt to run the command without the ```--only hosting``` flag, you will receive an error as Google Cloud Functions requires me to change the billing plan of the platform. 
+* ```npx firebase emulators:start``` : Starts a test environment of the application on your computer using several different ports.
 
 # To Do
 As of 19:50 30/10/2025, I have yet to add the SQL database to the repository.

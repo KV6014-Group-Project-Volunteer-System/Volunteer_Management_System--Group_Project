@@ -29,9 +29,9 @@ If you have already logged into Firebase using your personal email, please enter
 # Developing and Working on either end of the Stack
 Before you begin developing on either the frontend or backend of the stack, you're going to need to first install the required packages for either section. In this section, I am going to describe how to do the via the terminal. <br> <br>
 
-# Frontend
+## Frontend
 To download the dependencies of the frontend, we are going to follow a very similar process to before. Firstly, we are going to now 'navigate' ourselves into the frontend application.
-# Backend
+## Backend
 
 
 # To Do

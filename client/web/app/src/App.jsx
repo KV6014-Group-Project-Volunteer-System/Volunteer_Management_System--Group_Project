@@ -1,8 +1,68 @@
+import { createContext, useContext, useState } from "react"
+import { apple_provider, auth, google_provider } from './config/firebase_config'
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+
 export default function App() {
+  const [register_email, set_register_email] = useState("");
+  const [register_password, set_register_password] = useState("");
+  const [login_email, set_login_email] = useState("");
+  const [login_password, set_login_password] = useState("");
+
+  const user = createContext([])
+
+  async function handle_register_submit(e) {
+    e.preventDefault();
+
+    // Ignore null inputs
+    if (register_email === "" || register_password === "")
+      return
+    
+    await createUserWithEmailAndPassword(auth, register_email, register_password) 
+
+    // User is held inside the 'auth' object
+
+    // Reset the input textboxes everytime a form is submitted
+    set_register_email("")
+    set_register_password("")
+    set_login_email("")
+    set_login_password("")
+  }
+
+  async function handle_login_submit(e) {
+    e.preventDefault();
+    // Ignore null inputs
+
+    if (login_email === "" || login_password === "")
+      return
+
+    await signInWithEmailAndPassword(auth, login_email, login_password)
+
+    // Reset the input textboxes everytime a form is submitted
+    set_register_email("")
+    set_register_password("")
+    set_login_email("")
+    set_login_password("")
+  }
+
+  async function handle_sso_google_login(e) {
+    e.preventDefault();
+
+    await signInWithPopup(auth, google_provider)
+
+  }
+
+    async function handle_sso_apple_login(e) {
+    e.preventDefault();
+
+    await signInWithPopup(auth, apple_provider)
+
+  }
+
+
   return (
     <>
       <h1 className="header1">App Name</h1>
-      <form className="create-account-form">
+      <form onSubmit={handle_register_submit} className="create-account-form">
         <div className="form-row">
           <h2 className="header2">Create an Account</h2>
           <p>Enter your email to sign up for this app</p>
@@ -11,6 +71,8 @@ export default function App() {
               <input
                 type="text"
                 id="register_email"
+                value={register_email}
+                onChange={e => set_register_email(e.target.value)}
                 placeholder="email@domain.com"
               />
             </li>
@@ -18,13 +80,15 @@ export default function App() {
               <input
                 type="password"
                 id="register_password"
+                value={register_password}
+                onChange={e => set_register_password(e.target.value)}
               />
             </li>
           </ul>
         </div>
         <button className="btn btn-submit">Register</button>
       </form>
-      <form className="login-form">
+      <form onSubmit={handle_login_submit} className="login-form">
         <div className="form-row">
           <h2 className="header2">Login to an Existing Account</h2>
           <ul>
@@ -32,6 +96,8 @@ export default function App() {
               <input
                 type="text"
                 id="login_email"
+                value={login_email}
+                onChange={e => set_login_email(e.target.value)}
                 placeholder="email@domain.com"
               />
             </li>
@@ -39,6 +105,8 @@ export default function App() {
               <input
                 type="password"
                 id="login_password"
+                value={login_password}
+                onChange={e => set_login_password(e.target.value)}
               />
             </li>
           </ul>
@@ -49,15 +117,16 @@ export default function App() {
         <div className="form-row">
           <ul>
             <li>
-              <button className="btn btn-sso" id="sso_google">Continue with Google</button>
+              <button onClick={handle_sso_google_login} className="btn btn-sso" id="sso_google">Continue with Google</button>
             </li>
             <li>
-              <button className="btn btn-sso" id="sso_apple">Continue with Apple</button>
+              <button onClick={handle_sso_apple_login} className="btn btn-sso" id="sso_apple">Continue with Apple</button>
             </li>
           </ul>
         </div>
       </form>
       <p>By clicking continue, you agree to our Terms of Service and Privacy Policy</p>
+      <p>Current User: {auth.currentUser?.email}, {auth.currentUser.uid}</p>
     </>
   )
 }

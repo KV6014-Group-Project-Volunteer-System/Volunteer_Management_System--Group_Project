@@ -23,8 +23,6 @@ export function RegisterForm(props) {
         // Reset the input textboxes everytime a form is submitted
         set_register_email("")
         set_register_password("")
-        set_login_email("")
-        set_login_password("")
     }
     
     return (

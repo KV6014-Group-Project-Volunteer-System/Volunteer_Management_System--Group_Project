@@ -52,9 +52,8 @@ __Note:__ These commands need to be ran in their corresponding folder in order t
 ## React
 Folder: /volunteer_management_system/client/web/app/
 
-* ```npm run start```: Runs the frontend locally on port 3000.
+* ```npm run dev```: Runs the frontend locally on port 5173.
 * ```npm run build```: Compiles the frontend into static files so that it is ready for deployment.
-* ```npm test```: Runs tests that have been created.
 
 ## Firebase-related
 To run these commands, you will simply need to be within the root folder of the application.

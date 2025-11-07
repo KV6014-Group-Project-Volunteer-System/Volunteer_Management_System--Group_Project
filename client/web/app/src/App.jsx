@@ -1,14 +1,13 @@
-import { createContext, useContext, useState } from "react"
+import { useState } from "react"
 import { apple_provider, auth, google_provider } from './config/firebase_config'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
-
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { AuthenticationError } from "./errors/AuthenticationErrors";
 export default function App() {
   const [register_email, set_register_email] = useState("");
   const [register_password, set_register_password] = useState("");
   const [login_email, set_login_email] = useState("");
   const [login_password, set_login_password] = useState("");
-
-  const user = createContext([])
+  const [runtime_error, set_runtime_error] = useState(null)
 
   async function handle_register_submit(e) {
     e.preventDefault();
@@ -16,10 +15,12 @@ export default function App() {
     // Ignore null inputs
     if (register_email === "" || register_password === "")
       return
-    
-    await createUserWithEmailAndPassword(auth, register_email, register_password) 
 
-    // User is held inside the 'auth' object
+    try {
+      await createUserWithEmailAndPassword(auth, register_email, register_password)
+    } catch (error) {
+      set_runtime_error(new AuthenticationError("", error.code))
+    }
 
     // Reset the input textboxes everytime a form is submitted
     set_register_email("")
@@ -35,7 +36,12 @@ export default function App() {
     if (login_email === "" || login_password === "")
       return
 
-    await signInWithEmailAndPassword(auth, login_email, login_password)
+    try {
+      await signInWithEmailAndPassword(auth, login_email, login_password)
+    } catch(error) {
+      set_runtime_error(AuthenticationError("", error.code))
+    }
+    
 
     // Reset the input textboxes everytime a form is submitted
     set_register_email("")
@@ -51,13 +57,20 @@ export default function App() {
 
   }
 
-    async function handle_sso_apple_login(e) {
+  async function handle_sso_apple_login(e) {
     e.preventDefault();
 
     await signInWithPopup(auth, apple_provider)
 
   }
 
+  async function handle_logout(e) {
+    await signOut(auth)
+  }
+
+  if (runtime_error) {
+    throw Error(runtime_error.message, runtime_error.options)
+  }
 
   return (
     <>
@@ -126,7 +139,8 @@ export default function App() {
         </div>
       </form>
       <p>By clicking continue, you agree to our Terms of Service and Privacy Policy</p>
-      <p>Current User: {auth.currentUser?.email}, {auth.currentUser.uid}</p>
+      <p>Current User: {auth.currentUser?.email}, {auth.currentUser?.uid}</p>
+      <button onClick={handle_logout}>Sign Out</button>
     </>
   )
 }

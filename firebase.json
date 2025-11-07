@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "client/web/app/build",
+    "public": "client/web/app/dist",
     "ignore": [
       "firebase.json",
       "**/.*",

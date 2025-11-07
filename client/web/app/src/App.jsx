@@ -40,7 +40,7 @@ export default function App() {
     try {
       await signInWithEmailAndPassword(auth, login_email, login_password)
     } catch(error) {
-      set_runtime_error(AuthenticationError("", error.code))
+      set_runtime_error(new AuthenticationError("", error.code))
     }
     
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { AuthenticationError } from "./errors/AuthenticationErrors";
-import { auth } from './config/firebase_config';
+import { AuthenticationError } from "../../errors/AuthenticationErrors";
+import { auth } from '../../config/firebase_config';
 
 export function LoginForm(props) {
     const [login_email, set_login_email] = useState("");

@@ -1,5 +1,5 @@
 import { signInWithPopup } from 'firebase/auth';
-import { apple_provider, auth, google_provider } from './config/firebase_config';
+import { apple_provider, auth, google_provider } from '../../config/firebase_config';
 
 export function SingleSignOnForm(props) {
     async function handle_sso_google_login(e) {

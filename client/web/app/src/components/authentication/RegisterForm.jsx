@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "./config/firebase_config";
-import { AuthenticationError } from "./errors/AuthenticationErrors";
+import { auth } from "../../config/firebase_config";
+import { AuthenticationError } from "../../errors/AuthenticationErrors";
 
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");

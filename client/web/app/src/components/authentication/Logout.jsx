@@ -1,5 +1,5 @@
 import { signOut } from "firebase/auth";
-import { auth } from "./config/firebase_config";
+import { auth } from "../../config/firebase_config";
 
 export function Logout(props) {
 

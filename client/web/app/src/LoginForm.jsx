@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { AuthenticationError } from "./errors/AuthenticationErrors";
+import { auth } from './config/firebase_config';
 
 export function LoginForm(props) {
     const [login_email, set_login_email] = useState("");
@@ -8,8 +9,8 @@ export function LoginForm(props) {
 
     async function handle_login_submit(e) {
         e.preventDefault();
-        // Ignore null inputs
 
+        // Ignore null inputs
         if (login_email === "" || login_password === "")
             return
 
@@ -18,7 +19,6 @@ export function LoginForm(props) {
         } catch (error) {
             props.set_runtime_error(new AuthenticationError("", error.code))
         }
-
 
         // Reset the input textboxes everytime a form is submitted
         set_login_email("")

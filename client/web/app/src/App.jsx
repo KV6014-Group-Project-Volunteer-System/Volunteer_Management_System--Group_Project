@@ -1,13 +1,14 @@
 import { useState } from "react"
 import { apple_provider, auth, google_provider } from './config/firebase_config'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
-import { AuthenticationError } from "./errors/AuthenticationErrors";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth"
+import { AuthenticationError } from "./errors/AuthenticationErrors"
+
 export default function App() {
   const [register_email, set_register_email] = useState("");
   const [register_password, set_register_password] = useState("");
   const [login_email, set_login_email] = useState("");
   const [login_password, set_login_password] = useState("");
-  const [runtime_error, set_runtime_error] = useState(null)
+  const [runtime_error, set_runtime_error] = useState(null);
 
   async function handle_register_submit(e) {
     e.preventDefault();
@@ -53,14 +54,23 @@ export default function App() {
   async function handle_sso_google_login(e) {
     e.preventDefault();
 
-    await signInWithPopup(auth, google_provider)
+    try {
+      await signInWithPopup(auth, google_provider)
+    } catch(error) {
+      set_runtime_error(error)
+    }
+    
 
   }
 
   async function handle_sso_apple_login(e) {
     e.preventDefault();
-
-    await signInWithPopup(auth, apple_provider)
+    try {
+      await signInWithPopup(auth, apple_provider)
+    } catch(error) {
+      set_runtime_error(error)
+    }
+    
 
   }
 

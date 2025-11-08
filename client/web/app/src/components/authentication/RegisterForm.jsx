@@ -30,7 +30,6 @@ export function RegisterForm(props) {
             <div className="form-row">
                 <h2 className="header2">Create an Account</h2>
                 <p>Enter your email to sign up for this app</p>
-                <p>Test CI/CD</p>
                 <ul>
                     <li>
                         <input

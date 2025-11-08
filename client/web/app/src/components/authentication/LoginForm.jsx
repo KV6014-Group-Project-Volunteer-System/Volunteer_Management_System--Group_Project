@@ -28,6 +28,7 @@ export function LoginForm(props) {
         <form onSubmit={handle_login_submit} className="login-form">
             <div className="form-row">
                 <h2 className="header2">Login to an Existing Account</h2>
+                <p>test</p>
                 <ul>
                     <li>
                         <input

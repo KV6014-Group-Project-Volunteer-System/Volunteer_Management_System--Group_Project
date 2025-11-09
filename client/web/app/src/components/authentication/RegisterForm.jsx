@@ -26,7 +26,13 @@ export function RegisterForm(props) {
         set_register_password("")
 
         // Add the user to the database
-        add_user(auth.uid, auth.email)
+        try {
+            console.log(`Unique ID: ${auth.uid}`, `Email Address: ${auth.email}`)
+            await add_user(auth.currentUser.uid, auth.currentUser.email)
+        } catch(error) {
+            console.error
+        }
+        
     }
     
     return (

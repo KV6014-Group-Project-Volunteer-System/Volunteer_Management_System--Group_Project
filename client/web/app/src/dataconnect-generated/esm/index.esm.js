@@ -6,17 +6,6 @@ export const connectorConfig = {
   location: 'europe-west2'
 };
 
-export const qryAddUserRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return mutationRef(dcInstance, 'qryAddUser', inputVars);
-}
-qryAddUserRef.operationName = 'qryAddUser';
-
-export function qryAddUser(dcOrVars, vars) {
-  return executeMutation(qryAddUserRef(dcOrVars, vars));
-}
-
 export const qryUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
@@ -26,5 +15,16 @@ qryUsersRef.operationName = 'qryUsers';
 
 export function qryUsers(dc) {
   return executeQuery(qryUsersRef(dc));
+}
+
+export const qryAddUserRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryAddUser', inputVars);
+}
+qryAddUserRef.operationName = 'qryAddUser';
+
+export function qryAddUser(dcOrVars, vars) {
+  return executeMutation(qryAddUserRef(dcOrVars, vars));
 }
 

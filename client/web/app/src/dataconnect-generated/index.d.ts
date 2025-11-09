@@ -32,18 +32,6 @@ export interface Users_Key {
   __typename?: 'Users_Key';
 }
 
-interface QryAddUserRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
-  operationName: string;
-}
-export const qryAddUserRef: QryAddUserRef;
-
-export function qryAddUser(vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
-export function qryAddUser(dc: DataConnect, vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
-
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<QryUsersData, undefined>;
@@ -55,4 +43,16 @@ export const qryUsersRef: QryUsersRef;
 
 export function qryUsers(): QueryPromise<QryUsersData, undefined>;
 export function qryUsers(dc: DataConnect): QueryPromise<QryUsersData, undefined>;
+
+interface QryAddUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
+  operationName: string;
+}
+export const qryAddUserRef: QryAddUserRef;
+
+export function qryAddUser(vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
+export function qryAddUser(dc: DataConnect, vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
 

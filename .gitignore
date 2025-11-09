@@ -5,3 +5,8 @@ node_modules
 
 # Dataconnect local files
 .dataconnect
+
+# Firebase runtime logs
+dataconnect-debug.log
+firebase-debug.log
+pglite-debug.log

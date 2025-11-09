@@ -1,8 +1,8 @@
 
-mutation qryAddUser($uid: String!, $email: String!) @auth(level: USER) {
+mutation qryAddUser($userid: String!, $email: String!) @auth(level: USER) {
   users_insert(
     data: {
-      userid: $uid
+      userid: $userid
       email: $email
     }
   )

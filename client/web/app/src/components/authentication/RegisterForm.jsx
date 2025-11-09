@@ -15,10 +15,14 @@ export function RegisterForm(props) {
         if (register_email === "" || register_password === "")
             return
 
+        let user_credential;
+
         try {
-            await createUserWithEmailAndPassword(auth, register_email, register_password)
+            user_credential = await createUserWithEmailAndPassword(auth, register_email, register_password)
+            console.log(`Unique ID: ${user_credential.user.uid}`, `Email Address: ${user_credential.user.email}`);
         } catch (error) {
-            props.set_runtime_error(new AuthenticationError("", error.code))
+            props.set_runtime_error(new AuthenticationError("", error.code));
+            return;
         }
 
         // Reset the input textboxes everytime a form is submitted
@@ -27,10 +31,11 @@ export function RegisterForm(props) {
 
         // Add the user to the database
         try {
-            console.log(`Unique ID: ${auth.uid}`, `Email Address: ${auth.email}`)
-            await add_user(auth.currentUser.uid, auth.currentUser.email)
+            console.log(`Auth Object: ${user_credential.user.uid}`);
+            const result = await add_user(user_credential.user.uid, user_credential.user.email);
+            console.log(`Result: ${result}`);
         } catch(error) {
-            console.error
+            console.error("Database error", error);
         }
         
     }

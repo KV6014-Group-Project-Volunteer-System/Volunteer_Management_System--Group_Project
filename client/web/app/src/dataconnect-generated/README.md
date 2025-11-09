@@ -201,7 +201,7 @@ The `qryAddUser` mutation requires an argument of type `QryAddUserVariables`, wh
 
 ```typescript
 export interface QryAddUserVariables {
-  uid: string;
+  userid: string;
   email: string;
 }
 ```
@@ -222,7 +222,7 @@ import { connectorConfig, qryAddUser, QryAddUserVariables } from '@dataconnect/g
 
 // The `qryAddUser` mutation requires an argument of type `QryAddUserVariables`:
 const qryAddUserVars: QryAddUserVariables = {
-  uid: ..., 
+  userid: ..., 
   email: ..., 
 };
 
@@ -230,7 +230,7 @@ const qryAddUserVars: QryAddUserVariables = {
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await qryAddUser(qryAddUserVars);
 // Variables can be defined inline as well.
-const { data } = await qryAddUser({ uid: ..., email: ..., });
+const { data } = await qryAddUser({ userid: ..., email: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -253,14 +253,14 @@ import { connectorConfig, qryAddUserRef, QryAddUserVariables } from '@dataconnec
 
 // The `qryAddUser` mutation requires an argument of type `QryAddUserVariables`:
 const qryAddUserVars: QryAddUserVariables = {
-  uid: ..., 
+  userid: ..., 
   email: ..., 
 };
 
 // Call the `qryAddUserRef()` function to get a reference to the mutation.
 const ref = qryAddUserRef(qryAddUserVars);
 // Variables can be defined inline as well.
-const ref = qryAddUserRef({ uid: ..., email: ..., });
+const ref = qryAddUserRef({ userid: ..., email: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);

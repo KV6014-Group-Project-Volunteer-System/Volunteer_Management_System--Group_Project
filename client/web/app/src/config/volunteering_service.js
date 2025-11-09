@@ -26,11 +26,11 @@ export const handle_auth_state_change = (auth, set_user) => {
 // }
 
 // Create the user in the database
-export function add_user(user_id, email) {
+export async function add_user(userid, email) {
     try {
-        const result = qryAddUser([user_id, email]);
+        const result = await qryAddUser({userid, email});
         return result;
     } catch (error) {
-        console.error;
+        console.log(error);
     }
 }

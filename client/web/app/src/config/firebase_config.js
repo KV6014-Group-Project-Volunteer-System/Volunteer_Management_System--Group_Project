@@ -33,4 +33,4 @@ export const apple_provider = new OAuthProvider("apple.com");
 if (process.env.NODE_ENV === "development") {
   connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
 }
-
+console.log(process.env.NODE_ENV);

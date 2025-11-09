@@ -30,7 +30,7 @@
   "emulators": {
     "dataconnect": {
       "dataDir": "dataconnect/.dataconnect/pgliteData",
-      "port": 9000
+      "port": 9399
     }
   },
   "dataconnect": {

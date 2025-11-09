@@ -20,7 +20,7 @@ export default function AuthenticationPage() {
   if (runtime_error) {
     throw Error(runtime_error.message, runtime_error.options)
   }
-
+  console.log("This is definetly working")
   return (
     <>
       <h1 className="header1">App Name</h1>

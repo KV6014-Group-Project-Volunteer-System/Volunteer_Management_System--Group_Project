@@ -31,6 +31,6 @@ export async function add_user(userid, email) {
         const result = await qryAddUser({userid, email});
         return result;
     } catch (error) {
-        console.log(error);
+        // throw new Error(`Database Error: ${error}`);
     }
 }

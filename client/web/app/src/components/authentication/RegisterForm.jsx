@@ -18,8 +18,7 @@ export function RegisterForm(props) {
         let user_credential;
 
         try {
-            user_credential = await createUserWithEmailAndPassword(auth, register_email, register_password)
-            console.log(`Unique ID: ${user_credential.user.uid}`, `Email Address: ${user_credential.user.email}`);
+            user_credential = await createUserWithEmailAndPassword(auth, register_email, register_password);
         } catch (error) {
             props.set_runtime_error(new AuthenticationError("", error.code));
             return;
@@ -31,11 +30,9 @@ export function RegisterForm(props) {
 
         // Add the user to the database
         try {
-            console.log(`Auth Object: ${user_credential.user.uid}`);
             const result = await add_user(user_credential.user.uid, user_credential.user.email);
-            console.log(`Result: ${result}`);
         } catch(error) {
-            console.error("Database error", error);
+            props.set_runtime_error(error);
         }
         
     }

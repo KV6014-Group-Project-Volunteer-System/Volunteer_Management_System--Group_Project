@@ -1,0 +1,177 @@
+I1109 10:29:38.939101   12840 load.go:31] Reloading schema and connectors...
+W1109 10:29:38.998553   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 0024] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+I1109 10:29:38.999261   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 0024] UpdateResources(): done
+Main schema: sources: schema\schema.gql [332B] 
+Connector "example": sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+E1109 10:29:38.999261   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:29:39.002264   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\query.gql [1188B] main\mutation.gql [3194B] main\input.gql [4829B] main\relation.gql [1435B] 
+I1109 10:29:39.002264   12840 load.go:74] Finished reloading
+I1109 10:29:39.004617   12840 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:9000
+I1109 10:29:39.004617   12840 dev.go:102] Listening on address (HTTP + gRPC): [::1]:9000
+I1109 10:29:42.671176   12840 migrate.go:24] Running migration SQL:
+Step 1: CREATE TABLE "public"."users" ("userid" text NOT NULL, "email" text NULL, "name" text NULL, PRIMARY KEY ("userid"))
+Step 2: DROP TABLE "public"."user"
+W1109 10:29:43.042945   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 4b4b] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+I1109 10:29:43.042945   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 4b4b] UpdateResources(): done
+Main schema: sources: schema\schema.gql [332B] 
+Connector "example": sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+I1109 10:29:43.042945   12840 service.go:148] [/emulator/volunteer-management-sys-36160-service 4b4b] while configuring to server.Settings{ConnectionString:"dbname='volunteer-management-sys-36160-database' host='127.0.0.1' port='5432' sslmode='disable' dbname='volunteer-management-sys-36160-database'", MaxOpenConnection:1, UseDummy:false, EnableGoogleMLIntegration:false, SchemaValidationMode:""}, failed to reload last live sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:30:39.004828   12840 load.go:31] Reloading schema and connectors...
+W1109 10:30:39.198915   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 3ff1] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+I1109 10:30:39.198915   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 3ff1] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+E1109 10:30:39.199452   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:30:39.201883   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] main\mutation.gql [3194B] 
+I1109 10:30:39.201931   12840 load.go:74] Finished reloading
+I1109 10:32:17.231815   12840 prepare.go:158] [operation "" attempt 1] preparePlan succeeded
+I1109 10:32:17.231815   12840 prepare.go:145] [operation "" attempt 1] DBStats beforePrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterPrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:32:17.237548   12840 executor.go:89] [operation "" attempt 1] DBStats beforeRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:32:17.237548   12840 engine.go:169] [/emulator/volunteer-management-sys-36160-service 3ff1] ExecuteGraphql : succeeded. 
+I1109 10:32:45.114649   12840 executor.go:89] [operation "" attempt 1] DBStats beforeRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:32:45.115733   12840 engine.go:169] [/emulator/volunteer-management-sys-36160-service 3ff1] ExecuteGraphql : succeeded. 
+I1109 10:32:57.635215   12840 executor.go:89] [operation "" attempt 1] DBStats beforeRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:32:57.635215   12840 engine.go:169] [/emulator/volunteer-management-sys-36160-service 3ff1] ExecuteGraphql : succeeded. 
+I1109 10:33:09.005568   12840 load.go:31] Reloading schema and connectors...
+W1109 10:33:09.182741   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service a6ea] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\QryGetUsers.gql [92B] example\mutators.gql [82B] 
+I1109 10:33:09.182741   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service a6ea] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\mutators.gql [82B] example\QryGetUsers.gql [92B] 
+E1109 10:33:09.183310   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:33:09.185817   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: main\query.gql [1188B] main\mutation.gql [3194B] prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] 
+I1109 10:33:09.185817   12840 load.go:74] Finished reloading
+I1109 10:33:18.091243   12840 prepare.go:158] [operation "usersRead" attempt 1] preparePlan succeeded
+I1109 10:33:18.091757   12840 prepare.go:145] [operation "usersRead" attempt 1] DBStats beforePrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterPrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:1, Idle:0, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:33:18.096899   12840 executor.go:89] [operation "usersRead" attempt 1] DBStats beforeRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:33:18.096899   12840 engine.go:169] [/emulator/volunteer-management-sys-36160-service a6ea] ExecuteGraphql usersRead: succeeded. 
+I1109 10:33:19.006387   12840 load.go:31] Reloading schema and connectors...
+W1109 10:33:19.196415   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service cd68] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\QryGetUsers.gql [92B] example\mutators.gql [82B] example\usersRead.gql [91B] 
+I1109 10:33:19.196415   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service cd68] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\QryGetUsers.gql [92B] example\mutators.gql [82B] example\usersRead.gql [91B] 
+E1109 10:33:19.196968   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:33:19.198812   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\query.gql [1188B] main\mutation.gql [3194B] main\input.gql [4829B] main\relation.gql [1435B] 
+I1109 10:33:19.199884   12840 load.go:74] Finished reloading
+I1109 10:33:39.005682   12840 load.go:31] Reloading schema and connectors...
+W1109 10:33:39.144857   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 5a78] connector "example" has errors: example\QryGetUsers.gql:1:1: There can be only one operation named "QryGetUsers".
+
+sources: example\QryGetUsers.gql [92B] example\mutators.gql [82B] example\usersRead.gql [93B] 
+I1109 10:33:39.144857   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 5a78] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\QryGetUsers.gql [92B] example\mutators.gql [82B] example\usersRead.gql [93B] 
+E1109 10:33:39.144857   12840 load.go:73] Could not load sources: 
+Errors: example\QryGetUsers.gql:1:1: There can be only one operation named "QryGetUsers".
+I1109 10:33:39.147065   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\query.gql [1188B] main\mutation.gql [3194B] main\input.gql [4829B] main\relation.gql [1435B] 
+I1109 10:33:39.147574   12840 load.go:74] Finished reloading
+I1109 10:33:49.005973   12840 load.go:31] Reloading schema and connectors...
+W1109 10:33:49.149752   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 71d1] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+I1109 10:33:49.149752   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 71d1] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\QryGetUsers.gql [93B] example\mutators.gql [82B] 
+E1109 10:33:49.149752   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:33:49.152726   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] main\mutation.gql [3194B] prelude.gql [73219B] 
+I1109 10:33:49.152726   12840 load.go:74] Finished reloading
+I1109 10:34:29.005246   12840 load.go:31] Reloading schema and connectors...
+W1109 10:34:29.147210   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service a184] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\mutators.gql [82B] 
+I1109 10:34:29.147210   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service a184] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\mutators.gql [82B] 
+E1109 10:34:29.147210   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:34:29.149462   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] main\mutation.gql [3194B] 
+I1109 10:34:29.149462   12840 load.go:74] Finished reloading
+I1109 10:34:45.618837   12840 prepare.go:158] [operation "" attempt 1] preparePlan succeeded
+I1109 10:34:45.618985   12840 prepare.go:145] [operation "" attempt 1] DBStats beforePrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterPrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:1, Idle:0, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:34:45.621975   12840 executor.go:89] [operation "" attempt 1] DBStats beforeRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:34:45.621975   12840 engine.go:169] [/emulator/volunteer-management-sys-36160-service a184] ExecuteGraphql : succeeded. 
+I1109 10:35:09.004934   12840 load.go:31] Reloading schema and connectors...
+W1109 10:35:09.125369   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 0833] connector "example" has errors: example\GetUsers.gql:1:104: The directive "@auth" can only be used once at this location.
+
+sources: example\GetUsers.gql [177B] example\mutators.gql [82B] 
+I1109 10:35:09.125369   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 0833] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\GetUsers.gql [177B] example\mutators.gql [82B] 
+E1109 10:35:09.125369   12840 load.go:73] Could not load sources: 
+Errors: example\GetUsers.gql:1:104: The directive "@auth" can only be used once at this location.
+I1109 10:35:09.127699   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] main\mutation.gql [3194B] 
+I1109 10:35:09.127699   12840 load.go:74] Finished reloading
+I1109 10:35:39.005499   12840 load.go:31] Reloading schema and connectors...
+W1109 10:35:39.129997   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 0072] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\mutators.gql [82B] example\GetUsers.gql [156B] 
+I1109 10:35:39.129997   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 0072] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\GetUsers.gql [156B] example\mutators.gql [82B] 
+E1109 10:35:39.130230   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:35:39.133270   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: main\mutation.gql [3194B] prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] 
+I1109 10:35:39.133270   12840 load.go:74] Finished reloading
+I1109 10:35:59.005861   12840 load.go:31] Reloading schema and connectors...
+W1109 10:35:59.123843   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service be8a] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\mutators.gql [82B] 
+I1109 10:35:59.123843   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service be8a] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\mutators.gql [82B] 
+E1109 10:35:59.124109   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:35:59.126445   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] main\mutation.gql [3194B] 
+I1109 10:35:59.126445   12840 load.go:74] Finished reloading
+I1109 10:36:29.005691   12840 load.go:31] Reloading schema and connectors...
+W1109 10:36:29.190599   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 539f] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\GetUsers.gql [90B] example\mutators.gql [82B] 
+I1109 10:36:29.190634   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 539f] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\GetUsers.gql [90B] example\mutators.gql [82B] 
+E1109 10:36:29.192113   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:36:29.196030   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: main\query.gql [1188B] main\mutation.gql [3194B] main\input.gql [4829B] prelude.gql [73219B] main\relation.gql [1435B] 
+I1109 10:36:29.196030   12840 load.go:74] Finished reloading
+I1109 10:36:48.338076   12840 prepare.go:158] [operation "GetUsers" attempt 1] preparePlan succeeded
+I1109 10:36:48.338076   12840 prepare.go:145] [operation "GetUsers" attempt 1] DBStats beforePrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterPrepare: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:36:48.341082   12840 executor.go:89] [operation "GetUsers" attempt 1] DBStats beforeRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}, afterRun: sql.DBStats{MaxOpenConnections:1, OpenConnections:1, InUse:0, Idle:1, WaitCount:0, WaitDuration:0, MaxIdleClosed:0, MaxIdleTimeClosed:0, MaxLifetimeClosed:0}
+I1109 10:36:48.341082   12840 engine.go:169] [/emulator/volunteer-management-sys-36160-service 539f] ExecuteGraphql GetUsers: succeeded. 
+I1109 10:36:49.006358   12840 load.go:31] Reloading schema and connectors...
+W1109 10:36:49.131715   12840 control.go:68] [/emulator/volunteer-management-sys-36160-service 71cb] connector "example" has errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+
+sources: example\mutators.gql [82B] 
+I1109 10:36:49.131970   12840 control.go:94] [/emulator/volunteer-management-sys-36160-service 71cb] UpdateResources(): done
+Main schema: sources: schema\schema.gql [222B] 
+Connector "example": sources: example\mutators.gql [82B] 
+E1109 10:36:49.132480   12840 load.go:73] Could not load sources: 
+Errors: example\mutators.gql:2:4: query.QryInsertUser.users one of (id, key, first) must be set
+I1109 10:36:49.135027   12840 collector.go:107] schema extensions wrote into "C:\\Users\\Scott\\Documents\\Visual Studio Code\\volunteer_management_system\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [73219B] main\input.gql [4829B] main\relation.gql [1435B] main\query.gql [1188B] main\mutation.gql [3194B] 
+I1109 10:36:49.135027   12840 load.go:74] Finished reloading

@@ -2,10 +2,13 @@ import { useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase_config";
 import { AuthenticationError } from "../../errors/AuthenticationErrors";
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, QryInsertUser } from '@dataconnect/generated';
 
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");
     const [register_password, set_register_password] = useState("");
+    const data_connect = getDataConnect(connectorConfig)
 
     async function handle_register_submit(e) {
         e.preventDefault();
@@ -23,6 +26,9 @@ export function RegisterForm(props) {
         // Reset the input textboxes everytime a form is submitted
         set_register_email("")
         set_register_password("")
+
+        // Add the user to the database
+
     }
     
     return (

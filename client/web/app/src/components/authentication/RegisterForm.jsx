@@ -2,13 +2,11 @@ import { useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase_config";
 import { AuthenticationError } from "../../errors/AuthenticationErrors";
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, getUsers } from '@dataconnect/generated';
+import { add_user } from "../../config/volunteering_service";
 
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");
     const [register_password, set_register_password] = useState("");
-    const data_connect = getDataConnect(connectorConfig)
 
     async function handle_register_submit(e) {
         e.preventDefault();
@@ -28,7 +26,7 @@ export function RegisterForm(props) {
         set_register_password("")
 
         // Add the user to the database
-        const {data, is_loading} = getUsers
+        add_user(auth.uid, auth.email)
     }
     
     return (

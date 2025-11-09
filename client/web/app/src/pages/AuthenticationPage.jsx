@@ -11,6 +11,7 @@ export default function AuthenticationPage() {
   const [runtime_error, set_runtime_error] = useState(null);
   const [user, set_user] = useState(null);
 
+  // Set the global user for the application
   useEffect(() => {
     const unsubscribe = handle_auth_state_change(auth, set_user);
     return () => unsubscribe();

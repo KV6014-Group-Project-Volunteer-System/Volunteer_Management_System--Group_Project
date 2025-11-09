@@ -1,4 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
+import { qryAddUser } from "@dataconnect/generated";
 
 // A list of Global functions to used within the application
 
@@ -25,7 +26,11 @@ export const handle_auth_state_change = (auth, set_user) => {
 // }
 
 // Create the user in the database
-export function add_user(user) {
-    
-
+export function add_user(user_id, email) {
+    try {
+        const result = qryAddUser([user_id, email]);
+        return result;
+    } catch (error) {
+        console.error;
+    }
 }

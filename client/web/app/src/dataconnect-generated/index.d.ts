@@ -1,4 +1,4 @@
-import { ConnectorConfig, DataConnect, QueryRef, QueryPromise } from 'firebase/data-connect';
+import { ConnectorConfig, DataConnect, QueryRef, QueryPromise, MutationRef, MutationPromise } from 'firebase/data-connect';
 
 export const connectorConfig: ConnectorConfig;
 
@@ -10,19 +10,21 @@ export type DateString = string;
 
 
 
-export interface GetUsersData {
-  userss: ({
-    userid: string;
-    name: string;
-    email: string;
-  } & Users_Key)[];
+export interface QryAddUserData {
+  users_insert: Users_Key;
 }
 
-export interface QryInsertUserData {
+export interface QryAddUserVariables {
+  uid: string;
+  email: string;
+}
+
+export interface QryUsersData {
   userss: ({
-    name: string;
+    userid: string;
+    name?: string | null;
     email: string;
-  })[];
+  } & Users_Key)[];
 }
 
 export interface Users_Key {
@@ -30,27 +32,27 @@ export interface Users_Key {
   __typename?: 'Users_Key';
 }
 
-interface QryInsertUserRef {
+interface QryAddUserRef {
   /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryInsertUserData, undefined>;
+  (vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
   /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryInsertUserData, undefined>;
+  (dc: DataConnect, vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
   operationName: string;
 }
-export const qryInsertUserRef: QryInsertUserRef;
+export const qryAddUserRef: QryAddUserRef;
 
-export function qryInsertUser(): QueryPromise<QryInsertUserData, undefined>;
-export function qryInsertUser(dc: DataConnect): QueryPromise<QryInsertUserData, undefined>;
+export function qryAddUser(vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
+export function qryAddUser(dc: DataConnect, vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
 
-interface GetUsersRef {
+interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetUsersData, undefined>;
+  (): QueryRef<QryUsersData, undefined>;
   /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<GetUsersData, undefined>;
+  (dc: DataConnect): QueryRef<QryUsersData, undefined>;
   operationName: string;
 }
-export const getUsersRef: GetUsersRef;
+export const qryUsersRef: QryUsersRef;
 
-export function getUsers(): QueryPromise<GetUsersData, undefined>;
-export function getUsers(dc: DataConnect): QueryPromise<GetUsersData, undefined>;
+export function qryUsers(): QueryPromise<QryUsersData, undefined>;
+export function qryUsers(dc: DataConnect): QueryPromise<QryUsersData, undefined>;
 

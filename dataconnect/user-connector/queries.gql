@@ -7,9 +7,9 @@ query qryUsers @auth(level: PUBLIC) {
 }
 
 # Get user by ID
-query qryCurrentUser @auth(level: USER) {
-  user(key: { id_expr: "auth.uid" }) {
-    id
-    email
-  }
-}
+#query qryUserDetails @auth(level: USER) {
+#  user(key: { id_expr: "auth.uid" }) {
+#    id
+#    email
+#  }
+#}

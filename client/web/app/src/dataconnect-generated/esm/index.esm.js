@@ -1,4 +1,4 @@
-import { queryRef, executeQuery, validateArgs } from 'firebase/data-connect';
+import { queryRef, executeQuery, mutationRef, executeMutation, validateArgs } from 'firebase/data-connect';
 
 export const connectorConfig = {
   connector: 'user-connector',
@@ -6,25 +6,25 @@ export const connectorConfig = {
   location: 'europe-west2'
 };
 
-export const qryInsertUserRef = (dc) => {
+export const qryAddUserRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryAddUser', inputVars);
+}
+qryAddUserRef.operationName = 'qryAddUser';
+
+export function qryAddUser(dcOrVars, vars) {
+  return executeMutation(qryAddUserRef(dcOrVars, vars));
+}
+
+export const qryUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'QryInsertUser');
+  return queryRef(dcInstance, 'qryUsers');
 }
-qryInsertUserRef.operationName = 'QryInsertUser';
+qryUsersRef.operationName = 'qryUsers';
 
-export function qryInsertUser(dc) {
-  return executeQuery(qryInsertUserRef(dc));
-}
-
-export const getUsersRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetUsers');
-}
-getUsersRef.operationName = 'GetUsers';
-
-export function getUsers(dc) {
-  return executeQuery(getUsersRef(dc));
+export function qryUsers(dc) {
+  return executeQuery(qryUsersRef(dc));
 }
 

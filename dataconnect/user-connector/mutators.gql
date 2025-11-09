@@ -4,3 +4,13 @@ query QryInsertUser @auth(level: PUBLIC) {
     email
   }
 }
+
+# Create or update the current authenticated user
+mutation UpsertUser($email: String!) @auth(level: USER) {
+  user_upsert(
+    data: {
+      id_expr: "auth.uid"
+      email: $email
+    }
+  )
+}

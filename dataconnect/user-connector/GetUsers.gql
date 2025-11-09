@@ -1,7 +1,0 @@
-query GetUsers @auth(level: PUBLIC) {
-  userss {
-    userid
-    name
-    email
-  }
-}

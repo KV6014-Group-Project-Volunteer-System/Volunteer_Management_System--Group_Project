@@ -8,8 +8,8 @@ This README will guide you through the process of using the generated JavaScript
 - [**Accessing the connector**](#accessing-the-connector)
   - [*Connecting to the local Emulator*](#connecting-to-the-local-emulator)
 - [**Queries**](#queries)
-  - [*GetUsers*](#getusers)
   - [*QryInsertUser*](#qryinsertuser)
+  - [*GetUsers*](#getusers)
 - [**Mutations**](#mutations)
 
 # Accessing the connector
@@ -56,6 +56,100 @@ The following is true for both the action shortcut function and the `QueryRef` f
 - Both functions can be called with or without passing in a `DataConnect` instance as an argument. If no `DataConnect` argument is passed in, then the generated SDK will call `getDataConnect(connectorConfig)` behind the scenes for you.
 
 Below are examples of how to use the `user-connector` connector's generated functions to execute each query. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-queries).
+
+## QryInsertUser
+You can execute the `QryInsertUser` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryInsertUser(): QueryPromise<QryInsertUserData, undefined>;
+
+interface QryInsertUserRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryInsertUserData, undefined>;
+}
+export const qryInsertUserRef: QryInsertUserRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryInsertUser(dc: DataConnect): QueryPromise<QryInsertUserData, undefined>;
+
+interface QryInsertUserRef {
+  ...
+  (dc: DataConnect): QueryRef<QryInsertUserData, undefined>;
+}
+export const qryInsertUserRef: QryInsertUserRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryInsertUserRef:
+```typescript
+const name = qryInsertUserRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `QryInsertUser` query has no variables.
+### Return Type
+Recall that executing the `QryInsertUser` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryInsertUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryInsertUserData {
+  userss: ({
+    name: string;
+    email: string;
+  })[];
+}
+```
+### Using `QryInsertUser`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryInsertUser } from '@dataconnect/generated';
+
+
+// Call the `qryInsertUser()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryInsertUser();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryInsertUser(dataConnect);
+
+console.log(data.userss);
+
+// Or, you can use the `Promise` API.
+qryInsertUser().then((response) => {
+  const data = response.data;
+  console.log(data.userss);
+});
+```
+
+### Using `QryInsertUser`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryInsertUserRef } from '@dataconnect/generated';
+
+
+// Call the `qryInsertUserRef()` function to get a reference to the query.
+const ref = qryInsertUserRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryInsertUserRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.userss);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.userss);
+});
+```
 
 ## GetUsers
 You can execute the `GetUsers` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
@@ -138,100 +232,6 @@ const ref = getUsersRef();
 // You can also pass in a `DataConnect` instance to the `QueryRef` function.
 const dataConnect = getDataConnect(connectorConfig);
 const ref = getUsersRef(dataConnect);
-
-// Call `executeQuery()` on the reference to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeQuery(ref);
-
-console.log(data.userss);
-
-// Or, you can use the `Promise` API.
-executeQuery(ref).then((response) => {
-  const data = response.data;
-  console.log(data.userss);
-});
-```
-
-## QryInsertUser
-You can execute the `QryInsertUser` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
-```typescript
-qryInsertUser(): QueryPromise<QryInsertUserData, undefined>;
-
-interface QryInsertUserRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryInsertUserData, undefined>;
-}
-export const qryInsertUserRef: QryInsertUserRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
-```typescript
-qryInsertUser(dc: DataConnect): QueryPromise<QryInsertUserData, undefined>;
-
-interface QryInsertUserRef {
-  ...
-  (dc: DataConnect): QueryRef<QryInsertUserData, undefined>;
-}
-export const qryInsertUserRef: QryInsertUserRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryInsertUserRef:
-```typescript
-const name = qryInsertUserRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `QryInsertUser` query has no variables.
-### Return Type
-Recall that executing the `QryInsertUser` query returns a `QueryPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `QryInsertUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface QryInsertUserData {
-  userss: ({
-    name: string;
-    email: string;
-  })[];
-}
-```
-### Using `QryInsertUser`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, qryInsertUser } from '@dataconnect/generated';
-
-
-// Call the `qryInsertUser()` function to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await qryInsertUser();
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await qryInsertUser(dataConnect);
-
-console.log(data.userss);
-
-// Or, you can use the `Promise` API.
-qryInsertUser().then((response) => {
-  const data = response.data;
-  console.log(data.userss);
-});
-```
-
-### Using `QryInsertUser`'s `QueryRef` function
-
-```typescript
-import { getDataConnect, executeQuery } from 'firebase/data-connect';
-import { connectorConfig, qryInsertUserRef } from '@dataconnect/generated';
-
-
-// Call the `qryInsertUserRef()` function to get a reference to the query.
-const ref = qryInsertUserRef();
-
-// You can also pass in a `DataConnect` instance to the `QueryRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = qryInsertUserRef(dataConnect);
 
 // Call `executeQuery()` on the reference to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.

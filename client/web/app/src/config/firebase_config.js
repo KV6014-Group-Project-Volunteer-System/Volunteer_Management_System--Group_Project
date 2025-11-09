@@ -1,7 +1,9 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-import { getAuth, GoogleAuthProvider, OAuthProvider } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, OAuthProvider, connectAuthEmulator } from "firebase/auth";
+import { connectorConfig } from "@dataconnect/generated";
+import { connectDataConnectEmulator, getDataConnect } from "firebase/data-connect";
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -21,8 +23,14 @@ const firebaseConfig = {
 // Initialise Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+const dataconnect = getDataConnect(app, connectorConfig);
 
-// Setup Authentication providers. These could be set in an env file
+// Setup Authentication providers.
 export const auth = getAuth(app);
 export const google_provider = new GoogleAuthProvider();
 export const apple_provider = new OAuthProvider("apple.com");
+
+if (process.env.NODE_ENV === "development") {
+  connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
+}
+

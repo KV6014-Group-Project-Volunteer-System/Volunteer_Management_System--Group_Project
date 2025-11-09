@@ -6,17 +6,6 @@ export const connectorConfig = {
   location: 'europe-west2'
 };
 
-export const getUsersRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetUsers');
-}
-getUsersRef.operationName = 'GetUsers';
-
-export function getUsers(dc) {
-  return executeQuery(getUsersRef(dc));
-}
-
 export const qryInsertUserRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
@@ -26,5 +15,16 @@ qryInsertUserRef.operationName = 'QryInsertUser';
 
 export function qryInsertUser(dc) {
   return executeQuery(qryInsertUserRef(dc));
+}
+
+export const getUsersRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetUsers');
+}
+getUsersRef.operationName = 'GetUsers';
+
+export function getUsers(dc) {
+  return executeQuery(getUsersRef(dc));
 }
 

@@ -30,18 +30,6 @@ export interface Users_Key {
   __typename?: 'Users_Key';
 }
 
-interface GetUsersRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetUsersData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<GetUsersData, undefined>;
-  operationName: string;
-}
-export const getUsersRef: GetUsersRef;
-
-export function getUsers(): QueryPromise<GetUsersData, undefined>;
-export function getUsers(dc: DataConnect): QueryPromise<GetUsersData, undefined>;
-
 interface QryInsertUserRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<QryInsertUserData, undefined>;
@@ -53,4 +41,16 @@ export const qryInsertUserRef: QryInsertUserRef;
 
 export function qryInsertUser(): QueryPromise<QryInsertUserData, undefined>;
 export function qryInsertUser(dc: DataConnect): QueryPromise<QryInsertUserData, undefined>;
+
+interface GetUsersRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetUsersData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetUsersData, undefined>;
+  operationName: string;
+}
+export const getUsersRef: GetUsersRef;
+
+export function getUsers(): QueryPromise<GetUsersData, undefined>;
+export function getUsers(dc: DataConnect): QueryPromise<GetUsersData, undefined>;
 

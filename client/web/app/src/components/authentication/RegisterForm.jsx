@@ -3,7 +3,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase_config";
 import { AuthenticationError } from "../../errors/AuthenticationErrors";
 import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, QryInsertUser } from '@dataconnect/generated';
+import { connectorConfig, getUsers } from '@dataconnect/generated';
 
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");
@@ -28,7 +28,7 @@ export function RegisterForm(props) {
         set_register_password("")
 
         // Add the user to the database
-
+        const {data, is_loading} = getUsers
     }
     
     return (

@@ -1,0 +1,15 @@
+query qryUsers @auth(level: PUBLIC) {
+  userss {
+    userid
+    name
+    email
+  }
+}
+
+# Get user by ID
+query qryCurrentUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    id
+    email
+  }
+}

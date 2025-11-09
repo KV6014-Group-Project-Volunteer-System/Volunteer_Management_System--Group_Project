@@ -14,14 +14,14 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { getUsers, qryInsertUser } from '@dataconnect/generated';
+import { qryInsertUser, getUsers } from '@dataconnect/generated';
 
-
-// Operation GetUsers: 
-const { data } = await GetUsers(dataConnect);
 
 // Operation QryInsertUser: 
 const { data } = await QryInsertUser(dataConnect);
+
+// Operation GetUsers: 
+const { data } = await GetUsers(dataConnect);
 
 
 ```

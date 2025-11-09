@@ -12,8 +12,5 @@
   "type": "commonjs",
   "devDependencies": {
     "firebase-tools": "^14.20.0"
-  },
-  "dependencies": {
-    "@dataconnect/generated": "file:src/dataconnect-generated"
   }
 }

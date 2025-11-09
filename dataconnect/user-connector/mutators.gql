@@ -1,0 +1,6 @@
+query QryInsertUser @auth(level: PUBLIC) {
+  userss {
+    name
+    email
+  }
+}

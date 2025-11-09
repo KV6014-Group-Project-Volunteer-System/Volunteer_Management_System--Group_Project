@@ -3,4 +3,5 @@
 .firebaserc
 node_modules
 
-dataconnect
+# Dataconnect local files
+.dataconnect

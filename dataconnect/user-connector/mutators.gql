@@ -1,0 +1,9 @@
+
+mutation qryAddUser($userid: String!, $email: String!) @auth(level: USER) {
+  users_insert(
+    data: {
+      userid: $userid
+      email: $email
+    }
+  )
+}

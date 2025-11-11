@@ -1,0 +1,30 @@
+import { queryRef, executeQuery, mutationRef, executeMutation, validateArgs } from 'firebase/data-connect';
+
+export const connectorConfig = {
+  connector: 'user-connector',
+  service: 'volunteer-management-sys-36160-service',
+  location: 'europe-west2'
+};
+
+export const qryAddUserRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryAddUser', inputVars);
+}
+qryAddUserRef.operationName = 'qryAddUser';
+
+export function qryAddUser(dcOrVars, vars) {
+  return executeMutation(qryAddUserRef(dcOrVars, vars));
+}
+
+export const qryUsersRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUsers');
+}
+qryUsersRef.operationName = 'qryUsers';
+
+export function qryUsers(dc) {
+  return executeQuery(qryUsersRef(dc));
+}
+

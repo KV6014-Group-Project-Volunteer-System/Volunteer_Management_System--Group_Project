@@ -2,6 +2,7 @@ import { useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase_config";
 import { AuthenticationError } from "../../errors/AuthenticationErrors";
+import { add_user } from "../../config/volunteering_service";
 
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");
@@ -14,15 +15,26 @@ export function RegisterForm(props) {
         if (register_email === "" || register_password === "")
             return
 
+        let user_credential;
+
         try {
-            await createUserWithEmailAndPassword(auth, register_email, register_password)
+            user_credential = await createUserWithEmailAndPassword(auth, register_email, register_password);
         } catch (error) {
-            props.set_runtime_error(new AuthenticationError("", error.code))
+            props.set_runtime_error(new AuthenticationError("", error.code));
+            return;
         }
 
         // Reset the input textboxes everytime a form is submitted
         set_register_email("")
         set_register_password("")
+
+        // Add the user to the database
+        try {
+            const result = await add_user(user_credential.user.uid, user_credential.user.email);
+        } catch(error) {
+            props.set_runtime_error(error);
+        }
+        
     }
     
     return (

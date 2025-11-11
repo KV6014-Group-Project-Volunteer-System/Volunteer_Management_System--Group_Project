@@ -1,0 +1,8 @@
+connectorId: user-connector
+generate:
+  javascriptSdk:
+    - outputDir: ..\..\client\web\app\src\dataconnect-generated
+      package: "@dataconnect/generated"
+      packageJsonDir: ..\..\client\web\app
+      react: false
+      angular: false

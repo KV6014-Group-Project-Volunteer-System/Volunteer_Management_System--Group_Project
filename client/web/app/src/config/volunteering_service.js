@@ -14,18 +14,7 @@ export const handle_auth_state_change = (auth, set_user) => {
     });
 };
 
-// Fetch current user profile
-// export const handleGetCurrentUser = async () => {
-//     try {
-//         const response = await getCurrentUser();
-//         return response.data.user;
-//     } catch (error) {
-//         console.error("Error fetching user profile:", error);
-//         return null;
-//     };
-// }
-
-// Create the user in the database
+// Add the user to the database
 export async function add_user(userid, email) {
     try {
         const result = await qryAddUser({userid, email});

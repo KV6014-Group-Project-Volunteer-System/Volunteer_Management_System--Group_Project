@@ -59,8 +59,13 @@ Folder: /volunteer_management_system/client/web/app/
 To run these commands, you will simply need to be within the root folder of the application.
 Folder: /volunteer_management_system/
 
-* ```npx firebase deploy``` --only hosting: Deploys only the frontend (the hosting) part of our website. If you attempt to run the command without the ```--only hosting``` flag, you will receive an error as Google Cloud Functions requires me to change the billing plan of the platform. 
+* ```npx firebase deploy --only hosting```: Deploys only the frontend (the hosting) part of our website. If you attempt to run the command without the ```--only hosting``` flag, you will receive an error as Google Cloud Functions requires me to change the billing plan of the platform. 
 * ```npx firebase emulators:start``` : Starts a test environment of the application on your computer using several different ports.
+* ```npx firebase dataconnect:sdk:generate --watch```: Re-generates the DataConnect SDK in the frontend application (```/client/web/app```) to reflect any changes made in the ```/dataconnect``` folder.
 
 # To Do
-As of 19:50 30/10/2025, I have yet to add the SQL database to the repository.
+* Add more pages to frontend
+* Set up frontend URL routing
+* Do CSS for the pages
+
+https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/dataconnect/locations/europe-west2/services/volunteer-management-sys-36160-service/schema

@@ -1,0 +1,5 @@
+type Users @table(key: "userid") {
+  userid: String!         # Unique identifier for the volunteer (e.g., primary key)
+  email: String!   # The volunteer's email address
+  name: String   # The volunteer's full name  
+}

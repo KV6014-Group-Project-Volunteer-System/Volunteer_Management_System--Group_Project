@@ -1,4 +1,4 @@
-import AuthenticationPage from "./components/authentication/AuthenticationPage"
+import AuthenticationPage from "./pages/AuthenticationPage"
 
 export default function App() {
     return (

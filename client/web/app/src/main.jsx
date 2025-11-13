@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './components/authentication/AuthenticationPage.jsx'
+import App from './App.jsx'
 import {ErrorBoundary} from 'react-error-boundary'
 import fallback_message from './errors/FallbackMessage.jsx'
 

@@ -32,15 +32,17 @@ jobs:
     runs-on: ubuntu-latest
     needs: build_and_preview
     steps:
+      - run: echo ${{ fromJSON(needs.build_and_preview.outputs.stagingUrls)[0] }}
       - name: ZAP Scan
         uses: zaproxy/action-full-scan@v0.13.0
         with:
-          target: ${{ needs.build_and_preview.outputs.stagingUrls[0] }}
+          target: ${{ fromJSON(needs.build_and_preview.outputs.stagingUrls)[0] }}
       - name: Run Dastardly Action Step
+        if: always() 
         continue-on-error: true                        # This allows subsequent steps to run even if this step fails
         uses: PortSwigger/dastardly-github-action@main
         with:
-          target-url: ${{ needs.build_and_preview.outputs.stagingUrls[0] }}
+          target-url: ${{ fromJSON(needs.build_and_preview.outputs.stagingUrls)[0] }}
       - name: Publish Test Report
         if: always()                                    # Forces this step to always run
         uses: mikepenz/action-junit-report@v6.0.1

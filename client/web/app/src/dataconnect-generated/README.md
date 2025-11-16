@@ -96,8 +96,8 @@ The `data` property is an object of type `QryUsersData`, which is defined in [da
 export interface QryUsersData {
   userss: ({
     userid: string;
-    name?: string | null;
     email: string;
+    name?: string | null;
   } & Users_Key)[];
 }
 ```

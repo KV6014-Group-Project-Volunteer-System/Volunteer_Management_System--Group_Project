@@ -22,8 +22,8 @@ export interface QryAddUserVariables {
 export interface QryUsersData {
   userss: ({
     userid: string;
-    name?: string | null;
     email: string;
+    name?: string | null;
   } & Users_Key)[];
 }
 

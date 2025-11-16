@@ -1,8 +1,8 @@
 query qryUsers @auth(level: NO_ACCESS) {
   userss {
     userid
-    name
     email
+    name    
   }
 }
 

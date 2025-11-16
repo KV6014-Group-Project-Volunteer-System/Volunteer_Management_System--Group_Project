@@ -1,5 +1,6 @@
 import { signInWithPopup } from 'firebase/auth';
 import { apple_provider, auth, google_provider } from '../../config/firebase_config';
+import { add_user } from "../../config/volunteering_service";
 
 export function SingleSignOnForm(props) {
     async function handle_sso_google_login(e) {
@@ -8,20 +9,22 @@ export function SingleSignOnForm(props) {
         let user_credential;
 
         try {
-            const user_credential = await signInWithPopup(auth, google_provider);
+            user_credential = await signInWithPopup(auth, google_provider);
         } catch (error) {
             props.set_runtime_error(error)
         }
 
-        // add_user_to_db(user_credential);
+        add_user_to_db(user_credential);
 
     }
 
     async function handle_sso_apple_login(e) {
         e.preventDefault();
+
         let user_credential;
+
         try {
-            const user_credential = await signInWithPopup(auth, apple_provider);
+            user_credential = await signInWithPopup(auth, apple_provider);
         } catch (error) {
             props.set_runtime_error(error)
         }

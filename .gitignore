@@ -9,5 +9,5 @@ node_modules
 # Firebase runtime logs
 dataconnect-debug.log
 firebase-debug.log
-pglite-debug.logpackage-lock.json
+pglite-debug.log
 ui-debug.log

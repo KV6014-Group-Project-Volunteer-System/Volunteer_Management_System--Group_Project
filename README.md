@@ -60,8 +60,10 @@ To run these commands, you will simply need to be within the root folder of the 
 Folder: /volunteer_management_system/
 
 * ```npx firebase deploy --only hosting```: Deploys only the frontend (the hosting) part of our website. If you attempt to run the command without the ```--only hosting``` flag, you will receive an error as Google Cloud Functions requires me to change the billing plan of the platform. 
-* ```npx firebase emulators:start``` : Starts a test environment of the application on your computer using several different ports.
+* ```npx firebase emulators:start```: Starts a test environment of the application on your computer using several different ports.
+* ```npx firebase emulators:start --only dataconnect```: Only starts a test environment for the dataconnect aspect of the application. This allows you to execute queries on a local database version of the one on Firebase.
 * ```npx firebase dataconnect:sdk:generate --watch```: Re-generates the DataConnect SDK in the frontend application (```/client/web/app```) to reflect any changes made in the ```/dataconnect``` folder.
+
 
 # To Do
 * Add more pages to frontend

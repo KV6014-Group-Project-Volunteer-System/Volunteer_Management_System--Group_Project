@@ -1,5 +1,6 @@
 import AuthenticationPage from "./pages/AuthenticationPage";
-import { NotFound } from "./pages/NotFound";
+import AccountDetails from "./pages/AccountDetails";
+import NotFound from "./pages/NotFound";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 export default function App() {
@@ -7,6 +8,7 @@ export default function App() {
         <Router>
             <Routes>
                 <Route path="/" element={<AuthenticationPage />} />
+                <Route path="/myaccount" element={<AccountDetails />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
         </Router>

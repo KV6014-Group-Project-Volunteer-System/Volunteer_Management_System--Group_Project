@@ -27,7 +27,7 @@ export default function AuthenticationPage() {
       <RegisterForm set_runtime_error={set_runtime_error} />
       <LoginForm set_runtime_error={set_runtime_error} />
       <SingleSignOnForm set_runtime_error={set_runtime_error} />
-      <p>By clicking continue, you agree to our Terms of Service and Privacy Policy</p>
+      <p className="paragraph">By clicking continue, you agree to our Terms of Service and Privacy Policy</p>
       <p>Current User: {user?.email}, {user?.uid}</p>
       <Logout set_runtime_error={set_runtime_error} />
     </>

@@ -14,8 +14,8 @@ export default function AccountDetails() {
     const [qualifications, set_qualifications] = useState("");
     const [weekly_hour_preferences, set_weekly_hour_preferences] = useState("");
     const [user, set_user] = useState(null);
-    const [error, set_error] = useState({});
-    const [error2, set_error2] = useState(null);
+    // const [error, set_error] = useState({});
+    const [error, set_error] = useState(null);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
@@ -48,6 +48,8 @@ export default function AccountDetails() {
 
     async function handle_postcode(e) {
         e.preventDefault();
+        set_error(null);
+
         if (postcode.length > 0) {
             const cleaned_postcode = postcode.replace(" ", "");
 
@@ -57,17 +59,15 @@ export default function AccountDetails() {
                 set_city_residence(result.admin_district);
             } else {
                 // Invalid Postcode
-                set_error(prev => ({
-                    ...prev,
-                    postcode: "Invalid Postcode"
-                }));
+                set_error({postcode: `${cleaned_postcode} is not a valid postcode`})
+                set_city_residence("");
             }
         }
     }
 
     async function handle_form_submit(e) {
         e.preventDefault();
-        set_error2(null);
+        set_error(null);
 
         // Validate the input from the user through the backend
                 try {
@@ -139,7 +139,7 @@ export default function AccountDetails() {
                             onChange={e => set_firstname(e.target.value)}
                             required
                         />
-                        <FormFieldError message={error2?.unknown}/>
+                        <FormFieldError message={error?.firstname}/>
                     </div>
 
                     <div className="form-row">
@@ -151,6 +151,7 @@ export default function AccountDetails() {
                             onChange={e => set_surname(e.target.value)}
                             required
                         />
+                        <FormFieldError message={error?.surname}/>
                     </div>
 
                     <div>
@@ -164,6 +165,7 @@ export default function AccountDetails() {
                             onChange={e => set_date_of_birth(e.target.value)}
                             required
                         />
+                        <FormFieldError message={error?.date_of_birth}/>
                     </div>
 
                     <div>
@@ -176,7 +178,7 @@ export default function AccountDetails() {
                             required
                         />
                         <button onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
-                        {error && <p>{error["postcode"]}</p>}
+                        <FormFieldError message={error?.postcode}/>
                     </div>
 
                     <div className="form-row">
@@ -198,6 +200,7 @@ export default function AccountDetails() {
                             onChange={e => set_qualifications(e.target.value)}
                             required
                         />
+                        <FormFieldError message={error?.qualifications}/>
                     </div>
 
                     <div className="form-row">
@@ -212,6 +215,7 @@ export default function AccountDetails() {
                             max="168"
                             required
                         />
+                        <FormFieldError message={error?.weekly_hour_preferences}/>
                     </div>
                 </div >
                 <button className="btn btn-submit">Save Details</button>

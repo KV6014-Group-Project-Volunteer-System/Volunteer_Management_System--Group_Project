@@ -92,8 +92,6 @@ export default function AccountDetails() {
 
             console.log("Data:", JSON.stringify(data, null, 2)); // pretty-print
 
-
-
         } catch (error) {
             console.log(`Fetch Error: ${error}`);
             return null
@@ -108,6 +106,8 @@ export default function AccountDetails() {
         // TODO: make the backend into the code that I used in software architecture
         // TODO: finish the backend validation
         // TODO: Update the Database
+        // TODO: Add the code to get the user's current information and populate it into the fields.
+
         
     }
 
@@ -197,6 +197,7 @@ export default function AccountDetails() {
                             value={city_residence}
                             readOnly
                         />
+                        <br/> <br/>
                     </div>
 
                     <div className="form-row">
@@ -213,7 +214,7 @@ export default function AccountDetails() {
 
                     <div className="form-row">
                         <label htmlFor="weekly-hour-availability">Weekly Hour Availability *</label>
-                        <p className="paragraph">Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.</p>
+                        <p className="paragraph">Specifying your weekly availability will help enable us to inform you when you are reaching your desired limit. This can help to reduce burnout.</p>
                         <input
                             type="number"
                             id="weekly-hour-availability"

@@ -35,8 +35,8 @@ export default function AccountDetails() {
 
             if (data.status === 200) {
                 return data.result;
-            } 
-        } catch(error) {
+            }
+        } catch (error) {
             console.log(error);
             return null;
         }
@@ -46,7 +46,7 @@ export default function AccountDetails() {
         e.preventDefault();
         if (postcode.length >= 5) {
             const cleaned_postcode = postcode.replace(" ", "");
-            
+
             const result = await lookup_postcode(cleaned_postcode);
 
             if (result) {
@@ -89,38 +89,36 @@ export default function AccountDetails() {
             <form onSubmit={handle_form_submit} className="account-details-form">
                 <div className="form-row">
                     <h2>Personal Details</h2>
+
+                    <label htmlFor="firstname">Firstname *Required</label>
+                    <input
+                        type="text"
+                        id="firstname"
+                        value={firstname}
+                        onChange={e => set_firstname(e.target.value)}
+                    />
+
+                    <label htmlFor="surname">Surname *Required</label>
+                    <input
+                        type="text"
+                        id="surname"
+                        value={surname}
+                        onChange={e => set_surname(e.target.value)}
+                    />
+
+                    <label htmlFor="date-of-birth">Date of Birth *Required</label>
+                    <input
+                        type="date"
+                        id="date-of-birth"
+                        min="01/01/1945"
+                        max={get_current_date}
+                        value={date_of_birth}
+                        onChange={e => set_date_of_birth(e.target.value)}
+                    />
+
                     <ul>
                         <li>
-                            <label htmlFor="firstname">Firstname</label>
-                            <input
-                                type="text"
-                                id="firstname"
-                                value={firstname}
-                                onChange={e => set_firstname(e.target.value)}
-                            />
-                        </li>
-                        <li>
-                            <label htmlFor="surname">Surname</label>
-                            <input
-                                type="text"
-                                id="surname"
-                                value={surname}
-                                onChange={e => set_surname(e.target.value)}
-                            />
-                        </li>
-                        <li>
-                            <label htmlFor="date-of-birth">Date of Birth</label>
-                            <input
-                                type="date"
-                                id="date-of-birth"
-                                min="01/01/1945"
-                                max={get_current_date}
-                                value={date_of_birth}
-                                onChange={e => set_date_of_birth(e.target.value)}
-                            />
-                        </li>
-                        <li>
-                            <label htmlFor="home-address-postcode">Home Address Postcode</label>
+                            <label htmlFor="home-address-postcode">Home Address Postcode *Required</label>
                             <input
                                 type="text"
                                 id="home-address-postcode"
@@ -128,40 +126,36 @@ export default function AccountDetails() {
                                 onChange={e => set_postcode(e.target.value)}
                             />
                             <button onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
-                            {postcode_error && <p style={{ color: "red" }}>{postcode_error}</p>}
-                        </li>
-                        <li>
-                            <label htmlFor="home-address-city">City of Residence</label>
-                            <input
-                                type="text"
-                                id="home-address-city"
-                                value={city_residence}
-                                readOnly
-                            />
-                        </li>
-                        <li>
-                            <label htmlFor="qualifications">Qualifications</label>
-                            <input
-                                type="text"
-                                id="qualifications"
-                                value={qualifications}
-                                onChange={e => set_qualifications(e.target.value)}
-                            />
-                        </li>
-                        <li>
-                            <label htmlFor="weekly-hour-availability">Weekly Hour Availability</label>
-                            <p className="paragraph">Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.</p>
-                            <input
-                                type="text"
-                                id="weekly-hour-availability"
-                                value={weekly_hour_preferences}
-                                onChange={e => set_weekly_hour_preferences(e.target.value)}
-                            />
                         </li>
                     </ul>
-                </div>
+
+                    <label htmlFor="home-address-city">City of Residence</label>
+                    <input
+                        type="text"
+                        id="home-address-city"
+                        value={city_residence}
+                        readOnly
+                    />
+
+                    <label htmlFor="qualifications">Qualifications  *Required</label>
+                    <input
+                        type="text"
+                        id="qualifications"
+                        value={qualifications}
+                        onChange={e => set_qualifications(e.target.value)}
+                    />
+
+                    <label htmlFor="weekly-hour-availability">Weekly Hour Availability  <b>*Required</b></label>
+                    <p className="paragraph">Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.</p>
+                    <input
+                        type="text"
+                        id="weekly-hour-availability"
+                        value={weekly_hour_preferences}
+                        onChange={e => set_weekly_hour_preferences(e.target.value)}
+                    />
+                </div >
                 <button className="btn btn-submit">Save Details</button>
-            </form>
+            </form >
         </>
 
     )

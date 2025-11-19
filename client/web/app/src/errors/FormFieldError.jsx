@@ -1,5 +1,4 @@
 export default function FormFieldError({message}) {
-    console.log("FormFieldError: ", message)
     return (
         <>
             {Array.isArray(message) ? (

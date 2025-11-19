@@ -113,8 +113,6 @@ export default function AccountDetails() {
 
         return current_date
     }
-    console.log("Main: ", error2)
-    console.log("Main 2: ", error2?.unknown)
 
 
     return (

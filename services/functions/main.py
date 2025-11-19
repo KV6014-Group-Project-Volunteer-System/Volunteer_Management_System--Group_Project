@@ -4,7 +4,8 @@
 
 from firebase_functions import https_fn
 from firebase_functions.options import set_global_options
-from firebase_admin import initialize_app, credentials, auth
+from firebase_admin import initialize_app
+import json
 
 # For cost control, you can set the maximum number of containers that can be
 # running at the same time. This helps mitigate the impact of unexpected
@@ -15,7 +16,75 @@ set_global_options(max_instances=10)
 
 initialize_app()
 
+def cors_response(body, status=200):
+    return https_fn.Response(
+        body,
+        status=status,
+        headers={
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Headers": "*",
+            "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
+        }
+    )
+
 @https_fn.on_request()
 def api_login(req: https_fn.Request) -> https_fn.Response:
     
     return https_fn.Response("Hello world!")
+
+@https_fn.on_request()
+def api_profile_details(req: https_fn.Request) -> https_fn.Response:
+    # Always handle OPTIONS (preflight)
+    if req.method == "OPTIONS":
+        return cors_response("", status=204)
+
+    # ❗ Even for invalid methods, return CORS headers
+    if req.method != "POST":
+        return cors_response(
+            json.dumps({"error": f"Method {req.method} not allowed", "test": "i just want to see if the message is added to the screen"}),
+            status=405
+        )
+
+    try:
+        data = req.get_json()  # Parse JSON body
+    except:
+        return https_fn.Response("Invalid JSON", status=400)
+    
+    errors: dict = {}
+
+    # -----------------------
+    # 1. Firstname
+    # -----------------------
+    firstname = (data.get("firstname") or "").strip()
+    if not firstname:
+        errors["firstname"] = "Firstname is required."
+    elif not firstname.isalpha():
+        errors["firstname"] = "Firstname must contain letters only."
+
+    # -----------------------
+    # 2. Surname
+    # -----------------------
+    surname = (data.get("surname") or "").strip()
+    if not surname:
+        errors["surname"] = "Surname is required."
+    elif not surname.isalpha():
+        errors["surname"] = "Surname must contain letters only."
+
+    unknown = (data.get("unknown") or "").strip()
+    if not unknown:
+        errors["unknown"] = "This is a test"
+    # Firstname
+    # Surname
+    # Date of Birth
+    # Home Address Postcode <- which is already handled
+    # Qualifications
+    # Weekly Hour availablity
+        # -----------------------
+    # Return results
+    # -----------------------
+    if errors:
+        return cors_response(json.dumps({"error": errors}), status=400)
+
+    # Return empty JSON
+    return cors_response(json.dumps({}), status=201)

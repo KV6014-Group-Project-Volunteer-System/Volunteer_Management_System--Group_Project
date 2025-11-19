@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { auth } from '../config/firebase_config'
-import { handle_auth_state_change } from "../config/volunteering_service";
+import { get_response_error, handle_auth_state_change } from "../config/volunteering_service_utils";
 import { useNavigate } from "react-router-dom";
+import FormFieldError from "../errors/FormFieldError";
 
 export default function AccountDetails() {
     const navigate = useNavigate();
@@ -13,7 +14,8 @@ export default function AccountDetails() {
     const [qualifications, set_qualifications] = useState("");
     const [weekly_hour_preferences, set_weekly_hour_preferences] = useState("");
     const [user, set_user] = useState(null);
-    const [postcode_error, set_postcode_error] = useState("");
+    const [error, set_error] = useState({});
+    const [error2, set_error2] = useState(null);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
@@ -21,12 +23,14 @@ export default function AccountDetails() {
         return () => unsubscribe();
     }, [auth]);
 
+
+
     // Navigate the user to the login screen if they are not signed in.
     if (user == null) {
         navigate("/")
     }
 
-    // Load the field from the database should they exist
+    // Load the field from the database should it exist
 
     async function lookup_postcode(postcode) {
         try {
@@ -44,7 +48,7 @@ export default function AccountDetails() {
 
     async function handle_postcode(e) {
         e.preventDefault();
-        if (postcode.length >= 5) {
+        if (postcode.length > 0) {
             const cleaned_postcode = postcode.replace(" ", "");
 
             const result = await lookup_postcode(cleaned_postcode);
@@ -53,16 +57,50 @@ export default function AccountDetails() {
                 set_city_residence(result.admin_district);
             } else {
                 // Invalid Postcode
-                set_postcode_error("Postcode not found.");
+                set_error(prev => ({
+                    ...prev,
+                    postcode: "Invalid Postcode"
+                }));
             }
         }
     }
 
-    function handle_form_submit(e) {
+    async function handle_form_submit(e) {
         e.preventDefault();
-        // Validate the input from the user through the backend
+        set_error2(null);
 
-        // Update the Database
+        // Validate the input from the user through the backend
+                try {
+            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details", 
+                {
+                    method: "POST",
+                    headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    firstname,
+                    surname,
+                    date_of_birth,
+                    postcode,
+                    city_residence,
+                    qualifications,
+                    weekly_hour_preferences
+                })
+                }
+            );
+            const data = await response.json();
+
+            console.log("Data:", JSON.stringify(data, null, 2)); // pretty-print
+
+            if (response.status === 400) {
+                set_error2(get_response_error(data))
+            }
+
+        } catch (error) {
+            console.log(`Fetch Error: ${error}`);
+            return null
+        }
+        // TODO: Update the Database
     }
 
     function get_current_date() {
@@ -71,10 +109,13 @@ export default function AccountDetails() {
         let day = date.getDate();
         let month = date.getMonth() + 1;
         let year = date.getFullYear();
-        let current_date = `${day}/${month}/${year}`;
+        let current_date = `${year}-${month}-${day}`;
 
         return current_date
     }
+    console.log("Main: ", error2)
+    console.log("Main 2: ", error2?.unknown)
+
 
     return (
         <>
@@ -87,76 +128,96 @@ export default function AccountDetails() {
                 saving you from having to constantly re-enter it later in the future.
             </p>
             <form onSubmit={handle_form_submit} className="account-details-form">
-                <div className="form-row">
-                    <h2>Personal Details</h2>
+                <div className="form-section">
+                    <h2 className="header2">Personal Details</h2>
+                    <p className="paragraph">Please enter data for all fields marked with an asterisk (*)</p>
 
-                    <label htmlFor="firstname">Firstname *Required</label>
-                    <input
-                        type="text"
-                        id="firstname"
-                        value={firstname}
-                        onChange={e => set_firstname(e.target.value)}
-                    />
+                    <div className="form-row">
+                        <label htmlFor="firstname">Firstname *</label>
+                        <input
+                            type="text"
+                            id="firstname"
+                            value={firstname}
+                            onChange={e => set_firstname(e.target.value)}
+                            required
+                        />
+                        <FormFieldError message={error2?.unknown}/>
+                    </div>
 
-                    <label htmlFor="surname">Surname *Required</label>
-                    <input
-                        type="text"
-                        id="surname"
-                        value={surname}
-                        onChange={e => set_surname(e.target.value)}
-                    />
+                    <div className="form-row">
+                        <label htmlFor="surname">Surname *</label>
+                        <input
+                            type="text"
+                            id="surname"
+                            value={surname}
+                            onChange={e => set_surname(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                    <label htmlFor="date-of-birth">Date of Birth *Required</label>
-                    <input
-                        type="date"
-                        id="date-of-birth"
-                        min="01/01/1945"
-                        max={get_current_date}
-                        value={date_of_birth}
-                        onChange={e => set_date_of_birth(e.target.value)}
-                    />
+                    <div>
+                        <label htmlFor="date-of-birth">Date of Birth *</label>
+                        <input
+                            type="date"
+                            id="date-of-birth"
+                            min="1945-01-01"
+                            max={get_current_date()}
+                            value={date_of_birth}
+                            onChange={e => set_date_of_birth(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                    <ul>
-                        <li>
-                            <label htmlFor="home-address-postcode">Home Address Postcode *Required</label>
-                            <input
-                                type="text"
-                                id="home-address-postcode"
-                                value={postcode}
-                                onChange={e => set_postcode(e.target.value)}
-                            />
-                            <button onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
-                        </li>
-                    </ul>
+                    <div>
+                        <label htmlFor="home-address-postcode">Home Address Postcode *</label>
+                        <input
+                            type="text"
+                            id="home-address-postcode"
+                            value={postcode}
+                            onChange={e => set_postcode(e.target.value)}
+                            required
+                        />
+                        <button onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
+                        {error && <p>{error["postcode"]}</p>}
+                    </div>
 
-                    <label htmlFor="home-address-city">City of Residence</label>
-                    <input
-                        type="text"
-                        id="home-address-city"
-                        value={city_residence}
-                        readOnly
-                    />
+                    <div className="form-row">
+                        <label htmlFor="home-address-city">City of Residence</label>
+                        <input
+                            type="text"
+                            id="home-address-city"
+                            value={city_residence}
+                            readOnly
+                        />
+                    </div>
 
-                    <label htmlFor="qualifications">Qualifications  *Required</label>
-                    <input
-                        type="text"
-                        id="qualifications"
-                        value={qualifications}
-                        onChange={e => set_qualifications(e.target.value)}
-                    />
+                    <div className="form-row">
+                        <label htmlFor="qualifications">Qualifications  *</label>
+                        <input
+                            type="text"
+                            id="qualifications"
+                            value={qualifications}
+                            onChange={e => set_qualifications(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                    <label htmlFor="weekly-hour-availability">Weekly Hour Availability  <b>*Required</b></label>
-                    <p className="paragraph">Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.</p>
-                    <input
-                        type="text"
-                        id="weekly-hour-availability"
-                        value={weekly_hour_preferences}
-                        onChange={e => set_weekly_hour_preferences(e.target.value)}
-                    />
+                    <div className="form-row">
+                        <label htmlFor="weekly-hour-availability">Weekly Hour Availability *</label>
+                        <p className="paragraph">Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.</p>
+                        <input
+                            type="number"
+                            id="weekly-hour-availability"
+                            value={weekly_hour_preferences}
+                            onChange={e => set_weekly_hour_preferences(e.target.value)}
+                            min="1"
+                            max="168"
+                            required
+                        />
+                    </div>
                 </div >
                 <button className="btn btn-submit">Save Details</button>
             </form >
         </>
-
     )
 }

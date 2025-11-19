@@ -2,7 +2,7 @@ import { useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase_config";
 import { AuthenticationError } from "../../errors/AuthenticationErrors";
-import { add_user } from "../../config/volunteering_service";
+import { add_user } from "../../config/volunteering_service_utils";
 import { useNavigate } from "react-router-dom";
 
 export function RegisterForm(props) {

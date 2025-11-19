@@ -4,7 +4,7 @@ import { RegisterForm } from "../components/authentication/RegisterForm"
 import { LoginForm } from "../components/authentication/LoginForm"
 import { SingleSignOnForm } from "../components/authentication/SingleSignOnForm"
 import { Logout } from "../components/authentication/Logout"
-import { handle_auth_state_change } from "../config/volunteering_service"
+import { handle_auth_state_change } from "../config/volunteering_service_utils"
 import { useEffect } from "react"
 
 export default function AuthenticationPage() {

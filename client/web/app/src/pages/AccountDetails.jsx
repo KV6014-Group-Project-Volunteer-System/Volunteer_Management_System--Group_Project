@@ -59,7 +59,7 @@ export default function AccountDetails() {
                 set_city_residence(result.admin_district);
             } else {
                 // Invalid Postcode
-                set_error({postcode: `${cleaned_postcode} is not a valid postcode`})
+                set_error({ postcode: `${cleaned_postcode} is not a valid postcode` })
                 set_city_residence("");
             }
         }
@@ -70,37 +70,45 @@ export default function AccountDetails() {
         set_error(null);
 
         // Validate the input from the user through the backend
-                try {
-            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details", 
+        try {
+            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details",
                 {
                     method: "POST",
                     headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    firstname,
-                    surname,
-                    date_of_birth,
-                    postcode,
-                    city_residence,
-                    qualifications,
-                    weekly_hour_preferences
-                })
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        firstname,
+                        surname,
+                        date_of_birth,
+                        postcode,
+                        city_residence,
+                        qualifications,
+                        weekly_hour_preferences
+                    })
                 }
             );
             const data = await response.json();
 
             console.log("Data:", JSON.stringify(data, null, 2)); // pretty-print
 
-            if (response.status === 400) {
-                set_error2(get_response_error(data))
-            }
+
 
         } catch (error) {
             console.log(`Fetch Error: ${error}`);
             return null
         }
+
+        // Display the errors on the screen in their relevant positions
+        if (response.status === 400) {
+            set_error(get_response_error(data))
+        }
+
+        // TODO: decompose this UI code
+        // TODO: make the backend into the code that I used in software architecture
+        // TODO: finish the backend validation
         // TODO: Update the Database
+        
     }
 
     function get_current_date() {
@@ -139,7 +147,7 @@ export default function AccountDetails() {
                             onChange={e => set_firstname(e.target.value)}
                             required
                         />
-                        <FormFieldError message={error?.firstname}/>
+                        <FormFieldError message={error?.firstname} />
                     </div>
 
                     <div className="form-row">
@@ -151,7 +159,7 @@ export default function AccountDetails() {
                             onChange={e => set_surname(e.target.value)}
                             required
                         />
-                        <FormFieldError message={error?.surname}/>
+                        <FormFieldError message={error?.surname} />
                     </div>
 
                     <div>
@@ -165,7 +173,7 @@ export default function AccountDetails() {
                             onChange={e => set_date_of_birth(e.target.value)}
                             required
                         />
-                        <FormFieldError message={error?.date_of_birth}/>
+                        <FormFieldError message={error?.date_of_birth} />
                     </div>
 
                     <div>
@@ -178,7 +186,7 @@ export default function AccountDetails() {
                             required
                         />
                         <button onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
-                        <FormFieldError message={error?.postcode}/>
+                        <FormFieldError message={error?.postcode} />
                     </div>
 
                     <div className="form-row">
@@ -200,7 +208,7 @@ export default function AccountDetails() {
                             onChange={e => set_qualifications(e.target.value)}
                             required
                         />
-                        <FormFieldError message={error?.qualifications}/>
+                        <FormFieldError message={error?.qualifications} />
                     </div>
 
                     <div className="form-row">
@@ -215,7 +223,7 @@ export default function AccountDetails() {
                             max="168"
                             required
                         />
-                        <FormFieldError message={error?.weekly_hour_preferences}/>
+                        <FormFieldError message={error?.weekly_hour_preferences} />
                     </div>
                 </div >
                 <button className="btn btn-submit">Save Details</button>

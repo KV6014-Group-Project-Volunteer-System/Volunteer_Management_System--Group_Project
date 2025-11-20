@@ -34,6 +34,19 @@ def api_login(req: https_fn.Request) -> https_fn.Response:
     return https_fn.Response("Hello world!")
 
 @https_fn.on_request()
+def api_test(req: https_fn.Request) -> https_fn.Response:
+    # Make new request class <- already done by the library
+    # Make new endpoint class
+    # Make new response class <- already done by the library
+    # alter response to include CORS by default, and to add http headers to set the available pre-flight options
+
+    # get data, status code and headers from the endpoint
+
+    # set the status code and headers in the response
+    # set the json data in the reponse
+    return https_fn.Response("Hello world!")
+
+@https_fn.on_request()
 def api_profile_details(req: https_fn.Request) -> https_fn.Response:
     # Always handle OPTIONS (preflight)
     if req.method == "OPTIONS":

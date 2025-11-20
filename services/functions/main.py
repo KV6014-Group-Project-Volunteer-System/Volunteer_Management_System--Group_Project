@@ -6,6 +6,10 @@ from firebase_functions import https_fn
 from firebase_functions.options import set_global_options
 from firebase_admin import initialize_app
 import json
+from classes.Endpoint import Endpoint
+from classes.ApiKey import ApiKey
+from classes.ClientError import ClientError
+
 
 # For cost control, you can set the maximum number of containers that can be
 # running at the same time. This helps mitigate the impact of unexpected
@@ -28,6 +32,13 @@ def cors_response(body, status=200):
         }
     )
 
+def get_default_headers() -> dict[str, str]:
+    return {
+            "Content-Type": "application/json",
+            "Content-langauge": "en",
+            "Access-Control-Allow-Origin": "*"
+    }
+
 @https_fn.on_request()
 def api_login(req: https_fn.Request) -> https_fn.Response:
     
@@ -47,6 +58,32 @@ def api_test(req: https_fn.Request) -> https_fn.Response:
     return https_fn.Response("Hello world!")
 
 @https_fn.on_request()
+def api_test2(req: https_fn.Request) -> https_fn.Response:
+    # Make new endpoint class
+    try:
+        test_class = Endpoint(req, ApiKey("hello there"))
+        data = test_class.get_data()
+        status_code: int = test_class.get_status_code()
+        headers: dict[str, str] = test_class.get_http_headers()
+    except ClientError as ex:
+        error_message: str = ex.get_message()
+        errors: dict[str, str] = ex.get_errors()
+        data = {"error_message": error_message}
+
+        # Only append error data if there is any
+        if len(errors) > 0:
+            data["error"] = errors # type: ignore
+
+        status_code = ex.get_status_code()
+        headers={}
+
+    # Append default headers
+    headers.update(get_default_headers())
+
+    # TODO: Have validation errors be stacked into an array before returning a client error
+    return https_fn.Response(json.dumps(data), status=status_code, headers=headers)
+
+@https_fn.on_request()
 def api_profile_details(req: https_fn.Request) -> https_fn.Response:
     # Always handle OPTIONS (preflight)
     if req.method == "OPTIONS":
@@ -58,7 +95,7 @@ def api_profile_details(req: https_fn.Request) -> https_fn.Response:
             json.dumps({"error": f"Method {req.method} not allowed", "test": "i just want to see if the message is added to the screen"}),
             status=405
         )
-
+    
     try:
         data = req.get_json()  # Parse JSON body
     except:

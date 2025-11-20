@@ -214,11 +214,11 @@ export default function AccountDetails() {
                     </div>
 
                     <div className="form-row">
-                        <label htmlFor="weekly-hour-availability">Weekly Hour Availability *</label>
+                        <label htmlFor="weekly-hour-preference">Weekly Hour Preference *</label>
                         <p className="paragraph">Specifying your weekly availability will help enable us to inform you when you are reaching your desired limit. This can help to reduce burnout.</p>
                         <input
                             type="number"
-                            id="weekly-hour-availability"
+                            id="weekly-hour-preference"
                             value={weekly_hour_preferences}
                             onChange={e => set_weekly_hour_preferences(e.target.value)}
                             min="1"

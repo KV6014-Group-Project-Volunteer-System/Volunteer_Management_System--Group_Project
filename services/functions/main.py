@@ -9,6 +9,7 @@ import json
 from classes.Endpoint import Endpoint
 from classes.ApiKey import ApiKey
 from classes.ClientError import ClientError
+from classes.ProfileDetails import ProfileDetails
 
 
 # For cost control, you can set the maximum number of containers that can be
@@ -36,7 +37,8 @@ def get_default_headers() -> dict[str, str]:
     return {
             "Content-Type": "application/json",
             "Content-langauge": "en",
-            "Access-Control-Allow-Origin": "*"
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Headers": "*",
     }
 
 @https_fn.on_request()
@@ -65,6 +67,33 @@ def api_test2(req: https_fn.Request) -> https_fn.Response:
         data = test_class.get_data()
         status_code: int = test_class.get_status_code()
         headers: dict[str, str] = test_class.get_http_headers()
+    except ClientError as ex:
+        error_message: str = ex.get_message()
+        errors: dict[str, str] = ex.get_errors()
+        data = {"error_message": error_message}
+
+        # Only append error data if there is any
+        if len(errors) > 0:
+            data["error"] = errors # type: ignore
+
+        status_code = ex.get_status_code()
+        headers={}
+
+    # Append default headers
+    headers.update(get_default_headers())
+
+    # TODO: Have validation errors be stacked into an array before returning a client error
+    return https_fn.Response(json.dumps(data), status=status_code, headers=headers)
+
+
+@https_fn.on_request()
+def api_profile_details_test(req: https_fn.Request) -> https_fn.Response:
+    # Make new endpoint class
+    try:
+        profile_details = ProfileDetails(req, ApiKey("hello there"))
+        data = profile_details.get_data()
+        status_code: int = profile_details.get_status_code()
+        headers: dict[str, str] = profile_details.get_http_headers()
     except ClientError as ex:
         error_message: str = ex.get_message()
         errors: dict[str, str] = ex.get_errors()

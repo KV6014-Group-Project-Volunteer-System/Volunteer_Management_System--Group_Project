@@ -71,7 +71,7 @@ export default function AccountDetails() {
 
         // Validate the input from the user through the backend
         try {
-            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details",
+            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details_test",
                 {
                     method: "POST",
                     headers: {
@@ -92,15 +92,16 @@ export default function AccountDetails() {
 
             console.log("Data:", JSON.stringify(data, null, 2)); // pretty-print
 
+            // Display the errors on the screen in their relevant positions
+            if (response.status === 400) {
+                set_error(get_response_error(data))
+            }
+
         } catch (error) {
             console.log(`Fetch Error: ${error}`);
             return null
         }
 
-        // Display the errors on the screen in their relevant positions
-        if (response.status === 400) {
-            set_error(get_response_error(data))
-        }
 
         // TODO: decompose this UI code
         // TODO: make the backend into the code that I used in software architecture
@@ -108,7 +109,7 @@ export default function AccountDetails() {
         // TODO: Update the Database
         // TODO: Add the code to get the user's current information and populate it into the fields.
 
-        
+
     }
 
     function get_current_date() {
@@ -185,7 +186,7 @@ export default function AccountDetails() {
                             onChange={e => set_postcode(e.target.value)}
                             required
                         />
-                        <button onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
+                        <button type="button" onClick={handle_postcode} className="btn btn-postcode">Search for Postcode</button>
                         <FormFieldError message={error?.postcode} />
                     </div>
 
@@ -197,7 +198,7 @@ export default function AccountDetails() {
                             value={city_residence}
                             readOnly
                         />
-                        <br/> <br/>
+                        <br /> <br />
                     </div>
 
                     <div className="form-row">

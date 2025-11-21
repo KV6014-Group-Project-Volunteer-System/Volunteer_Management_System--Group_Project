@@ -35,7 +35,7 @@ class ProfileDetails(Endpoint):
 
         for param in request_data:
             if param not in expected_keys:
-                print(f"Unexpected Key: {param}")
+                print(f"Unexpected Key: {param}, (Value: {request_data[param]})")
 
         # Check alphabetical
         if firstname and (not isinstance(firstname, str) or not firstname.isalpha()):
@@ -71,6 +71,7 @@ class ProfileDetails(Endpoint):
 
         if weekly_hour_preferences and not isinstance(weekly_hour_preferences, int):
             errors["weekly_hour_preferences"] = "Weekly Hour Preference must be an integer"
+            print(type(weekly_hour_preferences))
             
         if errors:
             raise ClientError(code=400, errors=errors)

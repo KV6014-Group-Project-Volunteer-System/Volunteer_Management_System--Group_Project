@@ -87,7 +87,7 @@ def api_test2(req: https_fn.Request) -> https_fn.Response:
 
 
 @https_fn.on_request()
-def api_profile_details_test(req: https_fn.Request) -> https_fn.Response:
+def api_profile_details(req: https_fn.Request) -> https_fn.Response:
     # Make new endpoint class
     try:
         profile_details = ProfileDetails(req, ApiKey("hello there"))
@@ -113,7 +113,7 @@ def api_profile_details_test(req: https_fn.Request) -> https_fn.Response:
     return https_fn.Response(json.dumps(data), status=status_code, headers=headers)
 
 @https_fn.on_request()
-def api_profile_details(req: https_fn.Request) -> https_fn.Response:
+def api_profile_details_og(req: https_fn.Request) -> https_fn.Response:
     # Always handle OPTIONS (preflight)
     if req.method == "OPTIONS":
         return cors_response("", status=204)

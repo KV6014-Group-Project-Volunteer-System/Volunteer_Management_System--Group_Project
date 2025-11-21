@@ -7,3 +7,11 @@ mutation qryAddUser($userid: String!, $email: String!) @auth(level: USER) {
     }
   )
 }
+
+mutation qryEditUserDetails($userid: string) {
+  users_edit(
+    data: {
+      
+    }
+  )
+}

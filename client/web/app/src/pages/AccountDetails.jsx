@@ -1,7 +1,8 @@
-import { useActionState, useEffect, useState } from "react"
-import { auth } from '../config/firebase_config'
+import { useEffect, useState } from "react";
+import { auth } from '../config/firebase_config';
 import { get_response_error, handle_auth_state_change } from "../config/volunteering_service_utils";
 import { useNavigate } from "react-router-dom";
+import parsePhoneNumberFromString, { AsYouType } from "libphonenumber-js";
 import FormFieldError from "../errors/FormFieldError";
 
 export default function AccountDetails() {
@@ -11,10 +12,12 @@ export default function AccountDetails() {
     const [date_of_birth, set_date_of_birth] = useState("");
     const [postcode, set_postcode] = useState("");
     const [city_residence, set_city_residence] = useState("");
+    const [phone_number, set_phone_number] = useState("");
+    const [e164_phone_number, set_e164_phone_number] = useState("");
     const [qualifications, set_qualifications] = useState("");
-    const [weekly_hour_preferences, set_weekly_hour_preferences] = useState("");
+    const [weekly_hour_preferences, set_weekly_hour_preferences] = useState(0);
+
     const [user, set_user] = useState(null);
-    // const [error, set_error] = useState({});
     const [error, set_error] = useState(null);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
@@ -65,13 +68,36 @@ export default function AccountDetails() {
         }
     }
 
+    function handle_phone_number(e) {
+        const raw = e;
+
+        // Format the phone number on screen
+        const formatter = new AsYouType("GB");
+        const formatted_text = formatter.input(raw);
+        set_phone_number(formatted_text);
+
+        // Convert the phone number to E.164
+        const parsed_number = parsePhoneNumberFromString(raw, "GB");
+
+        if (parsed_number && parsed_number.isValid()) {
+            set_e164_phone_number(parsed_number.number);
+        } else {
+            set_e164_phone_number("");
+        }
+
+        console.log(e164_phone_number);
+    }
+
     async function handle_form_submit(e) {
         e.preventDefault();
         set_error(null);
 
+        const weekly_hours_num =
+            weekly_hour_preferences === "" ? null : Number(weekly_hour_preferences);
+
         // Validate the input from the user through the backend
         try {
-            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details_test",
+            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details",
                 {
                     method: "POST",
                     headers: {
@@ -83,8 +109,9 @@ export default function AccountDetails() {
                         date_of_birth,
                         postcode,
                         city_residence,
+                        phone_number,
                         qualifications,
-                        weekly_hour_preferences
+                        weekly_hour_preferences: weekly_hours_num
                     })
                 }
             );
@@ -101,6 +128,8 @@ export default function AccountDetails() {
             console.log(`Fetch Error: ${error}`);
             return null
         }
+
+        //
 
 
         // TODO: decompose this UI code
@@ -199,6 +228,18 @@ export default function AccountDetails() {
                             readOnly
                         />
                         <br /> <br />
+                    </div>
+
+                    <div classname="form-row">
+                        <label htmlFor="phone-number">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone-number"
+                            value={phone_number}
+                            onChange={e => handle_phone_number(e.target.value)}
+                            required
+                        />
+                        <FormFieldError message={error?.phone_number} />
                     </div>
 
                     <div className="form-row">

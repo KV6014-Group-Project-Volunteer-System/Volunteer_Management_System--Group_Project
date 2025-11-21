@@ -1,17 +1,38 @@
 
 mutation qryAddUser($userid: String!, $email: String!) @auth(level: USER) {
-  users_insert(
+  tblUser_insert(
     data: {
-      userid: $userid
+      userID: $userid
       email: $email
     }
   )
 }
 
-mutation qryEditUserDetails($userid: string) {
-  users_edit(
+mutation UpdateCurrentUserProfile(
+  $userID: String!
+  $firstname: String
+  $surname: String
+  $dateOfBirth: Date
+  $postcode: String
+  $cityResidence: String
+  $qualifications: String
+  $weeklyHourPreference: Int
+) @auth(level: USER) {
+  tblUser_update(
+    key: { userID: $userID }
     data: {
-      
+      firstname: $firstname
+      surname: $surname
+      dateOfBirth: $dateOfBirth
+      postcode: $postcode
+      cityResidence: $cityResidence
+      qualifications: $qualifications
+      weeklyHourPreference: $weeklyHourPreference
     }
-  )
+  ) {
+    userID
+    firstname
+    surname
+    email # You can still return the email to confirm the record, without updating it
+  }
 }

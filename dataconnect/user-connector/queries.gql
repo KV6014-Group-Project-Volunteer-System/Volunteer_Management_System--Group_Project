@@ -1,8 +1,15 @@
 query qryUsers @auth(level: NO_ACCESS) {
-  userss {
-    userid
+  tblUsers{
+    userID
     email
-    name    
+    firstname
+    surname
+    dateOfBirth
+    postcode
+    cityResidence
+    phoneNumber
+    qualifications
+    weeklyHourPreference
   }
 }
 

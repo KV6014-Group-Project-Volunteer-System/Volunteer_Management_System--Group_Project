@@ -266,5 +266,5 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                     </ Link>
                 </div>
             )}
-        </form >)
+        </form >);
 }

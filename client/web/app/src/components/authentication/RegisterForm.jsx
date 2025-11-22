@@ -32,41 +32,57 @@ export function RegisterForm(props) {
         // Add the user to the database
         try {
             const result = await add_user(user_credential.user.uid, user_credential.user.email);
-        } catch(error) {
+        } catch (error) {
             props.set_runtime_error(error);
             return;
         }
 
         // Should everything succeed, redirect the user to the 'AccountDetails' screen
-        
+
     }
-    
+
     return (
-        <form onSubmit={handle_register_submit} className="create-account-form">
-            <div className="form-row">
-                <h2 className="header2">Create an Account</h2>
-                <p>Enter your email to sign up for this app</p>
-                <ul>
-                    <li>
-                        <input
-                            type="text"
-                            id="register_email"
-                            value={register_email}
-                            onChange={e => set_register_email(e.target.value)}
-                            placeholder="email@domain.com"
-                        />
-                    </li>
-                    <li>
-                        <input
-                            type="password"
-                            id="register_password"
-                            value={register_password}
-                            onChange={e => set_register_password(e.target.value)}
-                        />
-                    </li>
-                </ul>
+        <form onSubmit={handle_register_submit} className="space-y-6">
+            <div>
+                <h2 className="font-bold text-center" >Create an Account</h2>
+                <p className="text-center">Enter your email to sign up for this app</p>
+                <div className="mt-2">
+                    <label htmlFor="register_email" className="block text-sm/6 font-medium text-gray-900">
+                        Email address
+                    </label>
+                    <input
+                        type="email"
+                        id="register_email"
+                        value={register_email}
+                        onChange={e => set_register_email(e.target.value)}
+                        placeholder="email@domain.com"
+                        required
+                        autoComplete="email"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-green-600 sm:text-sm/6"
+                    />
+                </div>
+                <div className="mt-2">
+                    <label htmlFor="register_password" className="block text-sm/6 font-medium text-gray-900">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        id="register_password"
+                        value={register_password}
+                        onChange={e => set_register_password(e.target.value)}
+                        required
+                        autoComplete="current-password"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-green-600 sm:text-sm/6"
+                    />
+
+                </div>
             </div>
-            <button className="btn btn-submit">Register</button>
+            <div>
+                <button type="submit"
+                    className="flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Register
+                </button>
+            </div>
         </form>
     )
 }

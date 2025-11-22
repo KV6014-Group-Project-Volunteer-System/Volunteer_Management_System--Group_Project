@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { auth } from '../config/firebase_config';
 import { onAuthStateChanged } from "firebase/auth";
-
 import { useNavigate } from "react-router-dom";
 
 import DetailsForm from "../components/account-details/DetailsForm";

@@ -3,7 +3,7 @@ import FormFieldError from "../../errors/FormFieldError";
 import parsePhoneNumberFromString, { AsYouType } from "libphonenumber-js";
 import { edit_user_details, get_response_error } from "../../config/volunteering_service_utils";
 import { Link } from "react-router-dom";
-
+    
 
 export default function DetailsForm({ error, set_error, user, initial_values }) {
     const [firstname, set_firstname] = useState();

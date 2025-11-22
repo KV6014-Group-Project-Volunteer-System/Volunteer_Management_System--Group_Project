@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { auth } from '../config/firebase_config';
-import { get_response_error, handle_auth_state_change } from "../config/volunteering_service_utils";
+import { add_user, edit_user_details, get_response_error, handle_auth_state_change } from "../config/volunteering_service_utils";
 import { useNavigate } from "react-router-dom";
 import parsePhoneNumberFromString, { AsYouType } from "libphonenumber-js";
 import FormFieldError from "../errors/FormFieldError";
@@ -95,24 +95,18 @@ export default function AccountDetails() {
         const weekly_hours_num =
             weekly_hour_preferences === "" ? null : Number(weekly_hour_preferences);
 
+        let response = ""
+
+        const body_data = {firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences: weekly_hours_num}
         // Validate the input from the user through the backend
         try {
-            const response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details",
+            response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details",
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({
-                        firstname,
-                        surname,
-                        date_of_birth,
-                        postcode,
-                        city_residence,
-                        phone_number,
-                        qualifications,
-                        weekly_hour_preferences: weekly_hours_num
-                    })
+                    body: JSON.stringify(body_data)
                 }
             );
             const data = await response.json();
@@ -126,16 +120,33 @@ export default function AccountDetails() {
 
         } catch (error) {
             console.log(`Fetch Error: ${error}`);
-            return null
+            return
         }
 
+        if (response.status === 200) {
+            try {
+                const result = await edit_user_details({
+                    userID: user.uid,
+                    firstname: firstname, 
+                    surname: surname, 
+                    dateOfBirth: date_of_birth,
+                    postcode: postcode,
+                    cityResidence: city_residence,
+                    phoneNumber: phone_number,
+                    qualifications: qualifications,
+                    weeklyHourPreference: weekly_hours_num
+                });
+                
+            } catch (error) {
+                console.log(error)
+                set_error({form: "Database error: Please Try Again"})
+                return
+            }
+        }
         //
 
 
         // TODO: decompose this UI code
-        // TODO: make the backend into the code that I used in software architecture
-        // TODO: finish the backend validation
-        // TODO: Update the Database
         // TODO: Add the code to get the user's current information and populate it into the fields.
 
 
@@ -227,6 +238,7 @@ export default function AccountDetails() {
                             value={city_residence}
                             readOnly
                         />
+                        <FormFieldError message={error?.city_residence} />
                         <br /> <br />
                     </div>
 
@@ -270,6 +282,7 @@ export default function AccountDetails() {
                     </div>
                 </div >
                 <button className="btn btn-submit">Save Details</button>
+                <FormFieldError message={error?.form} />
             </form >
         </>
     )

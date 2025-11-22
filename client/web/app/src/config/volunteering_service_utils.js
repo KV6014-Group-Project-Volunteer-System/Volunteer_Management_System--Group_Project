@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails } from "@dataconnect/generated";
 
 // A list of Global functions to used within the application
 
@@ -15,37 +15,27 @@ export const handle_auth_state_change = (auth, set_user) => {
 };
 
 // Add the user to the database
-export async function add_user(userid, email) {
+export async function add_user(userID, email) {
     try {
-        const result = await qryAddUser({ userid, email });
+        console.log("this has triggered")
+        const result = await qryAddUser({ userID, email });
         return result;
     } catch (error) {
-        // throw new Error(`Database Error: ${error}`);
+        console.log(error);
+        // TODO: throw new Error(`Database Error: ${error}`);
     }
 }
 
-// error response
-// export const get_response_error = (error) => {
-//     if (error === null || error === undefined) {
-//         return null;
-//     }
+// Edit the details of the user
 
-//     if (error.response) {
-//         if (error.response.status === 400 && error.response.data) {
-//             const response_errors = error.response.data.errors;
-//             if (response_errors) {
-//                 const error_data = {};
-//                 for (const error_item of response_errors) {
-//                     error_data[error_item.field] = error_item.default_message;
-//                 }
-
-//                 return error_data
-//             }
-
-//             return null
-//         }
-//     }
-// }
+export async function edit_user_details({firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference }) {
+    try {
+        const result = await qryEditUserDetails( {firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference});
+        return result;
+    } catch (error) {
+        console.log("Dataconnect Error: ", error)
+    }
+}
 
 export const get_response_error = (data) => {
     if (data === null || data === undefined) {

@@ -11,6 +11,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryUsers*](#qryusers)
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
+  - [*qryEditUserDetails*](#qryedituserdetails)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `user-connector`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -94,11 +95,18 @@ Recall that executing the `qryUsers` query returns a `QueryPromise` that resolve
 The `data` property is an object of type `QryUsersData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
 export interface QryUsersData {
-  userss: ({
-    userid: string;
+  tblUsers: ({
+    userID: string;
     email: string;
-    name?: string | null;
-  } & Users_Key)[];
+    firstname?: string | null;
+    surname?: string | null;
+    dateOfBirth?: DateString | null;
+    postcode?: string | null;
+    cityResidence?: string | null;
+    phoneNumber?: string | null;
+    qualifications?: string | null;
+    weeklyHourPreference?: number | null;
+  } & tblUser_Key)[];
 }
 ```
 ### Using `qryUsers`'s action shortcut function
@@ -116,12 +124,12 @@ const { data } = await qryUsers();
 const dataConnect = getDataConnect(connectorConfig);
 const { data } = await qryUsers(dataConnect);
 
-console.log(data.userss);
+console.log(data.tblUsers);
 
 // Or, you can use the `Promise` API.
 qryUsers().then((response) => {
   const data = response.data;
-  console.log(data.userss);
+  console.log(data.tblUsers);
 });
 ```
 
@@ -143,12 +151,12 @@ const ref = qryUsersRef(dataConnect);
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await executeQuery(ref);
 
-console.log(data.userss);
+console.log(data.tblUsers);
 
 // Or, you can use the `Promise` API.
 executeQuery(ref).then((response) => {
   const data = response.data;
-  console.log(data.userss);
+  console.log(data.tblUsers);
 });
 ```
 
@@ -201,7 +209,7 @@ The `qryAddUser` mutation requires an argument of type `QryAddUserVariables`, wh
 
 ```typescript
 export interface QryAddUserVariables {
-  userid: string;
+  userID: string;
   email: string;
 }
 ```
@@ -211,7 +219,7 @@ Recall that executing the `qryAddUser` mutation returns a `MutationPromise` that
 The `data` property is an object of type `QryAddUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
 export interface QryAddUserData {
-  users_insert: Users_Key;
+  tblUser_insert: tblUser_Key;
 }
 ```
 ### Using `qryAddUser`'s action shortcut function
@@ -222,7 +230,7 @@ import { connectorConfig, qryAddUser, QryAddUserVariables } from '@dataconnect/g
 
 // The `qryAddUser` mutation requires an argument of type `QryAddUserVariables`:
 const qryAddUserVars: QryAddUserVariables = {
-  userid: ..., 
+  userID: ..., 
   email: ..., 
 };
 
@@ -230,18 +238,18 @@ const qryAddUserVars: QryAddUserVariables = {
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await qryAddUser(qryAddUserVars);
 // Variables can be defined inline as well.
-const { data } = await qryAddUser({ userid: ..., email: ..., });
+const { data } = await qryAddUser({ userID: ..., email: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
 const { data } = await qryAddUser(dataConnect, qryAddUserVars);
 
-console.log(data.users_insert);
+console.log(data.tblUser_insert);
 
 // Or, you can use the `Promise` API.
 qryAddUser(qryAddUserVars).then((response) => {
   const data = response.data;
-  console.log(data.users_insert);
+  console.log(data.tblUser_insert);
 });
 ```
 
@@ -253,14 +261,14 @@ import { connectorConfig, qryAddUserRef, QryAddUserVariables } from '@dataconnec
 
 // The `qryAddUser` mutation requires an argument of type `QryAddUserVariables`:
 const qryAddUserVars: QryAddUserVariables = {
-  userid: ..., 
+  userID: ..., 
   email: ..., 
 };
 
 // Call the `qryAddUserRef()` function to get a reference to the mutation.
 const ref = qryAddUserRef(qryAddUserVars);
 // Variables can be defined inline as well.
-const ref = qryAddUserRef({ userid: ..., email: ..., });
+const ref = qryAddUserRef({ userID: ..., email: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -270,12 +278,142 @@ const ref = qryAddUserRef(dataConnect, qryAddUserVars);
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await executeMutation(ref);
 
-console.log(data.users_insert);
+console.log(data.tblUser_insert);
 
 // Or, you can use the `Promise` API.
 executeMutation(ref).then((response) => {
   const data = response.data;
-  console.log(data.users_insert);
+  console.log(data.tblUser_insert);
+});
+```
+
+## qryEditUserDetails
+You can execute the `qryEditUserDetails` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryEditUserDetails(vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+
+interface QryEditUserDetailsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+}
+export const qryEditUserDetailsRef: QryEditUserDetailsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+qryEditUserDetails(dc: DataConnect, vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+
+interface QryEditUserDetailsRef {
+  ...
+  (dc: DataConnect, vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+}
+export const qryEditUserDetailsRef: QryEditUserDetailsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryEditUserDetailsRef:
+```typescript
+const name = qryEditUserDetailsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryEditUserDetails` mutation requires an argument of type `QryEditUserDetailsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface QryEditUserDetailsVariables {
+  firstname: string;
+  surname: string;
+  dateOfBirth: DateString;
+  postcode: string;
+  cityResidence: string;
+  phoneNumber: string;
+  qualifications: string;
+  weeklyHourPreference: number;
+}
+```
+### Return Type
+Recall that executing the `qryEditUserDetails` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryEditUserDetailsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryEditUserDetailsData {
+  tblUser_update?: tblUser_Key | null;
+}
+```
+### Using `qryEditUserDetails`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryEditUserDetails, QryEditUserDetailsVariables } from '@dataconnect/generated';
+
+// The `qryEditUserDetails` mutation requires an argument of type `QryEditUserDetailsVariables`:
+const qryEditUserDetailsVars: QryEditUserDetailsVariables = {
+  firstname: ..., 
+  surname: ..., 
+  dateOfBirth: ..., 
+  postcode: ..., 
+  cityResidence: ..., 
+  phoneNumber: ..., 
+  qualifications: ..., 
+  weeklyHourPreference: ..., 
+};
+
+// Call the `qryEditUserDetails()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryEditUserDetails(qryEditUserDetailsVars);
+// Variables can be defined inline as well.
+const { data } = await qryEditUserDetails({ firstname: ..., surname: ..., dateOfBirth: ..., postcode: ..., cityResidence: ..., phoneNumber: ..., qualifications: ..., weeklyHourPreference: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryEditUserDetails(dataConnect, qryEditUserDetailsVars);
+
+console.log(data.tblUser_update);
+
+// Or, you can use the `Promise` API.
+qryEditUserDetails(qryEditUserDetailsVars).then((response) => {
+  const data = response.data;
+  console.log(data.tblUser_update);
+});
+```
+
+### Using `qryEditUserDetails`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, qryEditUserDetailsRef, QryEditUserDetailsVariables } from '@dataconnect/generated';
+
+// The `qryEditUserDetails` mutation requires an argument of type `QryEditUserDetailsVariables`:
+const qryEditUserDetailsVars: QryEditUserDetailsVariables = {
+  firstname: ..., 
+  surname: ..., 
+  dateOfBirth: ..., 
+  postcode: ..., 
+  cityResidence: ..., 
+  phoneNumber: ..., 
+  qualifications: ..., 
+  weeklyHourPreference: ..., 
+};
+
+// Call the `qryEditUserDetailsRef()` function to get a reference to the mutation.
+const ref = qryEditUserDetailsRef(qryEditUserDetailsVars);
+// Variables can be defined inline as well.
+const ref = qryEditUserDetailsRef({ firstname: ..., surname: ..., dateOfBirth: ..., postcode: ..., cityResidence: ..., phoneNumber: ..., qualifications: ..., weeklyHourPreference: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryEditUserDetailsRef(dataConnect, qryEditUserDetailsVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.tblUser_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.tblUser_update);
 });
 ```
 

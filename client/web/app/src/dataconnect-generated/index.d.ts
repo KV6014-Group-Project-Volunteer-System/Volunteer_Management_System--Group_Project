@@ -11,25 +11,47 @@ export type DateString = string;
 
 
 export interface QryAddUserData {
-  users_insert: Users_Key;
+  tblUser_insert: tblUser_Key;
 }
 
 export interface QryAddUserVariables {
-  userid: string;
+  userID: string;
   email: string;
 }
 
-export interface QryUsersData {
-  userss: ({
-    userid: string;
-    email: string;
-    name?: string | null;
-  } & Users_Key)[];
+export interface QryEditUserDetailsData {
+  tblUser_update?: tblUser_Key | null;
 }
 
-export interface Users_Key {
-  userid: string;
-  __typename?: 'Users_Key';
+export interface QryEditUserDetailsVariables {
+  firstname: string;
+  surname: string;
+  dateOfBirth: DateString;
+  postcode: string;
+  cityResidence: string;
+  phoneNumber: string;
+  qualifications: string;
+  weeklyHourPreference: number;
+}
+
+export interface QryUsersData {
+  tblUsers: ({
+    userID: string;
+    email: string;
+    firstname?: string | null;
+    surname?: string | null;
+    dateOfBirth?: DateString | null;
+    postcode?: string | null;
+    cityResidence?: string | null;
+    phoneNumber?: string | null;
+    qualifications?: string | null;
+    weeklyHourPreference?: number | null;
+  } & tblUser_Key)[];
+}
+
+export interface tblUser_Key {
+  userID: string;
+  __typename?: 'tblUser_Key';
 }
 
 interface QryAddUserRef {
@@ -43,6 +65,18 @@ export const qryAddUserRef: QryAddUserRef;
 
 export function qryAddUser(vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
 export function qryAddUser(dc: DataConnect, vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
+
+interface QryEditUserDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+  operationName: string;
+}
+export const qryEditUserDetailsRef: QryEditUserDetailsRef;
+
+export function qryEditUserDetails(vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+export function qryEditUserDetails(dc: DataConnect, vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
 
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */

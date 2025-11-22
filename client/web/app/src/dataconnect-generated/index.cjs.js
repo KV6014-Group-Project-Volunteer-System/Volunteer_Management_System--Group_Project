@@ -19,6 +19,18 @@ exports.qryAddUser = function qryAddUser(dcOrVars, vars) {
   return executeMutation(qryAddUserRef(dcOrVars, vars));
 };
 
+const qryEditUserDetailsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryEditUserDetails', inputVars);
+}
+qryEditUserDetailsRef.operationName = 'qryEditUserDetails';
+exports.qryEditUserDetailsRef = qryEditUserDetailsRef;
+
+exports.qryEditUserDetails = function qryEditUserDetails(dcOrVars, vars) {
+  return executeMutation(qryEditUserDetailsRef(dcOrVars, vars));
+};
+
 const qryUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();

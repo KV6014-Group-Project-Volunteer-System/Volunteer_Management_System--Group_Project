@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");
     const [register_password, set_register_password] = useState("");
+    const navigate = useNavigate();
 
     async function handle_register_submit(e) {
         e.preventDefault();
@@ -36,6 +37,8 @@ export function RegisterForm(props) {
             props.set_runtime_error(error);
             return;
         }
+
+        navigate("/setup-account")
 
         // Should everything succeed, redirect the user to the 'AccountDetails' screen
         

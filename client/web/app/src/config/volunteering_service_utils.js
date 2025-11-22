@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails } from "@dataconnect/generated";
 
 // A list of Global functions to used within the application
 
@@ -17,7 +17,6 @@ export const handle_auth_state_change = (auth, set_user) => {
 // Add the user to the database
 export async function add_user(userID, email) {
     try {
-        console.log("this has triggered")
         const result = await qryAddUser({ userID, email });
         return result;
     } catch (error) {
@@ -27,13 +26,22 @@ export async function add_user(userID, email) {
 }
 
 // Edit the details of the user
-
 export async function edit_user_details({firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference }) {
     try {
         const result = await qryEditUserDetails( {firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference});
         return result;
     } catch (error) {
-        console.log("Dataconnect Error: ", error)
+        console.log("Dataconnect Error: ", error);
+    }
+}
+
+// Get the details of the current user
+export async function get_user_details() {
+    try {
+        const result = await qryUserDetails();
+        return result;
+    } catch (error) {
+        console.log(error);
     }
 }
 

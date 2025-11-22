@@ -42,3 +42,15 @@ exports.qryUsersRef = qryUsersRef;
 exports.qryUsers = function qryUsers(dc) {
   return executeQuery(qryUsersRef(dc));
 };
+
+const qryUserDetailsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserDetails');
+}
+qryUserDetailsRef.operationName = 'qryUserDetails';
+exports.qryUserDetailsRef = qryUserDetailsRef;
+
+exports.qryUserDetails = function qryUserDetails(dc) {
+  return executeQuery(qryUserDetailsRef(dc));
+};

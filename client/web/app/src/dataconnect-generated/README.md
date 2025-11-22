@@ -9,6 +9,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*Connecting to the local Emulator*](#connecting-to-the-local-emulator)
 - [**Queries**](#queries)
   - [*qryUsers*](#qryusers)
+  - [*qryUserDetails*](#qryuserdetails)
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
@@ -157,6 +158,108 @@ console.log(data.tblUsers);
 executeQuery(ref).then((response) => {
   const data = response.data;
   console.log(data.tblUsers);
+});
+```
+
+## qryUserDetails
+You can execute the `qryUserDetails` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryUserDetails(): QueryPromise<QryUserDetailsData, undefined>;
+
+interface QryUserDetailsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserDetailsData, undefined>;
+}
+export const qryUserDetailsRef: QryUserDetailsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryUserDetails(dc: DataConnect): QueryPromise<QryUserDetailsData, undefined>;
+
+interface QryUserDetailsRef {
+  ...
+  (dc: DataConnect): QueryRef<QryUserDetailsData, undefined>;
+}
+export const qryUserDetailsRef: QryUserDetailsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryUserDetailsRef:
+```typescript
+const name = qryUserDetailsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryUserDetails` query has no variables.
+### Return Type
+Recall that executing the `qryUserDetails` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryUserDetailsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryUserDetailsData {
+  tblUser?: {
+    userID: string;
+    cityResidence?: string | null;
+    dateOfBirth?: DateString | null;
+    email: string;
+    firstname?: string | null;
+    phoneNumber?: string | null;
+    postcode?: string | null;
+    qualifications?: string | null;
+    surname?: string | null;
+    weeklyHourPreference?: number | null;
+  } & tblUser_Key;
+}
+```
+### Using `qryUserDetails`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryUserDetails } from '@dataconnect/generated';
+
+
+// Call the `qryUserDetails()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryUserDetails();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryUserDetails(dataConnect);
+
+console.log(data.tblUser);
+
+// Or, you can use the `Promise` API.
+qryUserDetails().then((response) => {
+  const data = response.data;
+  console.log(data.tblUser);
+});
+```
+
+### Using `qryUserDetails`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryUserDetailsRef } from '@dataconnect/generated';
+
+
+// Call the `qryUserDetailsRef()` function to get a reference to the query.
+const ref = qryUserDetailsRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryUserDetailsRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.tblUser);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.tblUser);
 });
 ```
 

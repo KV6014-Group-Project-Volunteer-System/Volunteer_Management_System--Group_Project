@@ -13,10 +13,17 @@ query qryUsers @auth(level: NO_ACCESS) {
   }
 }
 
-# Get user by ID
-#query qryUserDetails @auth(level: USER) {
-#  user(key: { id_expr: "auth.uid" }) {
-#    id
-#    email
-#  }
-#}
+query qryUserDetails @auth(level: USER) {
+  tblUser(key: { userID_expr: "auth.uid" }) {
+    userID
+    cityResidence
+    dateOfBirth
+    email
+    firstname
+    phoneNumber
+    postcode
+    qualifications
+    surname
+    weeklyHourPreference
+  }
+}

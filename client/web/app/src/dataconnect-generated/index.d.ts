@@ -34,6 +34,21 @@ export interface QryEditUserDetailsVariables {
   weeklyHourPreference: number;
 }
 
+export interface QryUserDetailsData {
+  tblUser?: {
+    userID: string;
+    cityResidence?: string | null;
+    dateOfBirth?: DateString | null;
+    email: string;
+    firstname?: string | null;
+    phoneNumber?: string | null;
+    postcode?: string | null;
+    qualifications?: string | null;
+    surname?: string | null;
+    weeklyHourPreference?: number | null;
+  } & tblUser_Key;
+}
+
 export interface QryUsersData {
   tblUsers: ({
     userID: string;
@@ -89,4 +104,16 @@ export const qryUsersRef: QryUsersRef;
 
 export function qryUsers(): QueryPromise<QryUsersData, undefined>;
 export function qryUsers(dc: DataConnect): QueryPromise<QryUsersData, undefined>;
+
+interface QryUserDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserDetailsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryUserDetailsData, undefined>;
+  operationName: string;
+}
+export const qryUserDetailsRef: QryUserDetailsRef;
+
+export function qryUserDetails(): QueryPromise<QryUserDetailsData, undefined>;
+export function qryUserDetails(dc: DataConnect): QueryPromise<QryUserDetailsData, undefined>;
 

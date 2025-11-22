@@ -19,13 +19,8 @@ export default function AuthenticationPage() {
     return () => unsubscribe();
   }, [auth]);
 
-  if (runtime_error) {
-    throw Error(runtime_error.message, runtime_error.options)
-  }
-
   return (
     <div className="h-screen">
-      {/* <Banner type="error">Welcome to the Authentication Page</Banner> */}
       <div className="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8 m-auto">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <img
@@ -39,6 +34,7 @@ export default function AuthenticationPage() {
         </div>
         <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-[480px]">
           <div className="bg-white px-6 py-12 shadow-sm sm:rounded-lg sm:px-12">
+            {runtime_error && <Banner type="error" className="pb-4">{runtime_error.message}</Banner>}
             {new_user ? (
               <RegisterForm set_runtime_error={set_runtime_error} />
             ) : (
@@ -55,14 +51,14 @@ export default function AuthenticationPage() {
             {new_user ? (
               <p className="mt-10 text-center text-sm/6 text-gray-500">
                 Already a member?{' '}
-                <button onClick={() => { set_new_user(false) }} className="font-semibold text-black hover:text-green-400">
+                <button onClick={() => { set_new_user(false); set_runtime_error(null) }} className="font-semibold text-black hover:text-green-400">
                   Login Now
                 </button>
               </p>
             ) : (
               <p className="mt-10 text-center text-sm/6 text-gray-500">
                 Not a member?{' '}
-                <button onClick={() => { set_new_user(true) }} className="font-semibold text-black hover:text-green-400">
+                <button onClick={() => { set_new_user(true); set_runtime_error(null) }} className="font-semibold text-black hover:text-green-400">
                   Register Now
                 </button>
               </p>

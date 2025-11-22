@@ -1,8 +1,11 @@
 import { signInWithPopup } from 'firebase/auth';
 import { apple_provider, auth, google_provider } from '../../config/firebase_config';
-import { add_user } from "../../config/volunteering_service";
+import { add_user, get_user_details } from "../../config/volunteering_service_utils";
+import { useNavigate } from "react-router-dom";
 
 export function SingleSignOnForm(props) {
+    const navigate = useNavigate();
+
     async function handle_sso_google_login(e) {
         e.preventDefault();
 
@@ -12,10 +15,10 @@ export function SingleSignOnForm(props) {
             user_credential = await signInWithPopup(auth, google_provider);
         } catch (error) {
             props.set_runtime_error(error)
+            return;
         }
 
-        add_user_to_db(user_credential);
-
+        handle_login(user_credential);
     }
 
     async function handle_sso_apple_login(e) {
@@ -27,9 +30,24 @@ export function SingleSignOnForm(props) {
             user_credential = await signInWithPopup(auth, apple_provider);
         } catch (error) {
             props.set_runtime_error(error)
+            return;
         }
 
-        add_user_to_db(user_credential);
+        handle_login(user_credential);
+    }
+
+    async function handle_login(user_credential){
+        const response = await get_user_details();
+
+        const user = response?.data.tblUser
+        // Check if the user already exists in the database
+        if (user) {
+            navigate("/featured");
+        } else {
+            add_user_to_db(user_credential);
+            navigate("/setup-account");
+        }
+
     }
 
     async function add_user_to_db(user_credential) {
@@ -37,8 +55,8 @@ export function SingleSignOnForm(props) {
             const result = await add_user(user_credential.user.uid, user_credential.user.email);
         } catch (error) {
             props.set_runtime_error(error);
+            return;
         }
-
     }
 
     return (

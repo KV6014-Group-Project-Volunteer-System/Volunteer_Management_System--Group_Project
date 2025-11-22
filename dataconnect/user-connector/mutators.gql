@@ -1,9 +1,34 @@
 
-mutation qryAddUser($userid: String!, $email: String!) @auth(level: USER) {
-  users_insert(
+mutation qryAddUser($userID: String!, $email: String!) @auth(level: USER) {
+  tblUser_insert(
     data: {
-      userid: $userid
+      userID: $userID
       email: $email
+    }
+  )
+}
+
+mutation qryEditUserDetails(
+  $firstname: String!
+  $surname: String!
+  $dateOfBirth: Date!
+  $postcode: String!
+  $cityResidence: String!
+  $phoneNumber: String!
+  $qualifications: String!
+  $weeklyHourPreference: Int!
+) @auth(level: USER) {
+  tblUser_update(
+    key: { userID_expr: "auth.uid" }
+    data: {
+      firstname: $firstname
+      surname: $surname
+      dateOfBirth: $dateOfBirth
+      postcode: $postcode
+      cityResidence: $cityResidence
+      phoneNumber: $phoneNumber
+      qualifications: $qualifications
+      weeklyHourPreference: $weeklyHourPreference
     }
   )
 }

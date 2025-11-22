@@ -2,11 +2,13 @@ import { useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase_config";
 import { AuthenticationError } from "../../errors/AuthenticationErrors";
-import { add_user } from "../../config/volunteering_service";
+import { add_user } from "../../config/volunteering_service_utils";
+import { useNavigate } from "react-router-dom";
 
 export function RegisterForm(props) {
     const [register_email, set_register_email] = useState("");
     const [register_password, set_register_password] = useState("");
+    const navigate = useNavigate();
 
     async function handle_register_submit(e) {
         e.preventDefault();
@@ -33,7 +35,12 @@ export function RegisterForm(props) {
             const result = await add_user(user_credential.user.uid, user_credential.user.email);
         } catch(error) {
             props.set_runtime_error(error);
+            return;
         }
+
+        navigate("/setup-account")
+
+        // Should everything succeed, redirect the user to the 'AccountDetails' screen
         
     }
     

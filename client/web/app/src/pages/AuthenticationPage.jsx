@@ -1,12 +1,14 @@
-import { useState } from "react"
-import { auth } from '../config/firebase_config'
-import { RegisterForm } from "../components/authentication/RegisterForm"
-import { LoginForm } from "../components/authentication/LoginForm"
-import { SingleSignOnForm } from "../components/authentication/SingleSignOnForm"
-import { Logout } from "../components/authentication/Logout"
-import { handle_auth_state_change } from "../config/volunteering_service"
-import { useEffect } from "react"
-import Banner from "../components/general/Banner.jsx"
+import { useState } from "react";
+import { auth } from '../config/firebase_config';
+import { RegisterForm } from "../components/authentication/RegisterForm";
+import { LoginForm } from "../components/authentication/LoginForm";
+import { SingleSignOnForm } from "../components/authentication/SingleSignOnForm";
+import { Logout } from "../components/authentication/Logout";
+import { handle_auth_state_change } from "../config/volunteering_service_utils";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import Banner from "../components/general/Banner.jsx";
 
 export default function AuthenticationPage() {
   const [runtime_error, set_runtime_error] = useState(null);

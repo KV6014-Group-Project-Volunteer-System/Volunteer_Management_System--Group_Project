@@ -1,16 +1,18 @@
+import Banner from "../components/general/Banner"
+
 export default function FormFieldError({message}) {
     return (
         <>
             {Array.isArray(message) ? (
                 <>
                     {message.map((error, index) => (
-                        <li key={index} className="error-message">
+                        <Banner key={index} type="error">
                             {error}
-                        </li>
+                        </Banner>
                     ))}
                 </>
             ) : (
-                <li className="error-message">{message}</li>
+                <Banner type="error">{message}</Banner>
             )}
         </>
     )

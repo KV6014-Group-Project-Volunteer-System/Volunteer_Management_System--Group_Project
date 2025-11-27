@@ -64,6 +64,7 @@ export default function AccountDetails() {
 
     return (
         <>
+            <h1 className="text-2xl font-bold leading-tight text-gray-900 mb-6">{error}</h1>
             <DetailsForm error={error} set_error={set_error} user={user} initial_values={{firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences}}/>
 
         </>

@@ -151,205 +151,193 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
     }
 
     return (
-        <div className="divide-y divide-gray-200">
-            <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">
-                <div>
-                    <h2 className="text-base/7 font-semibold text-gray-900">Welcome, {user ? user.email.substring(0, user.email.indexOf("@")) : "Guest"}</h2>
-                    <p className="mt-1 text-sm/6 text-gray-500">Just before you begin, we need to find a few more details about you.</p>
-                </div>
-                <div>
-                    <p className="mt-1 text-sm/6 text-gray-500">
-                        Don't worry, your private details are not public. This information will only help to streamline the organisation registration process,
-                        saving you from having to constantly re-enter it later in the future.
-                    </p>
-                </div>
-                {error && <div className="sm:col-span-6"><FormFieldError message={error} /></div>}
-                <form onSubmit={handle_form_submit} className="md:col-span-2">
-                    <div className="min-w-full grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
-                        <div className="sm:col-span-6 mt-10 flex items-center gap-x-6">
-                            <div className="w-full flex-1 border-t border-gray-200" />
-                            <p className="text-sm/6 font-medium text-nowrap text-gray-500">Personal Details</p>
-                            <div className="w-full flex-1 border-t border-gray-200" />
-                        </div>
+        <>
+            {error && <div className="sm:col-span-6"><FormFieldError message={error} /></div>}
+            <form onSubmit={handle_form_submit} className="md:col-span-2">
+                <div className="min-w-full grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
+                    <div className="sm:col-span-6 mt-10 flex items-center gap-x-6">
+                        <div className="w-full flex-1 border-t border-gray-200" />
+                        <p className="text-sm/6 font-medium text-nowrap text-gray-500">Personal Details</p>
+                        <div className="w-full flex-1 border-t border-gray-200" />
+                    </div>
 
-                        <div className="sm:col-span-3">
-                            <label htmlFor="firstname" className="block text-sm/6 font-medium text-gray-900">
-                                First name
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="firstname"
-                                    name="firstname"
-                                    type="text"
-                                    autoComplete="given-name"
-                                    value={firstname}
-                                    onChange={e => set_firstname(e.target.value)}
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                                />
-                            </div>
+                    <div className="sm:col-span-3">
+                        <label htmlFor="firstname" className="block text-sm/6 font-medium text-gray-900">
+                            First name
+                        </label>
+                        <div className="mt-2">
+                            <input
+                                id="firstname"
+                                name="firstname"
+                                type="text"
+                                autoComplete="given-name"
+                                value={firstname}
+                                onChange={e => set_firstname(e.target.value)}
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                            />
                         </div>
-                        <div className="sm:col-span-3">
-                            <label htmlFor="surname" className="block text-sm/6 font-medium text-gray-900">
-                                Surname
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="surname"
-                                    name="surname"
-                                    type="text"
-                                    autoComplete="family-name"
-                                    value={surname}
-                                    onChange={e => set_surname(e.target.value)}
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                                />
-                            </div>
+                    </div>
+                    <div className="sm:col-span-3">
+                        <label htmlFor="surname" className="block text-sm/6 font-medium text-gray-900">
+                            Surname
+                        </label>
+                        <div className="mt-2">
+                            <input
+                                id="surname"
+                                name="surname"
+                                type="text"
+                                autoComplete="family-name"
+                                value={surname}
+                                onChange={e => set_surname(e.target.value)}
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                            />
                         </div>
-                        <div className="sm:col-span-2">
-                            <label htmlFor="date-of-birth" className="block text-sm/6 font-medium text-gray-900">
-                                Date of Birth
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="date-of-birth"
-                                    name="date-of-birth"
-                                    type="date"
-                                    min="1945-01-01"
-                                    max={get_current_date()}
-                                    value={date_of_birth}
-                                    onChange={e => set_date_of_birth(e.target.value)}
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                                />
-                            </div>
+                    </div>
+                    <div className="sm:col-span-2">
+                        <label htmlFor="date-of-birth" className="block text-sm/6 font-medium text-gray-900">
+                            Date of Birth
+                        </label>
+                        <div className="mt-2">
+                            <input
+                                id="date-of-birth"
+                                name="date-of-birth"
+                                type="date"
+                                min="1945-01-01"
+                                max={get_current_date()}
+                                value={date_of_birth}
+                                onChange={e => set_date_of_birth(e.target.value)}
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                            />
                         </div>
-                        <div className="sm:col-span-4"></div>
+                    </div>
+                    <div className="sm:col-span-4"></div>
 
 
-                        <div className="sm:col-span-2">
-                            <label htmlFor="postcode" className="block text-sm/6 font-medium text-gray-900">
-                                Home Address Postcode
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="postcode"
-                                    name="postcode"
-                                    type="text"
-                                    autoComplete="family-name"
-                                    value={postcode}
-                                    onChange={e => set_postcode(e.target.value)}
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                                />
-                            </div>
+                    <div className="sm:col-span-2">
+                        <label htmlFor="postcode" className="block text-sm/6 font-medium text-gray-900">
+                            Home Address Postcode
+                        </label>
+                        <div className="mt-2">
+                            <input
+                                id="postcode"
+                                name="postcode"
+                                type="text"
+                                autoComplete="family-name"
+                                value={postcode}
+                                onChange={e => set_postcode(e.target.value)}
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                            />
                         </div>
+                    </div>
 
-                        <div className="sm:col-span-2 flex items-end">
-                            <button onClick={handle_postcode} className="flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-                                Search for Postcode
-                            </button>
-                        </div>
-
-                        <div className="sm:col-span-4">
-                            <label htmlFor="home-address-city" className="block text-sm/6 font-medium text-gray-900">
-                                Area of Residence
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="home-address-city"
-                                    name="home-address-city"
-                                    type="text"
-                                    value={city_residence}
-                                    disabled
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="sm:col-span-2">
-                            <label htmlFor="phone-number" className="block text-sm/6 font-medium text-gray-900">
-                                Phone Number
-                            </label>
-                            <div className="mt-2">
-                                <div className="flex items-center rounded-md bg-white pl-3 outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
-                                    <div className="shrink-0 text-base text-gray-500 select-none sm:text-sm/6">+44</div>
-                                    <input
-                                        id="phone-number"
-                                        name="phone-number"
-                                        type="tel"
-                                        placeholder="7123 456789"
-                                        onChange={e => handle_phone_number(e.target.value)}
-                                        required
-                                        className="block min-w-0 grow py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm/6"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="sm:col-span-6 mt-10 flex items-center gap-x-6">
-                            <div className="w-full flex-1 border-t border-gray-200" />
-                            <p className="text-sm/6 font-medium text-nowrap text-gray-500">Role Specific Details</p>
-                            <div className="w-full flex-1 border-t border-gray-200" />
-                        </div>
-
-                        <div className="sm:col-span-6">
-                            <label htmlFor="qualifications" className="block text-sm/6 font-medium text-gray-900">
-                                Qualifications
-                            </label>
-                            <div className="mt-2">
-                                <textarea
-                                    id="qualifications"
-                                    name="qualifications"
-                                    rows="3"
-                                    value={qualifications}
-                                    onChange={e => set_qualifications(e.target.value)}
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="sm:col-span-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
-                            <div className="sm:col-span-5">
-                                <label htmlFor="weekly-hour-availability" className="block text-sm/6 font-medium text-gray-900">
-                                    Weekly Hour Availability
-                                </label>
-                                <p className="mt-1 text-sm/6 text-gray-500">
-                                    Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.
-                                </p>
-                            </div>
-                            <div className="sm:col-span-1 flex items-center">
-                                <input
-                                    id="weekly-hour-availability"
-                                    name="weekly-hour-availability"
-                                    type="number"
-                                    min="1"
-                                    max="48"
-                                    value={weekly_hour_preferences}
-                                    onChange={e => set_weekly_hour_preferences(e.target.value)}
-                                    required
-                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                                />
-                            </div>
-                        </div>
-                        <button className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-                            Save Details
+                    <div className="sm:col-span-2 flex items-end">
+                        <button onClick={handle_postcode} className="flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                            Search for Postcode
                         </button>
-                    </div >
-                    {successful_form && (
-                        <div>
-                            <Banner type="success"> Your details have been saved successfully.</Banner>
-                            <Link to="/featured">
-                                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-                                    Go to Home
-                                </button>
-                            </ Link>
+                    </div>
+
+                    <div className="sm:col-span-4">
+                        <label htmlFor="home-address-city" className="block text-sm/6 font-medium text-gray-900">
+                            Area of Residence
+                        </label>
+                        <div className="mt-2">
+                            <input
+                                id="home-address-city"
+                                name="home-address-city"
+                                type="text"
+                                value={city_residence}
+                                disabled
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
+                            />
                         </div>
-                    )}
-                </form >
-            </div >
-        </div >
+                    </div>
+
+                    <div className="sm:col-span-2">
+                        <label htmlFor="phone-number" className="block text-sm/6 font-medium text-gray-900">
+                            Phone Number
+                        </label>
+                        <div className="mt-2">
+                            <div className="flex items-center rounded-md bg-white pl-3 outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
+                                <div className="shrink-0 text-base text-gray-500 select-none sm:text-sm/6">+44</div>
+                                <input
+                                    id="phone-number"
+                                    name="phone-number"
+                                    type="tel"
+                                    placeholder="7123 456789"
+                                    onChange={e => handle_phone_number(e.target.value)}
+                                    required
+                                    className="block min-w-0 grow py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm/6"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="sm:col-span-6 mt-10 flex items-center gap-x-6">
+                        <div className="w-full flex-1 border-t border-gray-200" />
+                        <p className="text-sm/6 font-medium text-nowrap text-gray-500">Role Specific Details</p>
+                        <div className="w-full flex-1 border-t border-gray-200" />
+                    </div>
+
+                    <div className="sm:col-span-6">
+                        <label htmlFor="qualifications" className="block text-sm/6 font-medium text-gray-900">
+                            Qualifications
+                        </label>
+                        <div className="mt-2">
+                            <textarea
+                                id="qualifications"
+                                name="qualifications"
+                                rows="3"
+                                value={qualifications}
+                                onChange={e => set_qualifications(e.target.value)}
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="sm:col-span-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
+                        <div className="sm:col-span-5">
+                            <label htmlFor="weekly-hour-availability" className="block text-sm/6 font-medium text-gray-900">
+                                Weekly Hour Availability
+                            </label>
+                            <p className="mt-1 text-sm/6 text-gray-500">
+                                Specifying your weekly availability will help to reduce burnout by allowing us to issues reminders to you.
+                            </p>
+                        </div>
+                        <div className="sm:col-span-1 flex items-center">
+                            <input
+                                id="weekly-hour-availability"
+                                name="weekly-hour-availability"
+                                type="number"
+                                min="1"
+                                max="48"
+                                value={weekly_hour_preferences}
+                                onChange={e => set_weekly_hour_preferences(e.target.value)}
+                                required
+                                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                            />
+                        </div>
+                    </div>
+                    <button className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                        Save Details
+                    </button>
+                </div >
+                {successful_form && (
+                    <div>
+                        <Banner type="success"> Your details have been saved successfully.</Banner>
+                        <Link to="/featured">
+                            <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                                Go to Home
+                            </button>
+                        </ Link>
+                    </div>
+                )}
+            </form >
+        </>
     );
 }

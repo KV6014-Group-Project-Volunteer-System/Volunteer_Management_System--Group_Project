@@ -63,10 +63,10 @@ export default function AccountDetails() {
     // TODO: Add the code to get the user's current information and populate it into the fields.
 
     return (
-        <>
-            <h1 className="text-2xl font-bold leading-tight text-gray-900 mb-6">{error}</h1>
-            <DetailsForm error={error} set_error={set_error} user={user} initial_values={{firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences}}/>
-
-        </>
+        <div className="divide-y divide-gray-200">
+            <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">
+                <DetailsForm error={error} set_error={set_error} user={user} initial_values={{ firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences }} />
+            </div>
+        </div >
     )
 }

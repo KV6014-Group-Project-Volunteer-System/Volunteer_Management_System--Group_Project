@@ -12,6 +12,8 @@ export function Logout(props) {
     }
 
     return (
-        <button onClick={handle_logout}>Sign Out</button>
+        <button onClick={handle_logout} className="flex justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+            Sign Out
+        </button>
     )
 }

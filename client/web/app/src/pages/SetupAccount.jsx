@@ -23,18 +23,23 @@ export default function SetupAccount() {
 
         return () => unsubscribe();
     }, [navigate, auth]);
-    
+
     return (
-        <>
-            <h1 className="header1">Welcome, {user ? user.email.substring(0, user.email.indexOf("@")) : "Guest"}</h1>
-            <p className="paragraph">
-                Just before you begin, we need to find a few more details about you.
-            </ p>
-            <p className="paragraph">
-                Don't worry, your private details are not public. This information will only help to streamline the organisation registration process,
-                saving you from having to constantly re-enter it later in the future.
-            </p>
-            <DetailsForm error={error} set_error={set_error} user={user}/>
-        </>
+        <div className="divide-y divide-gray-200">
+            <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">
+                <div>
+                    <h2 className="text-base/7 font-semibold text-gray-900">Welcome, {user ? user.email.substring(0, user.email.indexOf("@")) : "Guest"}</h2>
+                    <p className="mt-1 text-sm/6 text-gray-500">Just before you begin, we need to find a few more details about you.</p>
+                </div>
+                <div>
+                    <p className="mt-1 text-sm/6 text-gray-500">
+                        Don't worry, your private details are not public. This information will only help to streamline the organisation registration process,
+                        saving you from having to constantly re-enter it later in the future.
+                    </p>
+                </div>
+
+                <DetailsForm error={error} set_error={set_error} user={user} />
+            </div>
+        </div>
     )
 }

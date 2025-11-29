@@ -107,7 +107,7 @@ export interface QryUsersData {
     phoneNumber?: string | null;
     qualifications?: string | null;
     weeklyHourPreference?: number | null;
-    dateCreated?: TimestampString | null;
+    dateCreated: TimestampString;
   } & tblUser_Key)[];
 }
 ```

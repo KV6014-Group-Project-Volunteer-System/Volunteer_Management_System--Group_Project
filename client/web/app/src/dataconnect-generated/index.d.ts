@@ -61,6 +61,7 @@ export interface QryUsersData {
     phoneNumber?: string | null;
     qualifications?: string | null;
     weeklyHourPreference?: number | null;
+    dateCreated?: TimestampString | null;
   } & tblUser_Key)[];
 }
 

@@ -8,5 +8,6 @@ type tblUser @table(key: "userID") {
   cityResidence: String
   phoneNumber: String
   qualifications: String
-  weeklyHourPreference: Int 
+  weeklyHourPreference: Int
+  dateCreated: Timestamp @default(expr: "request.time")
 }

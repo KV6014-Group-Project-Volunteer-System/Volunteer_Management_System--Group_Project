@@ -56,11 +56,7 @@ export default function AccountDetails() {
         set_weekly_hour_preferences(user_details?.weeklyHourPreference);
     }
 
-
-    //set_successful_form(true);
-
-    // TODO: decompose this UI code
-    // TODO: Add the code to get the user's current information and populate it into the fields.
+    console.log(firstname)
 
     return (
         <div className="divide-y divide-gray-200">

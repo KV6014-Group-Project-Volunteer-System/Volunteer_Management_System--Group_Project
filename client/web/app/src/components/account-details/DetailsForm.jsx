@@ -38,7 +38,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         let year = date.getFullYear();
         let current_date = `${year}-${month}-${day}`;
 
-        return current_date
+        return current_date;
     }
 
     async function lookup_postcode(postcode) {
@@ -128,8 +128,9 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         }
 
         if (response.status === 200) {
+            let result = "default"
             try {
-                await edit_user_details({
+                result = await edit_user_details({
                     userID: user.uid,
                     firstname: firstname,
                     surname: surname,
@@ -146,13 +147,14 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                 set_error({ form: "Database error: Please Try Again" });
                 return
             }
+            console.log(result)
             set_successful_form(true);
         }
     }
 
     return (
         <>
-            {error && <div className="sm:col-span-6"><FormFieldError message={error} /></div>}
+
             <form onSubmit={handle_form_submit} className="md:col-span-2">
                 <div className="min-w-full grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
                     <div className="sm:col-span-6 mt-10 flex items-center gap-x-6">
@@ -176,6 +178,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
+                            {error?.firstname ? (
+                                <FormFieldError message={error.firstname} />
+                            ) : (
+                                <></>
+                            )
+                            }
                         </div>
                     </div>
                     <div className="sm:col-span-3">
@@ -193,6 +201,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
+                            {error?.surname ? (
+                                <FormFieldError message={error.surname} />
+                            ) : (
+                                <></>
+                            )
+                            }
                         </div>
                     </div>
                     <div className="sm:col-span-2">
@@ -211,6 +225,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
+                            {error?.date_of_birth ? (
+                                <FormFieldError message={error.date_of_birth} />
+                            ) : (
+                                <></>
+                            )
+                            }
                         </div>
                     </div>
                     <div className="sm:col-span-4"></div>
@@ -232,6 +252,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
                         </div>
+                        {error?.postcode ? (
+                            <FormFieldError message={error.postcode} />
+                        ) : (
+                            <></>
+                        )
+                        }
                     </div>
 
                     <div className="sm:col-span-2 flex items-end">
@@ -273,6 +299,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                     required
                                     className="block min-w-0 grow py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm/6"
                                 />
+                                {error?.phone_number ? (
+                                    <FormFieldError message={error.phone_number} />
+                                ) : (
+                                    <></>
+                                )
+                                }
                             </div>
                         </div>
                     </div>
@@ -297,6 +329,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
                             />
+                            {error?.qualifications ? (
+                                <FormFieldError message={error.qualifications} />
+                            ) : (
+                                <></>
+                            )
+                            }
                         </div>
                     </div>
 
@@ -321,6 +359,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
+                            {error?.weekly_hour_preferences ? (
+                                <FormFieldError message={error.weekly_hour_preferences} />
+                            ) : (
+                                <></>
+                            )
+                            }
                         </div>
                     </div>
                     <button className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">

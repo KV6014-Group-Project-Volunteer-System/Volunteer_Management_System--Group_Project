@@ -38,10 +38,7 @@ export function RegisterForm(props) {
             return;
         }
 
-        navigate("/setup-account")
-
-        // Should everything succeed, redirect the user to the 'AccountDetails' screen
-
+        navigate("/setup-account");
     }
 
     return (

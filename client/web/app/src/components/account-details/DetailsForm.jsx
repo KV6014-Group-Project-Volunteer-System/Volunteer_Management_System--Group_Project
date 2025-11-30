@@ -4,7 +4,6 @@ import parsePhoneNumberFromString, { AsYouType } from "libphonenumber-js";
 import { edit_user_details, get_response_error } from "../../config/volunteering_service_utils";
 import { Link } from "react-router-dom";
 import Banner from "../general/Banner.jsx";
-import { backend_URI } from "../../config/firebase_config.js";
 import { BackendRequest } from "../../config/BackendRequest.js";
 
 

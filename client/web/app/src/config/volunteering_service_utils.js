@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations } from "@dataconnect/generated";
 
 // A list of Global functions to used within the application
 
@@ -16,13 +16,14 @@ export const handle_auth_state_change = (auth, set_user) => {
 
 
 /**
- * Add the user to the database.
+ * Add a user to the database.
+ * 
  * @param {string} userID 
  * @param {string} email 
  * @returns 
  */
 export async function add_user(userID, email) {
-    
+    // TODO: remove the userID parameter and change the database query to just use the auth.id instead
     try {
         const result = await qryAddUser({ userID, email });
         return result;
@@ -41,10 +42,28 @@ export async function edit_user_details({ firstname, surname, dateOfBirth, postc
     }
 }
 
-// Get the details of the current user
+
+/**
+ * Get the details of the current user.
+ * 
+ * @returns {object} An object (dictionary) containing all the information of the user --
+ * including their userID, email, firstname, surname, date of birth, postcode, city residence,
+ * phone number, qualifications, weekly hour preferences and the date the account was created. 
+ * 
+ * @throws {Error} If there is an error in transit with the Data Connect service.
+ */
 export async function get_user_details() {
     try {
         const result = await qryUserDetails();
+        return result;
+    } catch (error) {
+        throw Error(`Database Error: ${error}`);
+    }
+}
+
+export async function get_organisations() {
+    try {
+        const result = await qryOrganisations();
         return result;
     } catch (error) {
         throw Error(`Database Error: ${error}`);

@@ -1,9 +1,0 @@
-query qryOrganisations @auth(level: USER) {
-    Organisations(orderBy: [{name: ASC}]) {
-        organisationID
-        name
-        type
-        description
-        dateCreated
-    }
-}

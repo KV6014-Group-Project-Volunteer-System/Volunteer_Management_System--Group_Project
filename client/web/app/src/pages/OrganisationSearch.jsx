@@ -1,24 +1,62 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom";
+import { get_organisations } from "../config/volunteering_service_utils";
+import FormFieldError from "../errors/FormFieldError";
+import { useNavigate } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../config/firebase_config";
 
 export default function OrganisationSearch() {
+    const navigate = useNavigate();
     const [organisations, set_organisations] = useState([]);
     const [filter_criteria, set_filter_criteria] = useState([]);
 
+    const [error, set_error] = useState(null);
+    const [user, set_user] = useState("");
+
+    // useEffect(() => {
+    //     // load dummy data once
+    //     // TODO: change id to organisation_id
+    //      //TODO: add a loading screen whenever a page is loading
+    //     set_organisations([
+    //         { id: crypto.randomUUID(), name: "St John Ambulance", type: "First Aid" },
+    //         { id: crypto.randomUUID(), name: "British Red Cross", type: "Emergency Relief" },
+    //         { id: crypto.randomUUID(), name: "DHSA", type: "Emergency Relief" },
+    //     ]);
+
+
+
+    //     // set_filter_criteria([
+    //     //     { id: crypto.randomUUID(), title: "First Aid", completed: false }
+    //     // ])
+    // }, []);
+
+    // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
-        // load dummy data once
-        // TODO: change id to organisation_id
-        set_organisations([
-            { id: crypto.randomUUID(), name: "St John Ambulance", type: "First Aid" },
-            { id: crypto.randomUUID(), name: "British Red Cross", type: "Emergency Relief" },
-            { id: crypto.randomUUID(), name: "DHSA", type: "Emergency Relief" },
-        ]);
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                set_user(user);
+                load_organisations();
+            } else {
+                // Navigate the user to the login screen if they are not signed in.
+                navigate("/");
+            }
+        });
+
+        return () => unsubscribe();
+    }, [navigate, auth]);
 
 
-        // set_filter_criteria([
-        //     { id: crypto.randomUUID(), title: "First Aid", completed: false }
-        // ])
-    }, []);
+    async function load_organisations() {
+        let organisations = []
+        try {
+            const result = await get_organisations();
+            organisations = result?.data.Organisations
+        } catch (error) {
+            set_error({ page: `Database error: ${error}. Please Try Again.` })
+        }
+        set_organisations(organisations);
+    }
 
     // Dynamically get the filter criteria
     useEffect(() => {
@@ -54,7 +92,7 @@ export default function OrganisationSearch() {
         })
 
     }
-    
+
     const filtered_organisations = organisations.filter(org => {
         const active_filters = filter_criteria
             .filter(f => f.completed)
@@ -63,12 +101,15 @@ export default function OrganisationSearch() {
         return active_filters.length === 0 || active_filters.includes(org.type);
     });
 
-
-    //TODO: add user handling
-
     return (
         <>
             <h1 className="header1">Organisation Search</h1>
+            {error?.page ? (
+                <FormFieldError message={error.page} />
+            ) : (
+                <></>
+            )
+            }
             <div className="table">
                 {organisations.length === 0 && "No Organisations are listed or match your criteria"}
                 <table className="table table-organisation-search">
@@ -81,9 +122,9 @@ export default function OrganisationSearch() {
                     <tbody className="table-body">
                         {filtered_organisations.map(organisation => {
                             return (
-                                <tr className="table-row" key={organisation.id}>
+                                <tr className="table-row" key={organisation.organisationID}>
                                     <td>
-                                        <Link to={`/search/organisation/${organisation.id}`}>
+                                        <Link to={`/search/organisation/${organisation.organisationID}`}>
                                             {organisation.name}
                                         </Link>
                                     </td>
@@ -102,7 +143,7 @@ export default function OrganisationSearch() {
                     {filter_criteria.length === 0 && "There are no organisations listed."}
                     {filter_criteria.map(criterion => {
                         return (
-                            <li key={criterion.type}>                                
+                            <li key={criterion.type}>
                                 <input
                                     name="filter-criterion"
                                     type="checkbox"

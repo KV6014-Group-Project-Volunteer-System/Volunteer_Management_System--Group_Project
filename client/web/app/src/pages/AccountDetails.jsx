@@ -57,8 +57,6 @@ export default function AccountDetails() {
         set_weekly_hour_preferences(user_details?.weeklyHourPreference);
     }
 
-    console.log(phone_number)
-
     return (
         <div className="divide-y divide-gray-200">
             <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">

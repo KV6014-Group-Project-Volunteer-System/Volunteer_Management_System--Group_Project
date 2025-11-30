@@ -37,3 +37,13 @@ mutation qryEditUserDetails(
 mutation qryDeleteAllUsers @auth(level: NO_ACCESS) {
   tblUser_deleteMany(all: true)
 }
+
+mutation qryAddOrganisation($name: String!, $type: String!, $description: String!) @auth(level: USER) {
+  Organisation_insert(
+    data: {
+      name: $name
+      type: $type
+      description: $description
+    }
+  )
+}

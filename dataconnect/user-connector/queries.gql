@@ -28,3 +28,13 @@ query qryUserDetails @auth(level: USER) {
     weeklyHourPreference
   }
 }
+
+query qryOrganisations @auth(level: USER) {
+    Organisations(orderBy: [{name: ASC}]) {
+        organisationID
+        name
+        type
+        description
+        dateCreated
+    }
+}

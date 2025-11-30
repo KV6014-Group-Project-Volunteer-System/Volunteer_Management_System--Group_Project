@@ -10,10 +10,12 @@ This README will guide you through the process of using the generated JavaScript
 - [**Queries**](#queries)
   - [*qryUsers*](#qryusers)
   - [*qryUserDetails*](#qryuserdetails)
+  - [*qryOrganisations*](#qryorganisations)
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
   - [*qryDeleteAllUsers*](#qrydeleteallusers)
+  - [*qryAddOrganisation*](#qryaddorganisation)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `user-connector`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -262,6 +264,103 @@ console.log(data.tblUser);
 executeQuery(ref).then((response) => {
   const data = response.data;
   console.log(data.tblUser);
+});
+```
+
+## qryOrganisations
+You can execute the `qryOrganisations` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryOrganisations(): QueryPromise<QryOrganisationsData, undefined>;
+
+interface QryOrganisationsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryOrganisationsData, undefined>;
+}
+export const qryOrganisationsRef: QryOrganisationsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryOrganisations(dc: DataConnect): QueryPromise<QryOrganisationsData, undefined>;
+
+interface QryOrganisationsRef {
+  ...
+  (dc: DataConnect): QueryRef<QryOrganisationsData, undefined>;
+}
+export const qryOrganisationsRef: QryOrganisationsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryOrganisationsRef:
+```typescript
+const name = qryOrganisationsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryOrganisations` query has no variables.
+### Return Type
+Recall that executing the `qryOrganisations` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryOrganisationsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryOrganisationsData {
+  Organisations: ({
+    organisationID: UUIDString;
+    name: string;
+    type: string;
+    description: string;
+    dateCreated: TimestampString;
+  } & tblOrganisation_Key)[];
+}
+```
+### Using `qryOrganisations`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryOrganisations } from '@dataconnect/generated';
+
+
+// Call the `qryOrganisations()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryOrganisations();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryOrganisations(dataConnect);
+
+console.log(data.Organisations);
+
+// Or, you can use the `Promise` API.
+qryOrganisations().then((response) => {
+  const data = response.data;
+  console.log(data.Organisations);
+});
+```
+
+### Using `qryOrganisations`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryOrganisationsRef } from '@dataconnect/generated';
+
+
+// Call the `qryOrganisationsRef()` function to get a reference to the query.
+const ref = qryOrganisationsRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryOrganisationsRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.Organisations);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.Organisations);
 });
 ```
 
@@ -610,6 +709,121 @@ console.log(data.tblUser_deleteMany);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.tblUser_deleteMany);
+});
+```
+
+## qryAddOrganisation
+You can execute the `qryAddOrganisation` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryAddOrganisation(vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
+
+interface QryAddOrganisationRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
+}
+export const qryAddOrganisationRef: QryAddOrganisationRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+qryAddOrganisation(dc: DataConnect, vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
+
+interface QryAddOrganisationRef {
+  ...
+  (dc: DataConnect, vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
+}
+export const qryAddOrganisationRef: QryAddOrganisationRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryAddOrganisationRef:
+```typescript
+const name = qryAddOrganisationRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryAddOrganisation` mutation requires an argument of type `QryAddOrganisationVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface QryAddOrganisationVariables {
+  name: string;
+  type: string;
+  description: string;
+}
+```
+### Return Type
+Recall that executing the `qryAddOrganisation` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryAddOrganisationData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryAddOrganisationData {
+  Organisation_insert: tblOrganisation_Key;
+}
+```
+### Using `qryAddOrganisation`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryAddOrganisation, QryAddOrganisationVariables } from '@dataconnect/generated';
+
+// The `qryAddOrganisation` mutation requires an argument of type `QryAddOrganisationVariables`:
+const qryAddOrganisationVars: QryAddOrganisationVariables = {
+  name: ..., 
+  type: ..., 
+  description: ..., 
+};
+
+// Call the `qryAddOrganisation()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryAddOrganisation(qryAddOrganisationVars);
+// Variables can be defined inline as well.
+const { data } = await qryAddOrganisation({ name: ..., type: ..., description: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryAddOrganisation(dataConnect, qryAddOrganisationVars);
+
+console.log(data.Organisation_insert);
+
+// Or, you can use the `Promise` API.
+qryAddOrganisation(qryAddOrganisationVars).then((response) => {
+  const data = response.data;
+  console.log(data.Organisation_insert);
+});
+```
+
+### Using `qryAddOrganisation`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, qryAddOrganisationRef, QryAddOrganisationVariables } from '@dataconnect/generated';
+
+// The `qryAddOrganisation` mutation requires an argument of type `QryAddOrganisationVariables`:
+const qryAddOrganisationVars: QryAddOrganisationVariables = {
+  name: ..., 
+  type: ..., 
+  description: ..., 
+};
+
+// Call the `qryAddOrganisationRef()` function to get a reference to the mutation.
+const ref = qryAddOrganisationRef(qryAddOrganisationVars);
+// Variables can be defined inline as well.
+const ref = qryAddOrganisationRef({ name: ..., type: ..., description: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryAddOrganisationRef(dataConnect, qryAddOrganisationVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.Organisation_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.Organisation_insert);
 });
 ```
 

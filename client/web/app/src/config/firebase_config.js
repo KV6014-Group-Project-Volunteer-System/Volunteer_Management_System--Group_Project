@@ -34,6 +34,21 @@ export const apple_provider = new OAuthProvider("apple.com");
 if (process.env.NODE_ENV === "development") {
   connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
   connectAuthEmulator(auth, "http://localhost:9099");
+  const backend_route = "http://127.0.0.1:5001/";
+  // TODO: Raise a database error in the utils file and handle it in the authentication page
   // TODO: Add an env file to change the start of the backend routes - to separate local development and deployed
 }
-console.log(process.env.NODE_ENV);
+
+/**
+ * Returns the URI used to access the backend depending on the environment (development or production).
+ * 
+ * @returns string A String representing the scheme, host and first part of the path for the backend URI. 
+ * Prefaced with a forward slash (/), you will need to add the last part of the route yourslef to specify
+ * which resource you want access to.
+ */
+export function backend_URI() {
+  if (process.env.NODE_ENV === "development") {
+    return "http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1";
+  } else
+    return "/";
+}

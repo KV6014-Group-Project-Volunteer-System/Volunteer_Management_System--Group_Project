@@ -4,6 +4,7 @@ import parsePhoneNumberFromString, { AsYouType } from "libphonenumber-js";
 import { edit_user_details, get_response_error } from "../../config/volunteering_service_utils";
 import { Link } from "react-router-dom";
 import Banner from "../general/Banner.jsx";
+import { backend_URI } from "../../config/firebase_config.js";
 
 
 export default function DetailsForm({ error, set_error, user, initial_values }) {
@@ -104,7 +105,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         const body_data = { firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences: weekly_hours_num }
         // Validate the input from the user through the backend
         try {
-            response = await fetch("http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1/api_profile_details",
+            response = await fetch(`${backend_URI()}/api_profile_details`,
                 {
                     method: "POST",
                     headers: {

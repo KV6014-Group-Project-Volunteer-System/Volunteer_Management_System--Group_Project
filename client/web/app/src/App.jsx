@@ -12,7 +12,8 @@ export default function App() {
                 <Route path="/" element={<AuthenticationPage />} />
                 <Route path="/myaccount" element={<AccountDetails />} />
                 <Route path="/setup-account" element={<SetupAccount />} />
-                <Route path="/organisation-search" element={<OrganisationSearch />} />
+                <Route path="/search/organisation" element={<OrganisationSearch />} />
+                <Route path="/search/organisation/:id" element={<OrganisationSearch />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
         </Router>

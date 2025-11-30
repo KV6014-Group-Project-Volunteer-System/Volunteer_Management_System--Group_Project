@@ -4,6 +4,7 @@ import NotFound from "./pages/NotFound";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import SetupAccount from "./pages/SetupAccount";
 import OrganisationSearch from "./pages/OrganisationSearch";
+import OrganisationPage from "./pages/OrganisationPage";
 
 export default function App() {
     return (
@@ -13,7 +14,7 @@ export default function App() {
                 <Route path="/myaccount" element={<AccountDetails />} />
                 <Route path="/setup-account" element={<SetupAccount />} />
                 <Route path="/search/organisation" element={<OrganisationSearch />} />
-                <Route path="/search/organisation/:id" element={<OrganisationSearch />} />
+                <Route path="/search/organisation/:id" element={<OrganisationPage />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
         </Router>

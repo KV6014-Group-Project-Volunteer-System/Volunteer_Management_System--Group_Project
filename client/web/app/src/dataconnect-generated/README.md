@@ -13,6 +13,7 @@ This README will guide you through the process of using the generated JavaScript
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
+  - [*qryDeleteAllUsers*](#qrydeleteallusers)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `user-connector`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -518,6 +519,97 @@ console.log(data.tblUser_update);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.tblUser_update);
+});
+```
+
+## qryDeleteAllUsers
+You can execute the `qryDeleteAllUsers` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryDeleteAllUsers(): MutationPromise<QryDeleteAllUsersData, undefined>;
+
+interface QryDeleteAllUsersRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteAllUsersData, undefined>;
+}
+export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+qryDeleteAllUsers(dc: DataConnect): MutationPromise<QryDeleteAllUsersData, undefined>;
+
+interface QryDeleteAllUsersRef {
+  ...
+  (dc: DataConnect): MutationRef<QryDeleteAllUsersData, undefined>;
+}
+export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryDeleteAllUsersRef:
+```typescript
+const name = qryDeleteAllUsersRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryDeleteAllUsers` mutation has no variables.
+### Return Type
+Recall that executing the `qryDeleteAllUsers` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryDeleteAllUsersData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryDeleteAllUsersData {
+  tblUser_deleteMany: number;
+}
+```
+### Using `qryDeleteAllUsers`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryDeleteAllUsers } from '@dataconnect/generated';
+
+
+// Call the `qryDeleteAllUsers()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryDeleteAllUsers();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryDeleteAllUsers(dataConnect);
+
+console.log(data.tblUser_deleteMany);
+
+// Or, you can use the `Promise` API.
+qryDeleteAllUsers().then((response) => {
+  const data = response.data;
+  console.log(data.tblUser_deleteMany);
+});
+```
+
+### Using `qryDeleteAllUsers`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, qryDeleteAllUsersRef } from '@dataconnect/generated';
+
+
+// Call the `qryDeleteAllUsersRef()` function to get a reference to the mutation.
+const ref = qryDeleteAllUsersRef();
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryDeleteAllUsersRef(dataConnect);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.tblUser_deleteMany);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.tblUser_deleteMany);
 });
 ```
 

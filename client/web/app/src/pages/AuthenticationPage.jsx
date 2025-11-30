@@ -31,11 +31,6 @@ export default function AuthenticationPage() {
     return () => unsubscribe();
   }, [navigate, auth]);
 
-    useEffect(() => {
-    const unsubscribe = handle_auth_state_change(auth, set_user);
-    return () => unsubscribe();
-  }, [auth]);
-
   return (
     <div className="h-screen">
       <div className="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8 m-auto">

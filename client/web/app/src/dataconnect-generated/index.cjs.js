@@ -7,6 +7,30 @@ const connectorConfig = {
 };
 exports.connectorConfig = connectorConfig;
 
+const qryUsersRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUsers');
+}
+qryUsersRef.operationName = 'qryUsers';
+exports.qryUsersRef = qryUsersRef;
+
+exports.qryUsers = function qryUsers(dc) {
+  return executeQuery(qryUsersRef(dc));
+};
+
+const qryUserDetailsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserDetails');
+}
+qryUserDetailsRef.operationName = 'qryUserDetails';
+exports.qryUserDetailsRef = qryUserDetailsRef;
+
+exports.qryUserDetails = function qryUserDetails(dc) {
+  return executeQuery(qryUserDetailsRef(dc));
+};
+
 const qryAddUserRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -31,26 +55,14 @@ exports.qryEditUserDetails = function qryEditUserDetails(dcOrVars, vars) {
   return executeMutation(qryEditUserDetailsRef(dcOrVars, vars));
 };
 
-const qryUsersRef = (dc) => {
+const qryDeleteAllUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUsers');
+  return mutationRef(dcInstance, 'qryDeleteAllUsers');
 }
-qryUsersRef.operationName = 'qryUsers';
-exports.qryUsersRef = qryUsersRef;
+qryDeleteAllUsersRef.operationName = 'qryDeleteAllUsers';
+exports.qryDeleteAllUsersRef = qryDeleteAllUsersRef;
 
-exports.qryUsers = function qryUsers(dc) {
-  return executeQuery(qryUsersRef(dc));
-};
-
-const qryUserDetailsRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUserDetails');
-}
-qryUserDetailsRef.operationName = 'qryUserDetails';
-exports.qryUserDetailsRef = qryUserDetailsRef;
-
-exports.qryUserDetails = function qryUserDetails(dc) {
-  return executeQuery(qryUserDetailsRef(dc));
+exports.qryDeleteAllUsers = function qryDeleteAllUsers(dc) {
+  return executeMutation(qryDeleteAllUsersRef(dc));
 };

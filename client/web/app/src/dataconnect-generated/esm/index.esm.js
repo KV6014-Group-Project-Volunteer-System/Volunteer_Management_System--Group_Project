@@ -6,6 +6,28 @@ export const connectorConfig = {
   location: 'europe-west2'
 };
 
+export const qryUsersRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUsers');
+}
+qryUsersRef.operationName = 'qryUsers';
+
+export function qryUsers(dc) {
+  return executeQuery(qryUsersRef(dc));
+}
+
+export const qryUserDetailsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserDetails');
+}
+qryUserDetailsRef.operationName = 'qryUserDetails';
+
+export function qryUserDetails(dc) {
+  return executeQuery(qryUserDetailsRef(dc));
+}
+
 export const qryAddUserRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -28,25 +50,14 @@ export function qryEditUserDetails(dcOrVars, vars) {
   return executeMutation(qryEditUserDetailsRef(dcOrVars, vars));
 }
 
-export const qryUsersRef = (dc) => {
+export const qryDeleteAllUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUsers');
+  return mutationRef(dcInstance, 'qryDeleteAllUsers');
 }
-qryUsersRef.operationName = 'qryUsers';
+qryDeleteAllUsersRef.operationName = 'qryDeleteAllUsers';
 
-export function qryUsers(dc) {
-  return executeQuery(qryUsersRef(dc));
-}
-
-export const qryUserDetailsRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUserDetails');
-}
-qryUserDetailsRef.operationName = 'qryUserDetails';
-
-export function qryUserDetails(dc) {
-  return executeQuery(qryUserDetailsRef(dc));
+export function qryDeleteAllUsers(dc) {
+  return executeMutation(qryDeleteAllUsersRef(dc));
 }
 

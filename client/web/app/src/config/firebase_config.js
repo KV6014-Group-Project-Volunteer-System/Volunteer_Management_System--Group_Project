@@ -30,6 +30,10 @@ export const auth = getAuth(app);
 export const google_provider = new GoogleAuthProvider();
 export const apple_provider = new OAuthProvider("apple.com");
 
+// Setup a Development environment so we don't affect the deployed services
 if (process.env.NODE_ENV === "development") {
   connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
+  connectAuthEmulator(auth, "http://localhost:9099");
+  // TODO: Add an env file to change the start of the backend routes - to separate local development and deployed
 }
+console.log(process.env.NODE_ENV);

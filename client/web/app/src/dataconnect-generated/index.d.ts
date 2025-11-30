@@ -69,6 +69,11 @@ export interface QryUsersData {
   } & tblUser_Key)[];
 }
 
+export interface tblOrganisation_Key {
+  organisationID: UUIDString;
+  __typename?: 'tblOrganisation_Key';
+}
+
 export interface tblUser_Key {
   userID: string;
   __typename?: 'tblUser_Key';

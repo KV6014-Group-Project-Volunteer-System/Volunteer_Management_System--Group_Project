@@ -11,3 +11,12 @@ type tblUser @table(key: "userID") {
   weeklyHourPreference: Int 
   dateCreated: Timestamp! @default(expr: "request.time")
 }
+
+type tblOrganisation @table(name: "tblOrganisation", singular: "Organisation",
+ plural: "Organisations", key: "organisationID") {
+  organisationID: UUID! @default(expr: "uuidV4()")
+  name: String!
+  type: String!
+  description: String!
+  dateCreated: Timestamp! @default(expr: "request.time")
+}

@@ -42,7 +42,7 @@ if (process.env.NODE_ENV === "development") {
 /**
  * Returns the URI used to access the backend depending on the environment (development or production).
  * 
- * @returns string A String representing the scheme, host and first part of the path for the backend URI. 
+ * @returns {string} A String representing the scheme, host and first part of the path for the backend URI. 
  * Prefaced with a forward slash (/), you will need to add the last part of the route yourslef to specify
  * which resource you want access to.
  */

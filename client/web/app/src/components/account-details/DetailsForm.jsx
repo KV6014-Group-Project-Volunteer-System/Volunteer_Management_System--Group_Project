@@ -5,6 +5,7 @@ import { edit_user_details, get_response_error } from "../../config/volunteering
 import { Link } from "react-router-dom";
 import Banner from "../general/Banner.jsx";
 import { backend_URI } from "../../config/firebase_config.js";
+import { BackendRequest } from "../../config/BackendRequest.js";
 
 
 export default function DetailsForm({ error, set_error, user, initial_values }) {
@@ -75,6 +76,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         }
     }
 
+    // TODO
     function handle_phone_number(e) {
         const raw = e;
 
@@ -105,51 +107,42 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         const body_data = { firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences: weekly_hours_num }
         // Validate the input from the user through the backend
         try {
-            response = await fetch(`${backend_URI()}/api_profile_details`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(body_data)
-                }
-            );
-            const data = await response.json();
-
-            console.log("Data:", JSON.stringify(data, null, 2)); // pretty-print
+            const request = new BackendRequest("api_profile_details", body_data);
+            response = await request.send();
+            const data = response.data;
 
             // Display the errors on the screen in their relevant positions
             if (response.status === 400) {
                 set_error(get_response_error(data))
             }
-
         } catch (error) {
             console.log(`Fetch Error: ${error}`);
             return
         }
 
         if (response.status === 200) {
-            let result = "default"
-            try {
-                result = await edit_user_details({
-                    userID: user.uid,
-                    firstname: firstname,
-                    surname: surname,
-                    dateOfBirth: date_of_birth,
-                    postcode: postcode,
-                    cityResidence: city_residence,
-                    phoneNumber: phone_number,
-                    qualifications: qualifications,
-                    weeklyHourPreference: weekly_hours_num
-                });
+            update_database(weekly_hours_num);
+        }
+    }
 
-            } catch (error) {
-                console.log(error);
-                set_error({ form: "Database error: Please Try Again" });
-                return
-            }
+    async function update_database(weekly_hours_num) {
+        try {
+            const result = await edit_user_details({
+                userID: user.uid,
+                firstname: firstname,
+                surname: surname,
+                dateOfBirth: date_of_birth,
+                postcode: postcode,
+                cityResidence: city_residence,
+                phoneNumber: phone_number,
+                qualifications: qualifications,
+                weeklyHourPreference: weekly_hours_num
+            });
             console.log(result)
             set_successful_form(true);
+        } catch (error) {
+            console.log(error);
+            set_error({ form: `Database error: ${error}. Please Try Again.` });
         }
     }
 

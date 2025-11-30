@@ -7,13 +7,11 @@ export class BackendRequest {
     /**
      * Constructor for the Database request.
      * 
-     * @param {string} url_path A string representing the final part of the part to the resource. 
+     * @param {string} url_path A string representing the final part of the path to the resource. 
      * The scheme, host and most of the URI has already been provided.
      * @param {object} body_data A dictionary object representing the data to be sent to the
      * backend. Note: The data does not have to be converted to JSON - the function handles this for you.
      * 
-     * @returns {Promise} A response from the backend.
-     * @throws {Error} If there is an error in the request. This may be invalid parameters or an error in transit.
      */
     constructor(url_path, body_data) {
         // Pre-defined Variables
@@ -24,17 +22,15 @@ export class BackendRequest {
         // Request-specific Variables
         this.url_path = url_path;
         this.body_data = body_data;
-        
-        this.handle_request()
     }
 
     /**
      * A function to handle the request to the backend service.
      * 
-     * @returns {Promise} A response from the backend.
+     * @returns {Promise} A response from the backend containing a status code and any data returned.
      * @throws {Error} If there is an error in the request. This may be invalid parameters or an error in transit.
      */
-    async handle_request() {
+    async send() {
         try {
             const response = await fetch(`${this.backend_URI}/${this.url_path}`, {
                 method: "POST",
@@ -42,13 +38,14 @@ export class BackendRequest {
                 body: JSON.stringify(this.body_data)
             });
 
-            response_data = {
-                data: response.json(),
+            const response_data = {
+                data: await response.json(),
                 status: response.status
-            };
+            }
 
             return response_data;
         } catch (error) {
+            console.log(error)
             throw Error (`Fetch Error: ${error}`)
         };   
 

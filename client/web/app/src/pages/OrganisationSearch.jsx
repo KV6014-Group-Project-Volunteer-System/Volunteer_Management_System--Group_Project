@@ -14,23 +14,6 @@ export default function OrganisationSearch() {
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
 
-    // useEffect(() => {
-    //     // load dummy data once
-    //     // TODO: change id to organisation_id
-    //      //TODO: add a loading screen whenever a page is loading
-    //     set_organisations([
-    //         { id: crypto.randomUUID(), name: "St John Ambulance", type: "First Aid" },
-    //         { id: crypto.randomUUID(), name: "British Red Cross", type: "Emergency Relief" },
-    //         { id: crypto.randomUUID(), name: "DHSA", type: "Emergency Relief" },
-    //     ]);
-
-
-
-    //     // set_filter_criteria([
-    //     //     { id: crypto.randomUUID(), title: "First Aid", completed: false }
-    //     // ])
-    // }, []);
-
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -46,7 +29,10 @@ export default function OrganisationSearch() {
         return () => unsubscribe();
     }, [navigate, auth]);
 
-
+    /**
+     * An asynchronous subroutine that gets the list of organisations from the database and sets
+     * the corresponding array with their values.
+     */
     async function load_organisations() {
         let organisations = []
         try {
@@ -73,13 +59,20 @@ export default function OrganisationSearch() {
                 type,
                 count,
                 completed: false
-            }))
-            .sort((a, b) => a.type.localeCompare(b.type));
+            }));
 
         set_filter_criteria(sorted_org_types);
     }, [organisations]);
 
-
+    /**
+     * A subroutine that captures the current state of each checkbox.
+     * 
+     * @param {string} target_type A string representing the organisation type the filter is attempting to filter by.
+     * @param {boolean} completed A boolean value representing the current state of the checkbox.
+     * True means the checkbox is checked; false means otherwise.
+     * 
+     * @returns {void}
+     */
     function toggle_filter(target_type, completed) {
         set_filter_criteria(filter_criteria => {
             return filter_criteria.map(criterion => {
@@ -93,6 +86,9 @@ export default function OrganisationSearch() {
 
     }
 
+    /**
+     * An array representing the filtered list of organisations.
+     */
     const filtered_organisations = organisations.filter(org => {
         const active_filters = filter_criteria
             .filter(f => f.completed)

@@ -32,3 +32,8 @@ mutation qryEditUserDetails(
     }
   )
 }
+
+# FOR DEVELOPMENT ONLY
+mutation qryDeleteAllUsers @auth(level: NO_ACCESS) {
+  tblUser_deleteMany(all: true)
+}

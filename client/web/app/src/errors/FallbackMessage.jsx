@@ -1,5 +1,3 @@
-
-
 export default function fallback_message({ error }) {
     return (
         <div role='alert'>

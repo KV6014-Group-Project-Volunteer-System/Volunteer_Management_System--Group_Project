@@ -14,24 +14,30 @@ export const handle_auth_state_change = (auth, set_user) => {
     });
 };
 
-// Add the user to the database
+
+/**
+ * Add the user to the database.
+ * @param {string} userID 
+ * @param {string} email 
+ * @returns 
+ */
 export async function add_user(userID, email) {
+    
     try {
         const result = await qryAddUser({ userID, email });
         return result;
     } catch (error) {
-        console.log(error);
-        // TODO: throw new Error(`Database Error: ${error}`);
+        throw Error(`Database Error: ${error}`);
     }
 }
 
 // Edit the details of the user
-export async function edit_user_details({firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference }) {
+export async function edit_user_details({ firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference }) {
     try {
-        const result = await qryEditUserDetails( {firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference});
+        const result = await qryEditUserDetails({ firstname, surname, dateOfBirth, postcode, cityResidence, phoneNumber, qualifications, weeklyHourPreference });
         return result;
     } catch (error) {
-        console.log("Dataconnect Error: ", error);
+        throw Error(`Database Error: ${error}`);
     }
 }
 
@@ -41,7 +47,7 @@ export async function get_user_details() {
         const result = await qryUserDetails();
         return result;
     } catch (error) {
-        console.log(error);
+        throw Error(`Database Error: ${error}`);
     }
 }
 

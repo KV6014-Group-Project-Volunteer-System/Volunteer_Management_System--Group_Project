@@ -19,6 +19,10 @@ export interface QryAddUserVariables {
   email: string;
 }
 
+export interface QryDeleteAllUsersData {
+  tblUser_deleteMany: number;
+}
+
 export interface QryEditUserDetailsData {
   tblUser_update?: tblUser_Key | null;
 }
@@ -61,6 +65,7 @@ export interface QryUsersData {
     phoneNumber?: string | null;
     qualifications?: string | null;
     weeklyHourPreference?: number | null;
+    dateCreated: TimestampString;
   } & tblUser_Key)[];
 }
 
@@ -92,6 +97,18 @@ export const qryEditUserDetailsRef: QryEditUserDetailsRef;
 
 export function qryEditUserDetails(vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
 export function qryEditUserDetails(dc: DataConnect, vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+
+interface QryDeleteAllUsersRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteAllUsersData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<QryDeleteAllUsersData, undefined>;
+  operationName: string;
+}
+export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
+
+export function qryDeleteAllUsers(): MutationPromise<QryDeleteAllUsersData, undefined>;
+export function qryDeleteAllUsers(dc: DataConnect): MutationPromise<QryDeleteAllUsersData, undefined>;
 
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */

@@ -9,4 +9,5 @@ type tblUser @table(key: "userID") {
   phoneNumber: String
   qualifications: String
   weeklyHourPreference: Int 
+  dateCreated: Timestamp! @default(expr: "request.time")
 }

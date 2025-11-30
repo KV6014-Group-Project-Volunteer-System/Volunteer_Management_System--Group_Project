@@ -31,6 +31,15 @@
     "dataconnect": {
       "dataDir": "dataconnect/.dataconnect/pgliteData",
       "port": 9399
+    },
+    "auth": {
+      "port": 9099
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "functions": {
+      "port": 5001
     }
   },
   "dataconnect": {

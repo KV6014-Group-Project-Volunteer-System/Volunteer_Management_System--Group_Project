@@ -28,6 +28,17 @@ export function qryEditUserDetails(dcOrVars, vars) {
   return executeMutation(qryEditUserDetailsRef(dcOrVars, vars));
 }
 
+export const qryDeleteAllUsersRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryDeleteAllUsers');
+}
+qryDeleteAllUsersRef.operationName = 'qryDeleteAllUsers';
+
+export function qryDeleteAllUsers(dc) {
+  return executeMutation(qryDeleteAllUsersRef(dc));
+}
+
 export const qryUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();

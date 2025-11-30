@@ -14,6 +14,7 @@ export default function OrganisationSearch() {
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
 
+    //TODO: decompose this UI into multiple components
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {

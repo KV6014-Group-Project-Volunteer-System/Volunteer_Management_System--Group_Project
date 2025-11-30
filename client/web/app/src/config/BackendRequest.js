@@ -15,7 +15,7 @@ export class BackendRequest {
      */
     constructor(url_path, body_data) {
         // Pre-defined Variables
-        this.backend_key = null;
+        this.backend_key = null; //TODO
         this.backend_URI = backend_URI();
         this.headers = { "Content-Type": "application/json" };
 

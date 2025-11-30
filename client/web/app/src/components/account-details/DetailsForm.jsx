@@ -283,12 +283,13 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                         </label>
                         <div className="mt-2">
                             <div className="flex items-center rounded-md bg-white pl-3 outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
-                                <div className="shrink-0 text-base text-gray-500 select-none sm:text-sm/6">+44</div>
+                                <div className="shrink-0 text-base text-gray-500 select-none sm:text-sm/6"></div>
                                 <input
                                     id="phone-number"
                                     name="phone-number"
                                     type="tel"
-                                    placeholder="7123 456789"
+                                    placeholder="07123 456789"
+                                    value={phone_number}
                                     onChange={e => handle_phone_number(e.target.value)}
                                     required
                                     className="block min-w-0 grow py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm/6"

@@ -90,3 +90,15 @@ exports.qryOrganisationsRef = qryOrganisationsRef;
 exports.qryOrganisations = function qryOrganisations(dc) {
   return executeQuery(qryOrganisationsRef(dc));
 };
+
+const qryOrganisationDetailsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryOrganisationDetails', inputVars);
+}
+qryOrganisationDetailsRef.operationName = 'qryOrganisationDetails';
+exports.qryOrganisationDetailsRef = qryOrganisationDetailsRef;
+
+exports.qryOrganisationDetails = function qryOrganisationDetails(dcOrVars, vars) {
+  return executeQuery(qryOrganisationDetailsRef(dcOrVars, vars));
+};

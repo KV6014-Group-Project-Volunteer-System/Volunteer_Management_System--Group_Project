@@ -38,3 +38,13 @@ query qryOrganisations @auth(level: USER) {
         dateCreated
     }
 }
+
+query qryOrganisationDetails($organisationID: UUID!) @auth(level: USER) {
+  Organisation(key: {organisationID: $organisationID}) {
+    organisationID
+    dateCreated
+    description
+    name
+    type
+  }
+}

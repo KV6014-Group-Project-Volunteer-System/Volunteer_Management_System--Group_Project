@@ -35,10 +35,10 @@ export default function OrganisationSearch() {
      * the corresponding array with their values.
      */
     async function load_organisations() {
-        let organisations = []
+        let organisations = [];
         try {
             const result = await get_organisations();
-            organisations = result?.data.Organisations
+            organisations = result?.data.Organisations;
         } catch (error) {
             set_error({ page: `Database error: ${error}. Please Try Again.` })
         }

@@ -83,3 +83,14 @@ export function qryOrganisations(dc) {
   return executeQuery(qryOrganisationsRef(dc));
 }
 
+export const qryOrganisationDetailsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryOrganisationDetails', inputVars);
+}
+qryOrganisationDetailsRef.operationName = 'qryOrganisationDetails';
+
+export function qryOrganisationDetails(dcOrVars, vars) {
+  return executeQuery(qryOrganisationDetailsRef(dcOrVars, vars));
+}
+

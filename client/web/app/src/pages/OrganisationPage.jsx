@@ -1,28 +1,54 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { auth } from "../config/firebase_config";
+import { onAuthStateChanged } from "firebase/auth";
+import { get_organisation_details } from "../config/volunteering_service_utils";
+import FormFieldError from "../errors/FormFieldError";
 
 export default function OrganisationPage() {
     const navigate = useNavigate();
+    const [user, set_user] = useState("");
+    const [error, set_error] = useState(null);
+
+    const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
     const [events, set_events] = useState([]);
     const [closest_event, set_closest_event] = useState({});
     const [loading, set_loading] = useState(true);
 
 
+    // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
-        set_data();
-    }, [navigate]);
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                set_user(user);
+                load_organisation();
+            } else {
+                // Navigate the user to the login screen if they are not signed in.
+                navigate("/");
+            }
+        });
 
-    function set_data() {
+        return () => unsubscribe();
+    }, [navigate, auth]);
+
+    function load_organisation() {
         set_loading(true);
 
-        const organisation = {
-            name: "St John Ambulance",
-            type: "First Aid",
-            description: "Some description about St John."
-        };
+        // Load organisation
 
+        // Get Organisation ID from the URL
+        
+        //TODO: check if the organisation_id is a valid UUI4
+        set_org(organisation_id);
+
+        // const organisation = {
+        //     name: "St John Ambulance",
+        //     type: "First Aid",
+        //     description: "Some description about St John."
+        // };
+
+        // Load organisation events
         const organisation_events = [{
             event_id: "1",
             title: "Tree Planting",
@@ -50,6 +76,31 @@ export default function OrganisationPage() {
         set_loading(false);
     }
 
+    /**
+     * 
+     * @param {UUIDv4} organisation_id The UUIDv4 identifier for a specific organisation, which should be taken from the URL.
+     */
+    async function set_org(organisation_id) {
+        let org = [];
+        try {
+            const result = await get_organisation_details(organisation_id);
+            org = result?.data.Organisation;
+        } catch (error) {
+            set_error({ page: `Database error: ${error}. Please Try Again.` })
+        }
+        set_organisation(org);
+        console.log(organisation);
+    }
+
+    /**
+     * 
+     * @param {string} organisation_id The UUIDv4 identifier for a specific organisation.
+     * @returns {Array} An array of events for the organisation.
+     */
+    async function get_organisation_events(organisation_id) {
+        return []
+    }
+
     if (loading) {
         return (
             <div className="loading-screen">
@@ -60,6 +111,12 @@ export default function OrganisationPage() {
 
     return (
         <div className="organisation-profile">
+            {error?.page ? (
+                <FormFieldError message={error.page} />
+            ) : (
+                <></>
+            )
+            }
             <h1 className="header1">{organisation.name}</h1>
             <div className="basic-details">
                 <label htmlFor="about-us">About Us</label>
@@ -83,7 +140,7 @@ export default function OrganisationPage() {
                     <ul>
                         {events.map(event => {
                             return (
-                                <li className="list-row" key={event._event_id}>
+                                <li className="list-row" key={event.event_id}>
                                     <p className="title-and-date">{event.title} | {event.date}</p>
                                     <button type="button">View More Details</button>
                                 </li>

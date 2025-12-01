@@ -1,4 +1,3 @@
-
 mutation qryAddUser($userID: String!, $email: String!) @auth(level: USER) {
   tblUser_insert(
     data: {
@@ -47,3 +46,5 @@ mutation qryAddOrganisation($name: String!, $type: String!, $description: String
     }
   )
 }
+
+# TODO: Change these query names to have a different prefix abbreviation

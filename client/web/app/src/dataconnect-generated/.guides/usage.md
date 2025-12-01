@@ -14,7 +14,7 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryAddOrganisation, qryUsers, qryUserDetails, qryOrganisations } from '@dataconnect/generated';
+import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryAddOrganisation, qryUsers, qryUserDetails, qryOrganisations, qryOrganisationDetails } from '@dataconnect/generated';
 
 
 // Operation qryAddUser:  For variables, look at type QryAddUserVars in ../index.d.ts
@@ -37,6 +37,9 @@ const { data } = await QryUserDetails(dataConnect);
 
 // Operation qryOrganisations: 
 const { data } = await QryOrganisations(dataConnect);
+
+// Operation qryOrganisationDetails:  For variables, look at type QryOrganisationDetailsVars in ../index.d.ts
+const { data } = await QryOrganisationDetails(dataConnect, qryOrganisationDetailsVars);
 
 
 ```

@@ -48,6 +48,20 @@ export interface QryEditUserDetailsVariables {
   weeklyHourPreference: number;
 }
 
+export interface QryOrganisationDetailsData {
+  Organisation?: {
+    organisationID: UUIDString;
+    dateCreated: TimestampString;
+    description: string;
+    name: string;
+    type: string;
+  } & tblOrganisation_Key;
+}
+
+export interface QryOrganisationDetailsVariables {
+  organisationID: UUIDString;
+}
+
 export interface QryOrganisationsData {
   Organisations: ({
     organisationID: UUIDString;
@@ -182,4 +196,16 @@ export const qryOrganisationsRef: QryOrganisationsRef;
 
 export function qryOrganisations(): QueryPromise<QryOrganisationsData, undefined>;
 export function qryOrganisations(dc: DataConnect): QueryPromise<QryOrganisationsData, undefined>;
+
+interface QryOrganisationDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+  operationName: string;
+}
+export const qryOrganisationDetailsRef: QryOrganisationDetailsRef;
+
+export function qryOrganisationDetails(vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+export function qryOrganisationDetails(dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
 

@@ -4,17 +4,20 @@ import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
 import { get_organisation_details } from "../config/volunteering_service_utils";
 import FormFieldError from "../errors/FormFieldError";
+import validator from "validator";
+import NotFound from "./NotFound";
 
 export default function OrganisationPage() {
     const navigate = useNavigate();
     const [user, set_user] = useState("");
     const [error, set_error] = useState(null);
+    const [loading, set_loading] = useState(true);
+    const [not_found, set_not_found] = useState(false);
 
     const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
     const [events, set_events] = useState([]);
-    const [closest_event, set_closest_event] = useState({});
-    const [loading, set_loading] = useState(true);
+    const [closest_event, set_closest_event] = useState({});  
 
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
@@ -37,8 +40,6 @@ export default function OrganisationPage() {
 
         // Load organisation
 
-        // Get Organisation ID from the URL
-        
         //TODO: check if the organisation_id is a valid UUI4
         set_org(organisation_id);
 
@@ -81,14 +82,28 @@ export default function OrganisationPage() {
      * @param {UUIDv4} organisation_id The UUIDv4 identifier for a specific organisation, which should be taken from the URL.
      */
     async function set_org(organisation_id) {
-        let org = [];
-        try {
-            const result = await get_organisation_details(organisation_id);
-            org = result?.data.Organisation;
-        } catch (error) {
-            set_error({ page: `Database error: ${error}. Please Try Again.` })
+        let org = null;
+
+        // Validate UUIDv4
+        if (!validator.isUUID(organisation_id, 4)) {
+            set_not_found(true);
+        } else {
+            try {
+                const result = await get_organisation_details(organisation_id);
+                org = result?.data.Organisation;
+
+                if (!org) {
+                    set_not_found(true);
+                }
+
+                set_organisation(org);
+            } catch (error) {
+                set_error({ page: `Database error: ${error}. Please Try Again.` })
+            }
         }
-        set_organisation(org);
+
+
+        
         console.log(organisation);
     }
 
@@ -108,6 +123,8 @@ export default function OrganisationPage() {
             </div>
         );
     }
+
+    if (not_found) return <NotFound />
 
     return (
         <div className="organisation-profile">

@@ -80,6 +80,7 @@ export async function get_organisation_details(organisationID) {
         const result = await qryOrganisationDetails({ organisationID });
         return result;
     } catch (error) {
+        console.log(error)
         throw new DatabaseError("", error.code);
     }
 }

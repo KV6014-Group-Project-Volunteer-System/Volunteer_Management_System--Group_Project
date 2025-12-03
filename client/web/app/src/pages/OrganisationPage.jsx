@@ -43,13 +43,8 @@ export default function OrganisationPage() {
         //TODO: check if the organisation_id is a valid UUI4
         set_org(organisation_id);
 
-        // const organisation = {
-        //     name: "St John Ambulance",
-        //     type: "First Aid",
-        //     description: "Some description about St John."
-        // };
-
         // Load organisation events
+
         const organisation_events = [{
             event_id: "1",
             title: "Tree Planting",
@@ -84,9 +79,12 @@ export default function OrganisationPage() {
     async function set_org(organisation_id) {
         let org = null;
 
+        const is_valid_uuid = /^[0-9A-Fa-f]{32}$/.test(organisation_id);
+
         // Validate UUIDv4
-        if (!validator.isUUID(organisation_id, 4)) {
-            set_not_found(true);
+        if (!is_valid_uuid) {
+            set_not_found(true)
+            console.log("true");
         } else {
             try {
                 const result = await get_organisation_details(organisation_id);
@@ -97,22 +95,24 @@ export default function OrganisationPage() {
                 }
 
                 set_organisation(org);
+                console.log(org.description)
             } catch (error) {
-                set_error({ page: `Database error: ${error}. Please Try Again.` })
+                set_error({ page: `${error}. Please Try Again.` })
             }
         }
-
-
-        
-        console.log(organisation);
     }
 
     /**
      * 
-     * @param {string} organisation_id The UUIDv4 identifier for a specific organisation.
+     * @param {UUIDv4} organisation_id The UUIDv4 identifier for a specific organisation.
      * @returns {Array} An array of events for the organisation.
      */
     async function get_organisation_events(organisation_id) {
+        try {
+            
+        } catch (error) {
+            set_error({ page: `${error}. Please Try Again.` })
+        }
         return []
     }
 

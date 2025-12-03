@@ -40,7 +40,8 @@ export default function OrganisationSearch() {
             const result = await get_organisations();
             organisations = result?.data.Organisations;
         } catch (error) {
-            set_error({ page: `Database error: ${error}. Please Try Again.` })
+            console.log(error.code)
+            set_error({ page: `${error} Please Try Again.` })
         }
         set_organisations(organisations);
     }

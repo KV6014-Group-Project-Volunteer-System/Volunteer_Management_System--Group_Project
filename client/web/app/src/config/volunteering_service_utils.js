@@ -1,5 +1,6 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails } from "@dataconnect/generated";
+import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
 
@@ -70,7 +71,7 @@ export async function get_organisations() {
         const result = await qryOrganisations();
         return result;
     } catch (error) {
-        throw Error(`Database Error: ${error}`);
+        throw new DatabaseError("", error.code);
     }
 }
 
@@ -79,7 +80,7 @@ export async function get_organisation_details(organisationID) {
         const result = await qryOrganisationDetails({ organisationID });
         return result;
     } catch (error) {
-        throw Error(`Database Error: ${error}`);
+        throw new DatabaseError("", error.code);
     }
 }
 

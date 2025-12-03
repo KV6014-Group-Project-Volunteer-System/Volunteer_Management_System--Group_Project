@@ -47,4 +47,17 @@ mutation qryAddOrganisation($name: String!, $type: String!, $description: String
   )
 }
 
+mutation AddOrganisationEvent($title: String!, $type: String!, $startTime: Timestamp!, $endTime: Timestamp!, $description: String!, $locationAddress: String!, $organisationID: UUID) @auth(level: USER) {
+  Event_insert(
+    data: {
+      title: $title
+      type: $type
+      startTime: $startTime
+      endTime: $endTime
+      description: $description
+      locationAddress: $locationAddress
+      organisationID: { organisationID: $organisationID }
+    }
+  )
+}
 # TODO: Change these query names to have a different prefix abbreviation

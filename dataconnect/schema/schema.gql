@@ -26,10 +26,9 @@ type tblEvent @table(name: "tblEvent", singular: "Event",
   eventID: UUID! @default(expr: "uuidV4()")
   title: String!
   type: String!
-  date: Date!
-  start_time: Time!
-  end_time: Time!
+  startTime: Timestamp!
+  endTime: Timestamp!
   description: String!
-  location_address: String!
-  organisation: tblOrganisation! @ref(fields: "organisationID", references: "organisationID")
+  locationAddress: String!
+  organisationID: tblOrganisation!
  }

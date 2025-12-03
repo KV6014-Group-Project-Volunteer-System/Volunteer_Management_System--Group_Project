@@ -14,7 +14,7 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryAddOrganisation, qryUsers, qryUserDetails, qryOrganisations, qryOrganisationDetails } from '@dataconnect/generated';
+import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryAddOrganisation, addOrganisationEvent, qryUsers, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEvents } from '@dataconnect/generated';
 
 
 // Operation qryAddUser:  For variables, look at type QryAddUserVars in ../index.d.ts
@@ -29,6 +29,9 @@ const { data } = await QryDeleteAllUsers(dataConnect);
 // Operation qryAddOrganisation:  For variables, look at type QryAddOrganisationVars in ../index.d.ts
 const { data } = await QryAddOrganisation(dataConnect, qryAddOrganisationVars);
 
+// Operation AddOrganisationEvent:  For variables, look at type AddOrganisationEventVars in ../index.d.ts
+const { data } = await AddOrganisationEvent(dataConnect, addOrganisationEventVars);
+
 // Operation qryUsers: 
 const { data } = await QryUsers(dataConnect);
 
@@ -40,6 +43,9 @@ const { data } = await QryOrganisations(dataConnect);
 
 // Operation qryOrganisationDetails:  For variables, look at type QryOrganisationDetailsVars in ../index.d.ts
 const { data } = await QryOrganisationDetails(dataConnect, qryOrganisationDetailsVars);
+
+// Operation qryOrganisationEvents:  For variables, look at type QryOrganisationEventsVars in ../index.d.ts
+const { data } = await QryOrganisationEvents(dataConnect, qryOrganisationEventsVars);
 
 
 ```

@@ -17,6 +17,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
   - [*qryDeleteAllUsers*](#qrydeleteallusers)
+  - [*qryDeleteEvents*](#qrydeleteevents)
   - [*qryAddOrganisation*](#qryaddorganisation)
   - [*AddOrganisationEvent*](#addorganisationevent)
 
@@ -948,6 +949,97 @@ console.log(data.tblUser_deleteMany);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.tblUser_deleteMany);
+});
+```
+
+## qryDeleteEvents
+You can execute the `qryDeleteEvents` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryDeleteEvents(): MutationPromise<QryDeleteEventsData, undefined>;
+
+interface QryDeleteEventsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteEventsData, undefined>;
+}
+export const qryDeleteEventsRef: QryDeleteEventsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+qryDeleteEvents(dc: DataConnect): MutationPromise<QryDeleteEventsData, undefined>;
+
+interface QryDeleteEventsRef {
+  ...
+  (dc: DataConnect): MutationRef<QryDeleteEventsData, undefined>;
+}
+export const qryDeleteEventsRef: QryDeleteEventsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryDeleteEventsRef:
+```typescript
+const name = qryDeleteEventsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryDeleteEvents` mutation has no variables.
+### Return Type
+Recall that executing the `qryDeleteEvents` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryDeleteEventsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryDeleteEventsData {
+  Event_deleteMany: number;
+}
+```
+### Using `qryDeleteEvents`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryDeleteEvents } from '@dataconnect/generated';
+
+
+// Call the `qryDeleteEvents()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryDeleteEvents();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryDeleteEvents(dataConnect);
+
+console.log(data.Event_deleteMany);
+
+// Or, you can use the `Promise` API.
+qryDeleteEvents().then((response) => {
+  const data = response.data;
+  console.log(data.Event_deleteMany);
+});
+```
+
+### Using `qryDeleteEvents`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, qryDeleteEventsRef } from '@dataconnect/generated';
+
+
+// Call the `qryDeleteEventsRef()` function to get a reference to the mutation.
+const ref = qryDeleteEventsRef();
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryDeleteEventsRef(dataConnect);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.Event_deleteMany);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.Event_deleteMany);
 });
 ```
 

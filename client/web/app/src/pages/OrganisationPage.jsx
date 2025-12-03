@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
-import { get_organisation_details } from "../config/volunteering_service_utils";
+import { get_organisation_details, get_organisation_events } from "../config/volunteering_service_utils";
 import FormFieldError from "../errors/FormFieldError";
-import validator from "validator";
 import NotFound from "./NotFound";
 
 export default function OrganisationPage() {
@@ -17,7 +16,7 @@ export default function OrganisationPage() {
     const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
     const [events, set_events] = useState([]);
-    const [closest_event, set_closest_event] = useState({});  
+    const [closest_event, set_closest_event] = useState({});
 
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
@@ -35,39 +34,26 @@ export default function OrganisationPage() {
         return () => unsubscribe();
     }, [navigate, auth]);
 
+    // Only set the closest event once the rest are loaded
+    useEffect(() => {
+        if (events.length > 0) {
+            set_closest_event(events[0]);
+            console.log(typeof(events[0].startTime))
+        }
+    }, [events])
+
     function load_organisation() {
         set_loading(true);
 
         // Load organisation
-
-        //TODO: check if the organisation_id is a valid UUI4
         set_org(organisation_id);
 
         // Load organisation events
+        load_organisation_events(organisation_id);
 
-        const organisation_events = [{
-            event_id: "1",
-            title: "Tree Planting",
-            type: "Task",
-            date: "2025-11-14",
-            time_of_day_beginning: "09:00",
-            time_of_day_end: "13:00",
-            description: "Planting Trees",
-            location: "Green Park"
-        }, {
-            event_id: "2",
-            title: "Summerside Fayre: First Aid",
-            type: "Task",
-            date: "2025-11-16",
-            time_of_day_beginning: "10:00",
-            time_of_day_end: "13:00",
-            description: "First Aid",
-            location: "Summerside"
-        }];
 
-        set_organisation(organisation);
-        set_events(organisation_events);
-        set_closest_event(organisation_events[0]);
+        console.log("Events: ", events)
+        console.log("Closest Event: ", events[0])
 
         set_loading(false);
     }
@@ -103,19 +89,43 @@ export default function OrganisationPage() {
     }
 
     /**
+     * Retrieves the events for a specified organisation.
      * 
      * @param {UUIDv4} organisation_id The UUIDv4 identifier for a specific organisation.
-     * @returns {Array} An array of events for the organisation.
      */
-    async function get_organisation_events(organisation_id) {
+    async function load_organisation_events(organisation_id) {
         try {
-            
+            const result = await get_organisation_events(organisation_id);
+            const org_events = result?.data.Events;
+
+            set_events(org_events);
+            console.log(org_events);
         } catch (error) {
             set_error({ page: `${error}. Please Try Again.` })
         }
-        return []
     }
 
+    /**
+     * Converts a timestamp to just a Day, Month, Year format
+     * 
+     * @param {string} timestamp A string representing an ISO-8601 date/time.
+     * @return {string} The Day, Month and Year in a dd/mm/yyyy format.
+     */
+    function format_date(timestamp) {
+        const d = new Date(timestamp);
+        return d.toLocaleDateString("en-GB", {day: "2-digit", month: "2-digit", year:"numeric"})
+    }
+
+    /**
+     * Converts a timestamp to just a 24 hour format.
+     * 
+     * @param {string} timestamp A string representing an ISO-8601 date/time.
+     * @returns {string} The time in a hh:mm format.
+     */
+    function format_time(timestamp) {
+        const d = new Date(timestamp);
+        return d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", hour12: true})
+    }
     if (loading) {
         return (
             <div className="loading-screen">
@@ -147,8 +157,8 @@ export default function OrganisationPage() {
                 <h2 className="header2">Upcoming Events</h2>
                 {events.length === 0 && "There are no upcoming events for this organisation"}
                 <div className="upcoming-event-singular">
-                    <p className="title-and-date">{closest_event.title} | {closest_event.date}</p>
-                    <p className="location-and-time">{closest_event.location} | {closest_event.time_of_day_beginning} - {closest_event.time_of_day_end}</p>
+                    <p className="title-and-date">{closest_event.title} | {format_date(closest_event.startTime)}</p>
+                    <p className="location-and-time">{closest_event.locationAddress} | {format_time(closest_event.startTime)} - {format_time(closest_event?.endTime)}</p>
                     <p className="description">{closest_event.description}</p>
                     <button type="button">Register to Event</button>
                 </div>
@@ -157,8 +167,8 @@ export default function OrganisationPage() {
                     <ul>
                         {events.map(event => {
                             return (
-                                <li className="list-row" key={event.event_id}>
-                                    <p className="title-and-date">{event.title} | {event.date}</p>
+                                <li className="list-row" key={event.eventID}>
+                                    <p className="title-and-date">{event.title} | {format_date(event.startTime)}</p>
                                     <button type="button">View More Details</button>
                                 </li>
                             )

@@ -39,6 +39,17 @@ export function qryDeleteAllUsers(dc) {
   return executeMutation(qryDeleteAllUsersRef(dc));
 }
 
+export const qryDeleteEventsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryDeleteEvents');
+}
+qryDeleteEventsRef.operationName = 'qryDeleteEvents';
+
+export function qryDeleteEvents(dc) {
+  return executeMutation(qryDeleteEventsRef(dc));
+}
+
 export const qryAddOrganisationRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();

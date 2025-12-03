@@ -50,7 +50,7 @@ query qryOrganisationDetails($organisationID: UUID!) @auth(level: USER) {
 }
 
 query qryOrganisationEvents($organisationID: UUID) @auth(level: USER) {
-  Events(where: {organisationIDOrganisationID: {eq: $organisationID}}) {
+  Events(where: {organisationIDOrganisationID: {eq: $organisationID}}, orderBy: [{startTime: ASC}]) {
     eventID
     title
     type

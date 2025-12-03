@@ -47,6 +47,10 @@ export interface QryDeleteAllUsersData {
   tblUser_deleteMany: number;
 }
 
+export interface QryDeleteEventsData {
+  Event_deleteMany: number;
+}
+
 export interface QryEditUserDetailsData {
   tblUser_update?: tblUser_Key | null;
 }
@@ -183,6 +187,18 @@ export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
 
 export function qryDeleteAllUsers(): MutationPromise<QryDeleteAllUsersData, undefined>;
 export function qryDeleteAllUsers(dc: DataConnect): MutationPromise<QryDeleteAllUsersData, undefined>;
+
+interface QryDeleteEventsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteEventsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<QryDeleteEventsData, undefined>;
+  operationName: string;
+}
+export const qryDeleteEventsRef: QryDeleteEventsRef;
+
+export function qryDeleteEvents(): MutationPromise<QryDeleteEventsData, undefined>;
+export function qryDeleteEvents(dc: DataConnect): MutationPromise<QryDeleteEventsData, undefined>;
 
 interface QryAddOrganisationRef {
   /* Allow users to create refs without passing in DataConnect */

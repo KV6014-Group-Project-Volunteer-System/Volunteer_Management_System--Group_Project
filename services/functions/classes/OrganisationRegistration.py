@@ -10,7 +10,7 @@ class OrganisationRegistration(Endpoint):
 
         errors: dict[str, str] = {}
 
-        preferred_hours: str = (request_data.get("preferred_hours") or "")
+        preferred_hours: int | str = (request_data.get("preferred_hours") or "")
         preferred_days: list[str] = (request_data.get("preferred_days") or [])
 
         # Check for nulls (could be a set comparison)
@@ -21,7 +21,7 @@ class OrganisationRegistration(Endpoint):
             parameter = request_data.get(key)
             if parameter is None:
                 errors[key] = f"{key} is required."
-            elif parameter == "" or len(parameter) == 0:
+            elif parameter == "":
                 errors[key] = f"{key} cannot be null."
             print(f"Key: {key}, Param: {parameter}")
 
@@ -34,8 +34,12 @@ class OrganisationRegistration(Endpoint):
 
         if len(preferred_days) != 0:
             for day in preferred_days:
-                if not not isinstance(day, str):
+                if not isinstance(day, str):
+                    print(type(day))
                     errors["preferred_days"] = "Each of your prefered days must only contain letters."
+                elif day == "":
+                    errors["preferred_days"] = "Cannot contain nulls."
+
         #TODO: Finish this
 
         if errors:

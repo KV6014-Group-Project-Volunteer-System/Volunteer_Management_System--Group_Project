@@ -155,31 +155,38 @@ export default function OrganisationPage() {
 
             <div className="events">
                 <h2 className="header2">Upcoming Events</h2>
-                {events.length === 0 && "There are no upcoming events for this organisation"}
-                <div className="upcoming-event-singular">
-                    <p className="title-and-date">{closest_event.title} | {format_date(closest_event.startTime)}</p>
-                    <p className="location-and-time">{closest_event.locationAddress} | {format_time(closest_event.startTime)} - {format_time(closest_event?.endTime)}</p>
-                    <p className="description">{closest_event.description}</p>
-                    <Link to={`/event/${closest_event.eventID}`} >
-                        <button type="button">Register to Event</button>
-                    </Link>
-                </div>
+                {events.length === 0 ? (
+                    "There are no upcoming events for this organisation"
+                ) : (
+                    <>
+                        <div className="upcoming-event-singular">
+                            <p className="title-and-date">{closest_event?.title} | {format_date(closest_event.startTime)}</p>
+                            <p className="location-and-time">{closest_event.locationAddress} | {format_time(closest_event.startTime)} - {format_time(closest_event?.endTime)}</p>
+                            <p className="description">{closest_event.description}</p>
+                            <Link to={`/event/${closest_event.eventID}`} >
+                                <button type="button">Register to Event</button>
+                            </Link>
+                        </div>
 
-                <div className="upcoming-events-list">
-                    <ul>
-                        {events.map(event => {
-                            return (
-                                <li className="list-row" key={event.eventID}>
-                                    <p className="title-and-date">{event.title} | {format_date(event.startTime)}</p>
-                                    <Link to={`/event/${event.eventID}`} >
-                                        <button type="button">View More Details</button>
-                                    </Link>
-                                </li>
-                            )
-                        })}
+                        <div className="upcoming-events-list">
+                            <ul>
+                                {events.map(event => {
+                                    return (
+                                        <li className="list-row" key={event.eventID}>
+                                            <p className="title-and-date">{event.title} | {format_date(event.startTime)}</p>
+                                            <Link to={`/event/${event.eventID}`} >
+                                                <button type="button">View More Details</button>
+                                            </Link>
+                                        </li>
+                                    )
+                                })}
 
-                    </ul>
-                </div>
+                            </ul>
+                        </div>
+                    </>
+                )
+                }
+
             </div>
         </div>
     )

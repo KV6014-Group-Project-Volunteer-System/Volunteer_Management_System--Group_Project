@@ -38,7 +38,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         let month = date.getMonth() + 1;
         let year = date.getFullYear();
         let current_date = `${year}-${month}-${day}`;
-        console.log(current_date);
+        
         return current_date;
     }
 

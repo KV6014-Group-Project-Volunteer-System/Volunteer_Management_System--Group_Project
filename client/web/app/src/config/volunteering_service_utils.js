@@ -64,7 +64,7 @@ export async function get_user_details() {
 
 /**
  * 
- * @returns {Array[Object]} An array of organisations, where each which element is an object.
+ * @returns {Promise} An array of organisations, where each which element is an object.
  */
 export async function get_organisations() {
     try {

@@ -82,7 +82,6 @@ def api_test2(req: https_fn.Request) -> https_fn.Response:
     # Append default headers
     headers.update(get_default_headers())
 
-    # TODO: Have validation errors be stacked into an array before returning a client error
     return https_fn.Response(json.dumps(data), status=status_code, headers=headers)
 
 
@@ -109,7 +108,6 @@ def api_profile_details(req: https_fn.Request) -> https_fn.Response:
     # Append default headers
     headers.update(get_default_headers())
 
-    # TODO: Have validation errors be stacked into an array before returning a client error
     return https_fn.Response(json.dumps(data), status=status_code, headers=headers)
 
 @https_fn.on_request()

@@ -35,7 +35,6 @@ if (process.env.NODE_ENV === "development") {
   connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
   connectAuthEmulator(auth, "http://localhost:9099");
   // TODO: Raise a database error in the utils file and handle it in the authentication page
-  // TODO: Add an env file to change the start of the backend routes - to separate local development and deployed
 }
 
 /**

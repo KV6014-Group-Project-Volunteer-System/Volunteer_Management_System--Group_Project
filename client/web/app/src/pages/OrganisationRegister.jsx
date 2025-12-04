@@ -3,8 +3,8 @@ import AccountDetails from "./AccountDetails";
 import { use, useState } from "react";
 
 export default function OrganisationRegister() {
-    const [hours, set_hours] = useState(0);
-    const [days, set_days] = useState([]);
+    const [preferred_hours, set_preferred_hours] = useState(0);
+    const [preferred_days, set_preferred_days] = useState([]);
     const [error, set_error] = useState(null);
 
     /**
@@ -24,7 +24,7 @@ export default function OrganisationRegister() {
         e.preventDefault();
         set_error(null);
 
-        const body_data = { hours, days }
+        const body_data = { preferred_hours, preferred_days }
         // Validate the input in the backend
         try {
             const request = new BackendRequest("api_organisation_registeration_form", body_data);
@@ -45,15 +45,15 @@ export default function OrganisationRegister() {
                     <header2>Availability (Hours per Week)</header2>
                     <ul>
                         <li>
-                            <input name="rdo-hours" id="rdo-hours-5" type="radio" checked={hours === 5} onChange={() => set_hours(5)}></input>
+                            <input name="rdo-hours" id="rdo-hours-5" type="radio" checked={preferred_hours === 5} onChange={() => set_hours(5)}></input>
                             <label htmlFor="rdo-hours-5">5 Hours</label>
                         </li>
                         <li>
-                            <input name="rdo-hours" id="rdo-hours-10" type="radio" checked={hours === 10} onChange={() => set_hours(10)}></input>
+                            <input name="rdo-hours" id="rdo-hours-10" type="radio" checked={preferred_hours === 10} onChange={() => set_hours(10)}></input>
                             <label htmlFor="rdo-hours-10">10 Hours</label>
                         </li>
                         <li>
-                            <input name="rdo-hours" id="rdo-hours-20" type="radio" checked={hours === 20} onChange={() => set_hours(20)}></input>
+                            <input name="rdo-hours" id="rdo-hours-20" type="radio" checked={preferred_hours === 20} onChange={() => set_hours(20)}></input>
                             <label htmlFor="rdo-hours-20">20 Hours</label>
                         </li>
                         <li>
@@ -63,7 +63,7 @@ export default function OrganisationRegister() {
                                 type="number"
                                 min="0"
                                 max="168"
-                                onChange={(e) => set_hours(e.target.value)}>
+                                onChange={(e) => set_preferred_hours(e.target.value)}>
                             </input>
                         </li>
                     </ul>
@@ -75,7 +75,7 @@ export default function OrganisationRegister() {
                             <li key={day}>
                                 <input
                                     type="checkbox"
-                                    checked={days.includes(day)}
+                                    checked={preferred_days.includes(day)}
                                     onChange={() => toggle_day(day)}
                                 />
                                 <label>{day}</label>

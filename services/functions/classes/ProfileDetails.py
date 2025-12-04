@@ -57,7 +57,7 @@ class ProfileDetails(Endpoint):
         
         if phone_number:
             try:
-                uk_phone_number = phonenumbers.parse(phone_number, "GB")
+                uk_phone_number: phonenumbers.PhoneNumber = phonenumbers.parse(phone_number, "GB")
                 print(uk_phone_number)
             except NumberParseException as ex:
                 errors["phone_number"] = "Phone number format is invalid for the UK."
@@ -81,4 +81,4 @@ class ProfileDetails(Endpoint):
     
     def _options(self) -> None:
         self._set_status_code(204)
-        self._set_headers("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self._set_headers("Access-Control-Allow-Methods", "POST, OPTIONS")

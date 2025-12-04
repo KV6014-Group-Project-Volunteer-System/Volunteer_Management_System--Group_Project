@@ -38,7 +38,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         let month = date.getMonth() + 1;
         let year = date.getFullYear();
         let current_date = `${year}-${month}-${day}`;
-        
+
         return current_date;
     }
 
@@ -75,7 +75,6 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
         }
     }
 
-    // TODO
     function handle_phone_number(e) {
         const raw = e;
 
@@ -115,7 +114,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                 set_error(get_response_error(data))
             }
         } catch (error) {
-            console.log(`Fetch Error: ${error}`);
+            set_error({ form: `${error}` })
             return
         }
 
@@ -141,7 +140,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
             set_successful_form(true);
         } catch (error) {
             console.log(error);
-            set_error({ form: `Database error: ${error}. Please Try Again.` });
+            set_error({ form: `${error}. Please Try Again.` });
         }
     }
 
@@ -154,6 +153,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                         <div className="w-full flex-1 border-t border-gray-200" />
                         <p className="text-sm/6 font-medium text-nowrap text-gray-500">Personal Details</p>
                         <div className="w-full flex-1 border-t border-gray-200" />
+                        {error?.page ? (
+                            <FormFieldError message={error.page} />
+                        ) : (
+                            <></>
+                        )
+                        }
                     </div>
 
                     <div className="sm:col-span-3">
@@ -365,6 +370,12 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                         Save Details
                     </button>
                 </div >
+                {error?.form ? (
+                    <FormFieldError message={error.form} />
+                ) : (
+                    <></>
+                )
+                }
                 {successful_form && (
                     <div>
                         <Banner type="success"> Your details have been saved successfully.</Banner>

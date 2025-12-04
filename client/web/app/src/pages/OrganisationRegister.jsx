@@ -1,69 +1,91 @@
+import { BackendRequest } from "../config/BackendRequest";
 import AccountDetails from "./AccountDetails";
+import { use, useState } from "react";
 
 export default function OrganisationRegister() {
+    const [hours, set_hours] = useState(0);
+    const [days, set_days] = useState([]);
+    const [error, set_error] = useState(null);
+
+    /**
+     * Adds or Removes the input day from the array of preferred days.
+     * 
+     * @param {string} day A string representing a day of the week.
+     */
+    function toggle_day(day) {
+        set_days(current_days =>
+            current_days.includes(day)
+                ? current_days.filter(d => d !== day)
+                : [...current_days, day]
+        );
+    }
+
+    async function handle_submit(e) {
+        e.preventDefault();
+        set_error(null);
+
+        const body_data = { hours, days }
+        // Validate the input in the backend
+        try {
+            const request = new BackendRequest("api_organisation_registeration_form", body_data);
+            response = request.send();
+            const data = response.data;
+        } catch (error) {
+
+        }
+
+    }
+
     return (
         <>
             <p>Ensure your details sure your details are correct first before continuing.</p>
             <AccountDetails />
-            <div name="hour-availability">
-                <header2>Availability (Hours per Week)</header2>
-                <ul>
-                    <li>
-                        <input name="rdo-hours" id="cbx-hours-5" type="radio"></input>
-                        <label htmlFor="cbx-hours-5">5 Hours</label>
-                    </li>
-                    <li>
-                        <input name="rdo-hours" id="cbx-hours-10" type="radio"></input>
-                        <label htmlFor="cbx-hours-10">10 Hours</label>
-                    </li>
-                    <li>
-                        <input name="rdo-hours" id="cbx-hours-20" type="radio"></input>
-                        <label htmlFor="cbx-hours-20">20 Hours</label>
-                    </li>
-                    <li>
-                        <label htmlFor="custom-hours">Custom Hours: </label>
-                        <input
-                            id="custom-hours"
-                            type="number"
-                            min="0"
-                            max="168">
-                        </input>
-                    </li>
-                </ul>
-            </div>
-            <div name="preferred-days">
-                <header2>Preferred Days</header2>
-                <ul>
-                    <li>
-                        <input id="cbx-hours-monday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-monday">Monday</label>
-                    </li>
-                    <li>
-                        <input id="cbx-hours-tuesday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-tuesday">Tuesday</label>
-                    </li>
-                    <li>
-                        <input id="cbx-hours-wednesday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-wednesday">Wednesday</label>
-                    </li>
-                    <li>
-                        <input id="cbx-hours-thursday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-thursday">Thursday</label>
-                    </li>
-                    <li>
-                        <input id="cbx-hours-friday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-friday">Friday</label>
-                    </li>
-                    <li>
-                        <input id="cbx-hours-saturday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-saturday">Saturday</label>
-                    </li>
-                    <li>
-                        <input id="cbx-hours-sunday" type="checkbox"></input>
-                        <label htmlFor="cbx-hours-sunday">Sunday</label>
-                    </li>
-                </ul>
-            </div>
+            <form>
+                <div name="hour-availability">
+                    <header2>Availability (Hours per Week)</header2>
+                    <ul>
+                        <li>
+                            <input name="rdo-hours" id="rdo-hours-5" type="radio" checked={hours === 5} onChange={() => set_hours(5)}></input>
+                            <label htmlFor="rdo-hours-5">5 Hours</label>
+                        </li>
+                        <li>
+                            <input name="rdo-hours" id="rdo-hours-10" type="radio" checked={hours === 10} onChange={() => set_hours(10)}></input>
+                            <label htmlFor="rdo-hours-10">10 Hours</label>
+                        </li>
+                        <li>
+                            <input name="rdo-hours" id="rdo-hours-20" type="radio" checked={hours === 20} onChange={() => set_hours(20)}></input>
+                            <label htmlFor="rdo-hours-20">20 Hours</label>
+                        </li>
+                        <li>
+                            <label htmlFor="custom-hours">Custom Hours: </label>
+                            <input
+                                id="custom-hours"
+                                type="number"
+                                min="0"
+                                max="168"
+                                onChange={(e) => set_hours(e.target.value)}>
+                            </input>
+                        </li>
+                    </ul>
+                </div>
+                <div name="preferred-days">
+                    <header2>Preferred Days</header2>
+                    <ul>
+                        {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(day => (
+                            <li key={day}>
+                                <input
+                                    type="checkbox"
+                                    checked={days.includes(day)}
+                                    onChange={() => toggle_day(day)}
+                                />
+                                <label>{day}</label>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <button type="button" onSubmit={handle_submit}>Submit Registration</button>
+            </form>
+
         </>
     )
 }

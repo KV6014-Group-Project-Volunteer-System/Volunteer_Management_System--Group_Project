@@ -41,7 +41,7 @@ export default function AccountDetails() {
         try {
             user_details = await get_user_details();
         } catch (error) {
-            console.log("Error loading user profile: ", error);
+            set_error({ page: `Error loading user profile: ${error}.` });
             return;
         }
 

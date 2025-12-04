@@ -58,7 +58,7 @@ export async function get_user_details() {
         const result = await qryUserDetails();
         return result;
     } catch (error) {
-        throw Error(`Database Error: ${error}`);
+        throw new DatabaseError("", error.code);
     }
 }
 

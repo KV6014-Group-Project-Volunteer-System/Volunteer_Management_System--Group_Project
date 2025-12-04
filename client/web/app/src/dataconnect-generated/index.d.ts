@@ -10,6 +10,20 @@ export type DateString = string;
 
 
 
+export interface AddOrganisationEventData {
+  Event_insert: tblEvent_Key;
+}
+
+export interface AddOrganisationEventVariables {
+  title: string;
+  type: string;
+  startTime: TimestampString;
+  endTime: TimestampString;
+  description: string;
+  locationAddress: string;
+  organisationID?: UUIDString | null;
+}
+
 export interface QryAddOrganisationData {
   Organisation_insert: tblOrganisation_Key;
 }
@@ -33,6 +47,10 @@ export interface QryDeleteAllUsersData {
   tblUser_deleteMany: number;
 }
 
+export interface QryDeleteEventsData {
+  Event_deleteMany: number;
+}
+
 export interface QryEditUserDetailsData {
   tblUser_update?: tblUser_Key | null;
 }
@@ -46,6 +64,36 @@ export interface QryEditUserDetailsVariables {
   phoneNumber: string;
   qualifications: string;
   weeklyHourPreference: number;
+}
+
+export interface QryOrganisationDetailsData {
+  Organisation?: {
+    organisationID: UUIDString;
+    dateCreated: TimestampString;
+    description: string;
+    name: string;
+    type: string;
+  } & tblOrganisation_Key;
+}
+
+export interface QryOrganisationDetailsVariables {
+  organisationID: UUIDString;
+}
+
+export interface QryOrganisationEventsData {
+  Events: ({
+    eventID: UUIDString;
+    title: string;
+    type: string;
+    startTime: TimestampString;
+    endTime: TimestampString;
+    description: string;
+    locationAddress: string;
+  } & tblEvent_Key)[];
+}
+
+export interface QryOrganisationEventsVariables {
+  organisationID?: UUIDString | null;
 }
 
 export interface QryOrganisationsData {
@@ -87,6 +135,11 @@ export interface QryUsersData {
     weeklyHourPreference?: number | null;
     dateCreated: TimestampString;
   } & tblUser_Key)[];
+}
+
+export interface tblEvent_Key {
+  eventID: UUIDString;
+  __typename?: 'tblEvent_Key';
 }
 
 export interface tblOrganisation_Key {
@@ -135,6 +188,18 @@ export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
 export function qryDeleteAllUsers(): MutationPromise<QryDeleteAllUsersData, undefined>;
 export function qryDeleteAllUsers(dc: DataConnect): MutationPromise<QryDeleteAllUsersData, undefined>;
 
+interface QryDeleteEventsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteEventsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<QryDeleteEventsData, undefined>;
+  operationName: string;
+}
+export const qryDeleteEventsRef: QryDeleteEventsRef;
+
+export function qryDeleteEvents(): MutationPromise<QryDeleteEventsData, undefined>;
+export function qryDeleteEvents(dc: DataConnect): MutationPromise<QryDeleteEventsData, undefined>;
+
 interface QryAddOrganisationRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
@@ -146,6 +211,18 @@ export const qryAddOrganisationRef: QryAddOrganisationRef;
 
 export function qryAddOrganisation(vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
 export function qryAddOrganisation(dc: DataConnect, vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
+
+interface AddOrganisationEventRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AddOrganisationEventVariables): MutationRef<AddOrganisationEventData, AddOrganisationEventVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AddOrganisationEventVariables): MutationRef<AddOrganisationEventData, AddOrganisationEventVariables>;
+  operationName: string;
+}
+export const addOrganisationEventRef: AddOrganisationEventRef;
+
+export function addOrganisationEvent(vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
+export function addOrganisationEvent(dc: DataConnect, vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
 
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */
@@ -182,4 +259,28 @@ export const qryOrganisationsRef: QryOrganisationsRef;
 
 export function qryOrganisations(): QueryPromise<QryOrganisationsData, undefined>;
 export function qryOrganisations(dc: DataConnect): QueryPromise<QryOrganisationsData, undefined>;
+
+interface QryOrganisationDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+  operationName: string;
+}
+export const qryOrganisationDetailsRef: QryOrganisationDetailsRef;
+
+export function qryOrganisationDetails(vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+export function qryOrganisationDetails(dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+
+interface QryOrganisationEventsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars?: QryOrganisationEventsVariables): QueryRef<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryRef<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+  operationName: string;
+}
+export const qryOrganisationEventsRef: QryOrganisationEventsRef;
+
+export function qryOrganisationEvents(vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+export function qryOrganisationEvents(dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
 

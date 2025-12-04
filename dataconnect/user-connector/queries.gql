@@ -38,3 +38,25 @@ query qryOrganisations @auth(level: USER) {
         dateCreated
     }
 }
+
+query qryOrganisationDetails($organisationID: UUID!) @auth(level: USER) {
+  Organisation(key: {organisationID: $organisationID}) {
+    organisationID
+    dateCreated
+    description
+    name
+    type
+  }
+}
+
+query qryOrganisationEvents($organisationID: UUID) @auth(level: USER) {
+  Events(where: {organisationIDOrganisationID: {eq: $organisationID}}, orderBy: [{startTime: ASC}]) {
+    eventID
+    title
+    type
+    startTime
+    endTime
+    description
+    locationAddress
+    }
+}

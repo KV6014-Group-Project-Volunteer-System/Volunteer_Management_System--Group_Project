@@ -20,3 +20,15 @@ type tblOrganisation @table(name: "tblOrganisation", singular: "Organisation",
   description: String!
   dateCreated: Timestamp! @default(expr: "request.time")
 }
+
+type tblEvent @table(name: "tblEvent", singular: "Event",
+ plural: "Events", key: "eventID") {
+  eventID: UUID! @default(expr: "uuidV4()")
+  title: String!
+  type: String!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  description: String!
+  locationAddress: String!
+  organisationID: tblOrganisation!
+ }

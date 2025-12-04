@@ -79,6 +79,18 @@ exports.addOrganisationEvent = function addOrganisationEvent(dcOrVars, vars) {
   return executeMutation(addOrganisationEventRef(dcOrVars, vars));
 };
 
+const addUserOrganisationRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AddUserOrganisation', inputVars);
+}
+addUserOrganisationRef.operationName = 'AddUserOrganisation';
+exports.addUserOrganisationRef = addUserOrganisationRef;
+
+exports.addUserOrganisation = function addUserOrganisation(dcOrVars, vars) {
+  return executeMutation(addUserOrganisationRef(dcOrVars, vars));
+};
+
 const qryUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();

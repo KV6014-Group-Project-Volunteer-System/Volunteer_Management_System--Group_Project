@@ -24,6 +24,16 @@ export interface AddOrganisationEventVariables {
   organisationID?: UUIDString | null;
 }
 
+export interface AddUserOrganisationData {
+  UserOrganisation_insert: tblUserOrganisation_Key;
+}
+
+export interface AddUserOrganisationVariables {
+  organisationID?: UUIDString | null;
+  preferredWeeklyHours?: number | null;
+  preferredWeeklyDays: string;
+}
+
 export interface QryAddOrganisationData {
   Organisation_insert: tblOrganisation_Key;
 }
@@ -147,6 +157,12 @@ export interface tblOrganisation_Key {
   __typename?: 'tblOrganisation_Key';
 }
 
+export interface tblUserOrganisation_Key {
+  userIDUserId: string;
+  organisationIDOrganisationId: UUIDString;
+  __typename?: 'tblUserOrganisation_Key';
+}
+
 export interface tblUser_Key {
   userID: string;
   __typename?: 'tblUser_Key';
@@ -223,6 +239,18 @@ export const addOrganisationEventRef: AddOrganisationEventRef;
 
 export function addOrganisationEvent(vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
 export function addOrganisationEvent(dc: DataConnect, vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
+
+interface AddUserOrganisationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AddUserOrganisationVariables): MutationRef<AddUserOrganisationData, AddUserOrganisationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AddUserOrganisationVariables): MutationRef<AddUserOrganisationData, AddUserOrganisationVariables>;
+  operationName: string;
+}
+export const addUserOrganisationRef: AddUserOrganisationRef;
+
+export function addUserOrganisation(vars: AddUserOrganisationVariables): MutationPromise<AddUserOrganisationData, AddUserOrganisationVariables>;
+export function addUserOrganisation(dc: DataConnect, vars: AddUserOrganisationVariables): MutationPromise<AddUserOrganisationData, AddUserOrganisationVariables>;
 
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */

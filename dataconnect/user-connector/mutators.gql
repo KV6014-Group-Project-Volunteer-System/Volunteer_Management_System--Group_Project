@@ -42,6 +42,11 @@ mutation qryDeleteEvents @auth(level: NO_ACCESS) {
   Event_deleteMany(all: true)
 }
 
+# FOR DEVELOPMENT ONLY
+mutation qryDeleteUserOrganisations @auth(level: NO_ACCESS) {
+  UserOrganisation_deleteMany(where: {})
+}
+
 mutation qryAddOrganisation($name: String!, $type: String!, $description: String!) @auth(level: USER) {
   Organisation_insert(
     data: {
@@ -65,4 +70,17 @@ mutation AddOrganisationEvent($title: String!, $type: String!, $startTime: Times
     }
   )
 }
+
+mutation AddUserOrganisation($organisationID: UUID, $preferredWeeklyHours: Int, $preferredWeeklyDays: String!)  @auth(level: USER) {
+  UserOrganisation_insert(
+    data: {
+      userID: {userID_expr: "auth.uid"}
+      organisationID: { organisationID: $organisationID }
+      preferredWeeklyHours: $preferredWeeklyHours
+      preferredWeeklyDays: $preferredWeeklyDays
+    }
+  )
+}
+
+
 # TODO: Change these query names to have a different prefix abbreviation

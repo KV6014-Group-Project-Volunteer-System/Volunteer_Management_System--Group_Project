@@ -60,3 +60,53 @@ query qryOrganisationEvents($organisationID: UUID) @auth(level: USER) {
     locationAddress
     }
 }
+
+query GetOrganisationsForUser($userID: String!) @auth(level: USER) {
+  tblUsers(where: { userID: { eq: $userID } }) {
+    email
+    dateCreated
+    Organisations_via_tblUserOrganisation {
+      name
+      type
+      dateCreated
+    }
+  }
+}
+
+query GetOrganisationsForUser3($userID: String!) @auth(level: USER) {
+  tblUsers(where: {userID: {eq: $userID}}) {
+    email
+    dateCreated
+    UserOrganisations_on_userID {
+      preferredWeeklyHours
+      organisationID {
+        name
+        type
+        dateCreated
+      }
+    }
+  }
+}
+
+query GetOrganisationsForUser2($userID: String!) @auth(level: USER) {
+  tblUser(key: {userID: $userID}) {
+    email
+    Organisations_via_tblUserOrganisation {
+      name
+      type
+
+    }
+  }
+}
+
+query ListOrganisationsAndUsers @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  UserOrganisations {
+    organisationID {
+      name
+      type
+    }
+    userID {
+      dateCreated
+    }
+  }
+}

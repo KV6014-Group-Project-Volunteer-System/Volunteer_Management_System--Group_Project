@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
 import { get_organisation_details, get_organisation_events } from "../config/volunteering_service_utils";
@@ -38,7 +38,7 @@ export default function OrganisationPage() {
     useEffect(() => {
         if (events.length > 0) {
             set_closest_event(events[0]);
-            console.log(typeof(events[0].startTime))
+            console.log(typeof (events[0].startTime))
         }
     }, [events])
 
@@ -113,7 +113,7 @@ export default function OrganisationPage() {
      */
     function format_date(timestamp) {
         const d = new Date(timestamp);
-        return d.toLocaleDateString("en-GB", {day: "2-digit", month: "2-digit", year:"numeric"})
+        return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
     }
 
     /**
@@ -124,7 +124,7 @@ export default function OrganisationPage() {
      */
     function format_time(timestamp) {
         const d = new Date(timestamp);
-        return d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", hour12: true})
+        return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: true })
     }
     if (loading) {
         return (
@@ -160,7 +160,9 @@ export default function OrganisationPage() {
                     <p className="title-and-date">{closest_event.title} | {format_date(closest_event.startTime)}</p>
                     <p className="location-and-time">{closest_event.locationAddress} | {format_time(closest_event.startTime)} - {format_time(closest_event?.endTime)}</p>
                     <p className="description">{closest_event.description}</p>
-                    <button type="button">Register to Event</button>
+                    <Link to={`/event/${closest_event.eventID}`} >
+                        <button type="button">Register to Event</button>
+                    </Link>
                 </div>
 
                 <div className="upcoming-events-list">
@@ -169,7 +171,9 @@ export default function OrganisationPage() {
                             return (
                                 <li className="list-row" key={event.eventID}>
                                     <p className="title-and-date">{event.title} | {format_date(event.startTime)}</p>
-                                    <button type="button">View More Details</button>
+                                    <Link to={`/event/${event.eventID}`} >
+                                        <button type="button">View More Details</button>
+                                    </Link>
                                 </li>
                             )
                         })}

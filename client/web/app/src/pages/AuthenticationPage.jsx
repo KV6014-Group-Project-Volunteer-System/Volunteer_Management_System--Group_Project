@@ -22,7 +22,7 @@ export default function AuthenticationPage() {
       if (user) {
         set_user(user);
         // Navigate the user to the home screen if they are already logged in.
-        // navigate("/featured");
+        navigate("/featured");
       } else {
         set_user(null);
       }

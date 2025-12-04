@@ -65,7 +65,7 @@ Folder: /volunteer_management_system/
 * ```npx firebase dataconnect:sdk:generate --watch```: Re-generates the DataConnect SDK in the frontend application (```/client/web/app```) to reflect any changes made in the ```/dataconnect``` folder.
 
 ### Best One
-* ```npm run dev```: Executes a concurrent command which simultaneously runs the frontend as well as the Data Connect, Authentication and Cloud Functions emulators. Incredibly useful when developing both the front and backends together.
+* ```npm run dev```: Executes a concurrent command which simultaneously runs the frontend as well as the Data Connect, Authentication and Cloud Functions emulators. Incredibly useful when developing both the front- and back-end together as updates immediately affect the environment. Also saves you from having to run ```npx firebase emulators:start``` (from the root directory) and ```npm run dev``` (from the client/app/web directory) in two different terminals. __DOESN'T WORK ON MAC
 
 
 # To Do

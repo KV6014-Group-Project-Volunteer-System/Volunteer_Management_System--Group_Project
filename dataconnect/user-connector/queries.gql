@@ -97,6 +97,27 @@ query qryUserOrganisations @auth(level: USER) {
   }
 }
 
+query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
+  UserOrganisations(
+    where: {_and: [
+        { userIDUserID: { eq_expr: "auth.uid" } }
+        { organisationIDOrganisationID: { eq: $organisationID } }
+      ]
+      }
+    ) {
+    userID {
+      userID
+      email
+    }
+    organisationID {
+      organisationID
+      name
+    }
+    preferredWeeklyHours
+    preferredWeeklyDays
+  }
+}
+
 query ListOrganisationsAndUsers @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
   UserOrganisations {
     organisationID {

@@ -160,26 +160,37 @@ export function getOrganisationsForUser(dcOrVars, vars) {
   return executeQuery(getOrganisationsForUserRef(dcOrVars, vars));
 }
 
-export const getOrganisationsForUser3Ref = (dcOrVars, vars) => {
+export const qryUserOrganisationRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetOrganisationsForUser3', inputVars);
+  return queryRef(dcInstance, 'qryUserOrganisation', inputVars);
 }
-getOrganisationsForUser3Ref.operationName = 'GetOrganisationsForUser3';
+qryUserOrganisationRef.operationName = 'qryUserOrganisation';
 
-export function getOrganisationsForUser3(dcOrVars, vars) {
-  return executeQuery(getOrganisationsForUser3Ref(dcOrVars, vars));
+export function qryUserOrganisation(dcOrVars, vars) {
+  return executeQuery(qryUserOrganisationRef(dcOrVars, vars));
 }
 
-export const getOrganisationsForUser2Ref = (dcOrVars, vars) => {
+export const qryUserOrganisationsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserOrganisations');
+}
+qryUserOrganisationsRef.operationName = 'qryUserOrganisations';
+
+export function qryUserOrganisations(dc) {
+  return executeQuery(qryUserOrganisationsRef(dc));
+}
+
+export const qryUserOrganisationMembershipRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetOrganisationsForUser2', inputVars);
+  return queryRef(dcInstance, 'qryUserOrganisationMembership', inputVars);
 }
-getOrganisationsForUser2Ref.operationName = 'GetOrganisationsForUser2';
+qryUserOrganisationMembershipRef.operationName = 'qryUserOrganisationMembership';
 
-export function getOrganisationsForUser2(dcOrVars, vars) {
-  return executeQuery(getOrganisationsForUser2Ref(dcOrVars, vars));
+export function qryUserOrganisationMembership(dcOrVars, vars) {
+  return executeQuery(qryUserOrganisationMembershipRef(dcOrVars, vars));
 }
 
 export const listOrganisationsAndUsersRef = (dc) => {

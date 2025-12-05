@@ -1,5 +1,5 @@
 import { BackendRequest } from "../config/BackendRequest";
-import { add_user_to_organisation, get_response_error, get_user_details, get_organisation_details } from "../config/volunteering_service_utils";
+import { add_user_to_organisation, get_response_error, get_user_details, get_organisation_details, get_user_organisation_membership } from "../config/volunteering_service_utils";
 import DetailsForm from "../components/account-details/DetailsForm"
 import { useState, useEffect } from "react";
 import Banner from "../components/general/Banner";
@@ -17,6 +17,7 @@ export default function OrganisationRegister() {
     const { organisation_id } = useParams();
     const [loading, set_loading] = useState(true);
     const [not_found, set_not_found] = useState(false);
+    const [is_member, set_member] = useState(false);
 
     const [preferred_hours, set_preferred_hours] = useState(0);
     const [select_hour, set_select_hour] = useState(0);
@@ -24,7 +25,6 @@ export default function OrganisationRegister() {
     const [preferred_days, set_preferred_days] = useState([]);
     const [organisation_name, set_organisation_name] = useState("");
 
-    const [successful_form_application, set_successful_form_application] = useState(false);
     const [successful_form_user_details, set_successful_form_user_details] = useState(false);
     const [successful_form, set_successful_form] = useState(false);
 
@@ -33,6 +33,7 @@ export default function OrganisationRegister() {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 set_user(user);
+                check_membership();
                 load_user_profile();
                 load_organisation_name();
             } else {
@@ -54,8 +55,6 @@ export default function OrganisationRegister() {
 
     }
 
-
-    //TODO: Check if the user is already registered to an organisation
     async function load_organisation_name() {
         set_loading(true);
         let org = null;
@@ -83,6 +82,21 @@ export default function OrganisationRegister() {
 
         set_loading(false);
     }
+
+    //TODO: Check if the user is already registered to an organisation
+    /**
+     * Checks whether the user is already a member to the organisation.
+     */
+    async function check_membership() {
+        set_member(false);
+
+        const membership = await get_user_organisation_membership(organisation_id);
+        console.log(membership)
+        if (membership) {
+            set_member(true);
+        }
+    }
+
     /**
      * Adds or Removes the input day from the array of preferred days.
      * 
@@ -137,8 +151,6 @@ export default function OrganisationRegister() {
 
         if (response.status === 200) {
             if (successful_form_user_details) {
-                //TODO: Only if the other form has been submitted
-                console.log("this should trigger")
                 update_database(pref_hours);
             } else {
                 set_error({ form: "You must have saved your profile details first" })
@@ -178,6 +190,15 @@ export default function OrganisationRegister() {
     }
 
     if (not_found) return <NotFound />
+
+    if (is_member) {
+        return (
+            <div>
+                <h1>Error</h1>
+                <p> You're already a member of {organisation_name}.</p>
+            </div>
+        )
+    }
 
     return (
         <>
@@ -249,7 +270,9 @@ export default function OrganisationRegister() {
                     </ul>
                     {RenderError(error, "preferred_days")}
                 </div>
-                <button>Submit Registration Form</button>
+                {!successful_form && (
+                    <button>Submit Registration Form</button>
+                )}                
             </form>
             {RenderError(error, "form_application")}
             {successful_form && (

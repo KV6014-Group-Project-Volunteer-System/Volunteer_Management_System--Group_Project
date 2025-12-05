@@ -1,0 +1,28 @@
+
+# This is a file for you to write an un-named query.
+# Only one un-named query is allowed per file.
+query {
+  UserOrganisations{
+    userID {
+      userID
+      email
+      firstname
+      surname
+      dateOfBirth
+      postcode
+      cityResidence
+      phoneNumber
+      qualifications
+      weeklyHourPreference
+      dateCreated
+    }
+    organisationID {
+      name
+      type
+      description
+      dateCreated
+    }
+    preferredWeeklyHours
+    preferredWeeklyDays
+  }
+}

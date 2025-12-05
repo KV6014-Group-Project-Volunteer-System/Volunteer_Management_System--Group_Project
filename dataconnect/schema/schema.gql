@@ -32,3 +32,11 @@ type tblEvent @table(name: "tblEvent", singular: "Event",
   locationAddress: String!
   organisationID: tblOrganisation!
  }
+
+ type tblUserOrganisation @table(name: "tblUserOrganisation", singular: "UserOrganisation",
+ plural: "UserOrganisations", key: ["userID", "organisationID"]) {
+  userID: tblUser!
+  organisationID: tblOrganisation!
+  preferredWeeklyHours: Int!
+  preferredWeeklyDays: String!
+ }

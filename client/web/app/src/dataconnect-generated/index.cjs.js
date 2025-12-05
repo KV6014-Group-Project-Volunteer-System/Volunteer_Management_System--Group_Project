@@ -55,6 +55,18 @@ exports.qryDeleteEvents = function qryDeleteEvents(dc) {
   return executeMutation(qryDeleteEventsRef(dc));
 };
 
+const qryDeleteUserOrganisationsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'qryDeleteUserOrganisations');
+}
+qryDeleteUserOrganisationsRef.operationName = 'qryDeleteUserOrganisations';
+exports.qryDeleteUserOrganisationsRef = qryDeleteUserOrganisationsRef;
+
+exports.qryDeleteUserOrganisations = function qryDeleteUserOrganisations(dc) {
+  return executeMutation(qryDeleteUserOrganisationsRef(dc));
+};
+
 const qryAddOrganisationRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -77,6 +89,18 @@ exports.addOrganisationEventRef = addOrganisationEventRef;
 
 exports.addOrganisationEvent = function addOrganisationEvent(dcOrVars, vars) {
   return executeMutation(addOrganisationEventRef(dcOrVars, vars));
+};
+
+const mtrAddUserOrganisationRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'mtrAddUserOrganisation', inputVars);
+}
+mtrAddUserOrganisationRef.operationName = 'mtrAddUserOrganisation';
+exports.mtrAddUserOrganisationRef = mtrAddUserOrganisationRef;
+
+exports.mtrAddUserOrganisation = function mtrAddUserOrganisation(dcOrVars, vars) {
+  return executeMutation(mtrAddUserOrganisationRef(dcOrVars, vars));
 };
 
 const qryUsersRef = (dc) => {
@@ -137,4 +161,40 @@ exports.qryOrganisationEventsRef = qryOrganisationEventsRef;
 
 exports.qryOrganisationEvents = function qryOrganisationEvents(dcOrVars, vars) {
   return executeQuery(qryOrganisationEventsRef(dcOrVars, vars));
+};
+
+const getOrganisationsForUserRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetOrganisationsForUser', inputVars);
+}
+getOrganisationsForUserRef.operationName = 'GetOrganisationsForUser';
+exports.getOrganisationsForUserRef = getOrganisationsForUserRef;
+
+exports.getOrganisationsForUser = function getOrganisationsForUser(dcOrVars, vars) {
+  return executeQuery(getOrganisationsForUserRef(dcOrVars, vars));
+};
+
+const qryUserOrganisationRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserOrganisation');
+}
+qryUserOrganisationRef.operationName = 'qryUserOrganisation';
+exports.qryUserOrganisationRef = qryUserOrganisationRef;
+
+exports.qryUserOrganisation = function qryUserOrganisation(dc) {
+  return executeQuery(qryUserOrganisationRef(dc));
+};
+
+const qryUserOrganisationMembershipRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserOrganisationMembership', inputVars);
+}
+qryUserOrganisationMembershipRef.operationName = 'qryUserOrganisationMembership';
+exports.qryUserOrganisationMembershipRef = qryUserOrganisationMembershipRef;
+
+exports.qryUserOrganisationMembership = function qryUserOrganisationMembership(dcOrVars, vars) {
+  return executeQuery(qryUserOrganisationMembershipRef(dcOrVars, vars));
 };

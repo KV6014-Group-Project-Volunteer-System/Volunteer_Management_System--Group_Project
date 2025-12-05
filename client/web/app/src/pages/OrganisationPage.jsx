@@ -126,6 +126,7 @@ export default function OrganisationPage() {
         const d = new Date(timestamp);
         return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: true })
     }
+    
     if (loading) {
         return (
             <div className="loading-screen">
@@ -150,7 +151,9 @@ export default function OrganisationPage() {
                 <p className="description" id="about-us">
                     {organisation.description}
                 </p>
+                <Link to={"register-form"}>
                 <button type="button">Apply to Organisation</button>
+                </Link>                
             </div>
 
             <div className="events">

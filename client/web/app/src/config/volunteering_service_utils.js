@@ -1,10 +1,10 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEvents } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEvents, mtrAddUserOrganisation, qryUserOrganisationMembership } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
 
-// Handle user authentication state changes and upsert user
+// Handle user authentication state changes
 export const handle_auth_state_change = (auth, set_user) => {
     return onAuthStateChanged(auth, async (user) => {
         if (user) {
@@ -14,7 +14,6 @@ export const handle_auth_state_change = (auth, set_user) => {
         }
     });
 };
-
 
 /**
  * Add a user to the database.
@@ -47,7 +46,7 @@ export async function edit_user_details({ firstname, surname, dateOfBirth, postc
 /**
  * Get the details of the current user.
  * 
- * @returns {object} An object (dictionary) containing all the information of the user --
+ * @returns {Promise} An object (dictionary) containing all the information of the user --
  * including their userID, email, firstname, surname, date of birth, postcode, city residence,
  * phone number, qualifications, weekly hour preferences and the date the account was created. 
  * 
@@ -58,13 +57,13 @@ export async function get_user_details() {
         const result = await qryUserDetails();
         return result;
     } catch (error) {
-        throw Error(`Database Error: ${error}`);
+        throw new DatabaseError("", error.code);
     }
 }
 
 /**
  * 
- * @returns {Array[Object]} An array of organisations, where each which element is an object.
+ * @returns {Promise} An array of organisations, where each which element is an object.
  */
 export async function get_organisations() {
     try {
@@ -89,6 +88,42 @@ export async function get_organisation_events(organisationID) {
     try {
         const result = await qryOrganisationEvents({ organisationID });
         return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+/**
+ * Add the current user to the input organisation
+ * @param {UUID} organisationID The UUIDv4 of a specified organisation. 
+ */
+export async function add_user_to_organisation(organisationID, preferredWeeklyHours, preferredWeeklyDays) {
+    try {
+        const result = await mtrAddUserOrganisation(organisationID, preferredWeeklyHours, preferredWeeklyDays);
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+/**
+ * Checks to see if the user is enrolled onto the input organisation
+ * @param {UUID} organisationID The UUIDv4 of a specified organisation.
+ * @returns {Boolean} Returns true if the user is in the organisation - false otherwise.
+ */
+export async function get_user_organisation_membership(organisationID) {
+    try {
+        const result = await qryUserOrganisationMembership({ organisationID })
+
+        console.log(result)
+        if (result.data.UserOrganisations == 0) {
+            return false;
+        }
+
+        return true;
+
     } catch (error) {
         console.log(error)
         throw new DatabaseError("", error.code);

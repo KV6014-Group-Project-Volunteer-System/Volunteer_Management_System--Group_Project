@@ -15,7 +15,7 @@ export class BackendRequest {
      */
     constructor(url_path, body_data) {
         // Pre-defined Variables
-        this.backend_key = null; //TODO
+        this.backend_key = null; //TODO: set this key
         this.backend_URI = backend_URI();
         this.headers = { "Content-Type": "application/json" };
 
@@ -45,8 +45,8 @@ export class BackendRequest {
 
             return response_data;
         } catch (error) {
-            console.log(error)
-            throw Error (`Fetch Error: ${error}`)
+            throw Error (`Network Error: The call to the backend failed to fetch. 
+                If this is the deployed environment, this is because the backend has not been deployed.`)
         };   
 
     }

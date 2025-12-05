@@ -60,3 +60,55 @@ query qryOrganisationEvents($organisationID: UUID) @auth(level: USER) {
     locationAddress
     }
 }
+
+query GetOrganisationsForUser($userID: String!) @auth(level: USER) {
+  tblUsers(where: {userID: {eq: $userID}}) {
+    email
+    dateCreated
+    UserOrganisations_on_userID {
+      preferredWeeklyHours
+      organisationID {
+        name
+        type
+        dateCreated
+      }
+    }
+  }
+}
+
+query qryUserOrganisation @auth(level: USER) {
+  tblUsers(where: {userID: { eq_expr: "auth.uid" }}) {
+    email
+    dateCreated
+    UserOrganisations_on_userID {
+      preferredWeeklyHours
+      preferredWeeklyDays
+      organisationID {
+        name
+        type
+        dateCreated
+      }
+    }
+  }
+}
+
+query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
+  UserOrganisations(
+    where: {_and: [
+        { userIDUserID: { eq_expr: "auth.uid" } }
+        { organisationIDOrganisationID: { eq: $organisationID } }
+      ]
+      }
+    ) {
+    userID {
+      userID
+      email
+    }
+    organisationID {
+      organisationID
+      name
+    }
+    preferredWeeklyHours
+    preferredWeeklyDays
+  }
+}

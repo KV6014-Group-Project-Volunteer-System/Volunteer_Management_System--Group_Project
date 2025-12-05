@@ -11,6 +11,9 @@ export class DatabaseError extends AuthenticationError {
             case "auth/network-request-failed":
                 this.message = "Connection with the Database has failed. Either the DataConnect emulator is not currently running or the resource does not exist."
                 break;
+            case "other":
+                this.message = "Connection with the Database has failed. Either the DataConnect emulator is not currently running or the resource does not exist.";
+                break;
         }
     }
 }

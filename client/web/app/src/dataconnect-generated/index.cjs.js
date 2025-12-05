@@ -175,28 +175,16 @@ exports.getOrganisationsForUser = function getOrganisationsForUser(dcOrVars, var
   return executeQuery(getOrganisationsForUserRef(dcOrVars, vars));
 };
 
-const qryUserOrganisationRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+const qryUserOrganisationRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUserOrganisation', inputVars);
+  return queryRef(dcInstance, 'qryUserOrganisation');
 }
 qryUserOrganisationRef.operationName = 'qryUserOrganisation';
 exports.qryUserOrganisationRef = qryUserOrganisationRef;
 
-exports.qryUserOrganisation = function qryUserOrganisation(dcOrVars, vars) {
-  return executeQuery(qryUserOrganisationRef(dcOrVars, vars));
-};
-
-const qryUserOrganisationsRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUserOrganisations');
-}
-qryUserOrganisationsRef.operationName = 'qryUserOrganisations';
-exports.qryUserOrganisationsRef = qryUserOrganisationsRef;
-
-exports.qryUserOrganisations = function qryUserOrganisations(dc) {
-  return executeQuery(qryUserOrganisationsRef(dc));
+exports.qryUserOrganisation = function qryUserOrganisation(dc) {
+  return executeQuery(qryUserOrganisationRef(dc));
 };
 
 const qryUserOrganisationMembershipRef = (dcOrVars, vars) => {
@@ -209,16 +197,4 @@ exports.qryUserOrganisationMembershipRef = qryUserOrganisationMembershipRef;
 
 exports.qryUserOrganisationMembership = function qryUserOrganisationMembership(dcOrVars, vars) {
   return executeQuery(qryUserOrganisationMembershipRef(dcOrVars, vars));
-};
-
-const listOrganisationsAndUsersRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'ListOrganisationsAndUsers');
-}
-listOrganisationsAndUsersRef.operationName = 'ListOrganisationsAndUsers';
-exports.listOrganisationsAndUsersRef = listOrganisationsAndUsersRef;
-
-exports.listOrganisationsAndUsers = function listOrganisationsAndUsers(dc) {
-  return executeQuery(listOrganisationsAndUsersRef(dc));
 };

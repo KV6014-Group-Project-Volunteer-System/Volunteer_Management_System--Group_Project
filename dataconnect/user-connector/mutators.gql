@@ -44,7 +44,7 @@ mutation qryDeleteEvents @auth(level: NO_ACCESS) {
 
 # FOR DEVELOPMENT ONLY
 mutation qryDeleteUserOrganisations @auth(level: NO_ACCESS) {
-  UserOrganisation_deleteMany(where: {})
+  UserOrganisation_deleteMany(all: true)
 }
 
 mutation qryAddOrganisation($name: String!, $type: String!, $description: String!) @auth(level: USER) {

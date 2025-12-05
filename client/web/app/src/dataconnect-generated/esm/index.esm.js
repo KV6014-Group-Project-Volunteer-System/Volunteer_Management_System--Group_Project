@@ -160,26 +160,15 @@ export function getOrganisationsForUser(dcOrVars, vars) {
   return executeQuery(getOrganisationsForUserRef(dcOrVars, vars));
 }
 
-export const qryUserOrganisationRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+export const qryUserOrganisationRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUserOrganisation', inputVars);
+  return queryRef(dcInstance, 'qryUserOrganisation');
 }
 qryUserOrganisationRef.operationName = 'qryUserOrganisation';
 
-export function qryUserOrganisation(dcOrVars, vars) {
-  return executeQuery(qryUserOrganisationRef(dcOrVars, vars));
-}
-
-export const qryUserOrganisationsRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'qryUserOrganisations');
-}
-qryUserOrganisationsRef.operationName = 'qryUserOrganisations';
-
-export function qryUserOrganisations(dc) {
-  return executeQuery(qryUserOrganisationsRef(dc));
+export function qryUserOrganisation(dc) {
+  return executeQuery(qryUserOrganisationRef(dc));
 }
 
 export const qryUserOrganisationMembershipRef = (dcOrVars, vars) => {
@@ -191,16 +180,5 @@ qryUserOrganisationMembershipRef.operationName = 'qryUserOrganisationMembership'
 
 export function qryUserOrganisationMembership(dcOrVars, vars) {
   return executeQuery(qryUserOrganisationMembershipRef(dcOrVars, vars));
-}
-
-export const listOrganisationsAndUsersRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'ListOrganisationsAndUsers');
-}
-listOrganisationsAndUsersRef.operationName = 'ListOrganisationsAndUsers';
-
-export function listOrganisationsAndUsers(dc) {
-  return executeQuery(listOrganisationsAndUsersRef(dc));
 }
 

@@ -43,18 +43,6 @@ export interface GetOrganisationsForUserVariables {
   userID: string;
 }
 
-export interface ListOrganisationsAndUsersData {
-  UserOrganisations: ({
-    organisationID: {
-      name: string;
-      type: string;
-    };
-      userID: {
-        dateCreated: TimestampString;
-      };
-  })[];
-}
-
 export interface MtrAddUserOrganisationData {
   UserOrganisation_insert: tblUserOrganisation_Key;
 }
@@ -172,6 +160,7 @@ export interface QryUserOrganisationData {
     dateCreated: TimestampString;
     UserOrganisations_on_userID: ({
       preferredWeeklyHours: number;
+      preferredWeeklyDays: string;
       organisationID: {
         name: string;
         type: string;
@@ -198,16 +187,6 @@ export interface QryUserOrganisationMembershipData {
 
 export interface QryUserOrganisationMembershipVariables {
   organisationID: UUIDString;
-}
-
-export interface QryUserOrganisationVariables {
-  userID: string;
-}
-
-export interface QryUserOrganisationsData {
-  UserOrganisations: ({
-    preferredWeeklyDays: string;
-  })[];
 }
 
 export interface QryUsersData {
@@ -417,27 +396,15 @@ export function getOrganisationsForUser(dc: DataConnect, vars: GetOrganisationsF
 
 interface QryUserOrganisationRef {
   /* Allow users to create refs without passing in DataConnect */
-  (vars: QryUserOrganisationVariables): QueryRef<QryUserOrganisationData, QryUserOrganisationVariables>;
+  (): QueryRef<QryUserOrganisationData, undefined>;
   /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryUserOrganisationVariables): QueryRef<QryUserOrganisationData, QryUserOrganisationVariables>;
+  (dc: DataConnect): QueryRef<QryUserOrganisationData, undefined>;
   operationName: string;
 }
 export const qryUserOrganisationRef: QryUserOrganisationRef;
 
-export function qryUserOrganisation(vars: QryUserOrganisationVariables): QueryPromise<QryUserOrganisationData, QryUserOrganisationVariables>;
-export function qryUserOrganisation(dc: DataConnect, vars: QryUserOrganisationVariables): QueryPromise<QryUserOrganisationData, QryUserOrganisationVariables>;
-
-interface QryUserOrganisationsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryUserOrganisationsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryUserOrganisationsData, undefined>;
-  operationName: string;
-}
-export const qryUserOrganisationsRef: QryUserOrganisationsRef;
-
-export function qryUserOrganisations(): QueryPromise<QryUserOrganisationsData, undefined>;
-export function qryUserOrganisations(dc: DataConnect): QueryPromise<QryUserOrganisationsData, undefined>;
+export function qryUserOrganisation(): QueryPromise<QryUserOrganisationData, undefined>;
+export function qryUserOrganisation(dc: DataConnect): QueryPromise<QryUserOrganisationData, undefined>;
 
 interface QryUserOrganisationMembershipRef {
   /* Allow users to create refs without passing in DataConnect */
@@ -450,16 +417,4 @@ export const qryUserOrganisationMembershipRef: QryUserOrganisationMembershipRef;
 
 export function qryUserOrganisationMembership(vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
 export function qryUserOrganisationMembership(dc: DataConnect, vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
-
-interface ListOrganisationsAndUsersRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<ListOrganisationsAndUsersData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<ListOrganisationsAndUsersData, undefined>;
-  operationName: string;
-}
-export const listOrganisationsAndUsersRef: ListOrganisationsAndUsersRef;
-
-export function listOrganisationsAndUsers(): QueryPromise<ListOrganisationsAndUsersData, undefined>;
-export function listOrganisationsAndUsers(dc: DataConnect): QueryPromise<ListOrganisationsAndUsersData, undefined>;
 

@@ -14,8 +14,9 @@ export default function App() {
         <Router>
             <Routes>
 
-                {/* No layout for authentication */}
+                {/* No layout for authentication or the NotFound page */}
                 <Route path="/" element={<AuthenticationPage />} />
+                <Route path="*" element={<NotFound />} />
 
                 {/* All other pages use RootLayout */}
                 <Route element={<RootLayout />}>
@@ -25,8 +26,7 @@ export default function App() {
                     <Route path="/search/organisation/:organisation_id" element={<OrganisationPage />} />
                     <Route path="/search/organisation/:organisation_id/register-form" element={<OrganisationRegister />} />
                     <Route path="/event/:event_id" element={<OrganisationPage />} />
-                    <Route path="/menu" element={<Menu />} />
-                    <Route path="*" element={<NotFound />} />
+                    <Route path="/menu" element={<Menu />} />                    
                 </Route>
 
             </Routes>

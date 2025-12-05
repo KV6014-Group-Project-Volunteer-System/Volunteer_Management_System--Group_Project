@@ -5,6 +5,7 @@ import { edit_user_details, get_response_error } from "../../config/volunteering
 import { Link } from "react-router-dom";
 import Banner from "../general/Banner.jsx";
 import { BackendRequest } from "../../config/BackendRequest.js";
+import RenderError from "../../errors/RenderError.jsx";
 
 
 export default function DetailsForm({ error, set_error, user, initial_values }) {
@@ -153,12 +154,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                         <div className="w-full flex-1 border-t border-gray-200" />
                         <p className="text-sm/6 font-medium text-nowrap text-gray-500">Personal Details</p>
                         <div className="w-full flex-1 border-t border-gray-200" />
-                        {error?.page ? (
-                            <FormFieldError message={error.page} />
-                        ) : (
-                            <></>
-                        )
-                        }
+                        {RenderError(error, "page")}
                     </div>
 
                     <div className="sm:col-span-3">
@@ -176,12 +172,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
-                            {error?.firstname ? (
-                                <FormFieldError message={error.firstname} />
-                            ) : (
-                                <></>
-                            )
-                            }
+                            {RenderError(error, "firstname")}
                         </div>
                     </div>
                     <div className="sm:col-span-3">
@@ -199,12 +190,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
-                            {error?.surname ? (
-                                <FormFieldError message={error.surname} />
-                            ) : (
-                                <></>
-                            )
-                            }
+                            {RenderError(error, "surname")}
                         </div>
                     </div>
                     <div className="sm:col-span-2">
@@ -223,12 +209,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
-                            {error?.date_of_birth ? (
-                                <FormFieldError message={error.date_of_birth} />
-                            ) : (
-                                <></>
-                            )
-                            }
+                            {RenderError(error, "date_of_birth")}
                         </div>
                     </div>
                     <div className="sm:col-span-4"></div>
@@ -250,12 +231,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
                         </div>
-                        {error?.postcode ? (
-                            <FormFieldError message={error.postcode} />
-                        ) : (
-                            <></>
-                        )
-                        }
+                        {RenderError(error, "postcode")}
                     </div>
 
                     <div className="sm:col-span-2 flex items-end">
@@ -298,12 +274,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                     required
                                     className="block min-w-0 grow py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm/6"
                                 />
-                                {error?.phone_number ? (
-                                    <FormFieldError message={error.phone_number} />
-                                ) : (
-                                    <></>
-                                )
-                                }
+                                {RenderError(error, "phone_number")}
                             </div>
                         </div>
                     </div>
@@ -328,12 +299,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
                             />
-                            {error?.qualifications ? (
-                                <FormFieldError message={error.qualifications} />
-                            ) : (
-                                <></>
-                            )
-                            }
+                            {RenderError(error, "qualifications")}
                         </div>
                     </div>
 
@@ -358,24 +324,14 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                                 required
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                             />
-                            {error?.weekly_hour_preferences ? (
-                                <FormFieldError message={error.weekly_hour_preferences} />
-                            ) : (
-                                <></>
-                            )
-                            }
+                            {RenderError(error, "weekly_hour_preferences")}
                         </div>
                     </div>
                     <button className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                         Save Details
                     </button>
                 </div >
-                {error?.form ? (
-                    <FormFieldError message={error.form} />
-                ) : (
-                    <></>
-                )
-                }
+                {RenderError(error, "form")}
                 {successful_form && (
                     <div>
                         <Banner type="success"> Your details have been saved successfully.</Banner>

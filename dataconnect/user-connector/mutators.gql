@@ -71,7 +71,7 @@ mutation AddOrganisationEvent($title: String!, $type: String!, $startTime: Times
   )
 }
 
-mutation AddUserOrganisation($organisationID: UUID, $preferredWeeklyHours: Int, $preferredWeeklyDays: String!)  @auth(level: USER) {
+mutation mtrAddUserOrganisation($organisationID: UUID, $preferredWeeklyHours: Int, $preferredWeeklyDays: String!)  @auth(level: USER) {
   UserOrganisation_insert(
     data: {
       userID: {userID_expr: "auth.uid"}

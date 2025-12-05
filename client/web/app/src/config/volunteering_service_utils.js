@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEvents } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEvents, mtrAddUserOrganisation} from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -88,6 +88,20 @@ export async function get_organisation_details(organisationID) {
 export async function get_organisation_events(organisationID) {
     try {
         const result = await qryOrganisationEvents({ organisationID });
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+/**
+ * Add the current user to the input organisation
+ * @param {UUID} organisationID The UUIDv4 of a specified organisation. 
+ */
+export async function add_user_to_organisation(organisationID, preferredWeeklyHours, preferredWeeklyDays) {
+    try {
+        const result = await mtrAddUserOrganisation( organisationID, preferredWeeklyHours, preferredWeeklyDays);
         return result;
     } catch (error) {
         console.log(error)

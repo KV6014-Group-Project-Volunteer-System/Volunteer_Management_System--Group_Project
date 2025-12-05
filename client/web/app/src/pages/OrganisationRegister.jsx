@@ -1,18 +1,74 @@
 import { BackendRequest } from "../config/BackendRequest";
-import { get_response_error } from "../config/volunteering_service_utils";
+import { add_user_to_organisation, get_response_error } from "../config/volunteering_service_utils";
 import AccountDetails from "./AccountDetails";
-import { useState } from "react";
-import FormFieldError from "../errors/FormFieldError";
+import { useState, useEffect } from "react";
+import Banner from "../components/general/Banner";
+import { useNavigate, useParams } from "react-router-dom";
+import { auth } from "../config/firebase_config";
+import { onAuthStateChanged } from "firebase/auth";
+import NotFound from "./NotFound";
+import { get_organisation_details } from "../config/volunteering_service_utils";
+import RenderError from "../errors/RenderError";
 
 export default function OrganisationRegister() {
+    const navigate = useNavigate();
+    const [error, set_error] = useState(null);
+    const [user, set_user] = useState("");
+    const { organisation_id } = useParams();
+    const [loading, set_loading] = useState(true);
+    const [not_found, set_not_found] = useState(false);
+
     const [preferred_hours, set_preferred_hours] = useState(0);
     const [select_hour, set_select_hour] = useState(0);
     const [custom_hour, set_custom_hour] = useState(0);
-
-
     const [preferred_days, set_preferred_days] = useState([]);
-    const [error, set_error] = useState(null);
+    const [organisation_name, set_organisation_name] = useState("");
 
+    const [successful_form, set_successful_form] = useState(false);
+
+    // Get the Current User. If they are not signed in, navigate them to the login page.
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                set_user(user);
+                load_organisation_name();
+            } else {
+                // Navigate the user to the login screen if they are not signed in.
+                navigate("/");
+            }
+        });
+
+        return () => unsubscribe();
+    }, [navigate, auth]);
+
+    //TODO: Check if the user is already registered to an organisation
+    async function load_organisation_name() {
+        set_loading(true);
+        let org = null;
+
+        const is_valid_uuid = /^[0-9A-Fa-f]{32}$/.test(organisation_id);
+
+        // Validate UUIDv4
+        if (!is_valid_uuid) {
+            set_not_found(true)
+            console.log("true");
+        } else {
+            try {
+                const result = await get_organisation_details(organisation_id);
+                org = result?.data.Organisation;
+
+                if (!org) {
+                    set_not_found(true);
+                }
+
+                set_organisation_name(org.name);
+            } catch (error) {
+                set_error({ page: `${error}. Please Try Again.` })
+            }
+        }
+
+        set_loading(false);
+    }
     /**
      * Adds or Removes the input day from the array of preferred days.
      * 
@@ -67,22 +123,50 @@ export default function OrganisationRegister() {
 
         if (response.status === 200) {
             console.log("this should trigger")
-            // update_database(weekly_hours_num);
+            update_database(pref_hours);
         }
 
     }
 
-    function update_database(pref_hours) {
-        
+    async function update_database(pref_hours) {
+        try {
+            const result = await add_user_to_organisation({
+                organisationID: organisation_id,
+                preferredWeeklyHours: pref_hours,
+                preferredWeeklyDays: preferred_days.join(", ")
+            });
+
+            console.log(result)
+            set_successful_form(true);
+        } catch (error) {
+                        console.log("The request", {
+                organisationID: organisation_id,
+                preferredWeeklyHours: pref_hours,
+                preferredWeeklyDays: preferred_days.join(", ")
+            })
+            console.log(error);
+            set_error({ form: `${error}. Please Try Again.` });
+        }
     }
+
+    if (loading) {
+        return (
+            <div className="loading-screen">
+                <p>Loading registration form...</p>
+            </div>
+        );
+    }
+
+    if (not_found) return <NotFound />
 
     return (
         <>
-            <p>Ensure your details sure your details are correct first before continuing.</p>
+            <h1>{organisation_name}: Volunteer Application Form</h1>
+            <p>Please ensure your details sure your details are up to date first before continuing.</p>
             <AccountDetails />
             <form onSubmit={handle_submit}>
                 <div name="hour-availability">
-                    <header2>Availability (Hours per Week)</header2>
+                    <h3>Availability (Hours per Week)</h3>
                     <ul>
                         <li>
                             <input name="rdo-hours" id="rdo-hours-5" type="radio" checked={preferred_hours === 5} onChange={() => handle_hour_change("radio", 5)}></input>
@@ -107,16 +191,11 @@ export default function OrganisationRegister() {
                                 onChange={(e) => handle_hour_change("custom", e.target.value)}>
                             </input>
                         </li>
-                        {error?.preferred_hours ? (
-                            <FormFieldError message={error.preferred_hours} />
-                        ) : (
-                            <></>
-                        )
-                        }
+                        {RenderError(error, "preferred_hours")}
                     </ul>
                 </div>
                 <div name="preferred-days">
-                    <header2>Preferred Days</header2>
+                    <h3>Preferred Days</h3>
                     <ul>
                         {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(day => (
                             <li key={day}>
@@ -129,15 +208,21 @@ export default function OrganisationRegister() {
                             </li>
                         ))}
                     </ul>
-                    {error?.preferred_days ? (
-                        <FormFieldError message={error.preferred_days} />
-                    ) : (
-                        <></>
-                    )
-                    }
+                    {RenderError(error, "preferred_days")}
                 </div>
                 <button>Submit Registration Form</button>
             </form>
+            {RenderError(error, "form")}
+            {successful_form && (
+                <div>
+                    <Banner type="success"> Your details have been saved successfully.</Banner>
+                    <Link to="/featured">
+                        <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                            Go to Home
+                        </button>
+                    </ Link>
+                </div>
+            )}
 
         </>
     )

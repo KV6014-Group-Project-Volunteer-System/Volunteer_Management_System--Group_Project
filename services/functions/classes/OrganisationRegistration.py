@@ -34,7 +34,7 @@ class OrganisationRegistration(Endpoint):
         if preferred_hours and not isinstance(preferred_hours, int):
             errors["preferred_hours"] = "Your Availability must be an integer."
         elif preferred_hours == 0:
-            errors["preferred_hours"] = "Your Availability has to be above 0 hours."
+            errors["preferred_hours"] = "Your Availability must be more than 0 hours."
 
         if len(preferred_days) != 0:
             for day in preferred_days:

@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
-import FormFieldError from "../../errors/FormFieldError";
 import parsePhoneNumberFromString, { AsYouType } from "libphonenumber-js";
 import { edit_user_details, get_response_error } from "../../config/volunteering_service_utils";
-import { Link } from "react-router-dom";
-import Banner from "../general/Banner.jsx";
 import { BackendRequest } from "../../config/BackendRequest.js";
 import RenderError from "../../errors/RenderError.jsx";
 
 
-export default function DetailsForm({ error, set_error, user, initial_values }) {
+export default function DetailsForm({ error, set_error, user, initial_values, set_successful_form }) {
     const [firstname, set_firstname] = useState();
     const [surname, set_surname] = useState("");
     const [date_of_birth, set_date_of_birth] = useState("");
@@ -19,17 +16,15 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
     const [qualifications, set_qualifications] = useState("");
     const [weekly_hour_preferences, set_weekly_hour_preferences] = useState(0);
 
-    const [successful_form, set_successful_form] = useState(false);
-
     useEffect(() => {
         set_firstname(initial_values?.firstname || "");
         set_surname(initial_values?.surname || "");
-        set_date_of_birth(initial_values?.date_of_birth || "");
+        set_date_of_birth(initial_values?.dateOfBirth || "");
         set_postcode(initial_values?.postcode || "");
-        set_city_residence(initial_values?.city_residence || "");
-        set_phone_number(initial_values?.phone_number || "");
+        set_city_residence(initial_values?.cityResidence || "");
+        set_phone_number(initial_values?.phoneNumber || "");
         set_qualifications(initial_values?.qualifications || "");
-        set_weekly_hour_preferences(initial_values?.weekly_hour_preferences || 0);
+        set_weekly_hour_preferences(initial_values?.weeklyHourPreference || 0);
     }, [initial_values]);
 
     function get_current_date() {
@@ -131,7 +126,7 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                 firstname: firstname,
                 surname: surname,
                 dateOfBirth: date_of_birth,
-                postcode: postcode,
+                postcode: postcode.toUpperCase(),
                 cityResidence: city_residence,
                 phoneNumber: phone_number,
                 qualifications: qualifications,
@@ -332,16 +327,6 @@ export default function DetailsForm({ error, set_error, user, initial_values }) 
                     </button>
                 </div >
                 {RenderError(error, "form")}
-                {successful_form && (
-                    <div>
-                        <Banner type="success"> Your details have been saved successfully.</Banner>
-                        <Link to="/featured">
-                            <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-                                Go to Home
-                            </button>
-                        </ Link>
-                    </div>
-                )}
             </form >
         </>
     );

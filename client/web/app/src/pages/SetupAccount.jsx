@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { auth } from '../config/firebase_config';
 import { onAuthStateChanged } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import Banner from "../components/general/Banner";
 
 import DetailsForm from "../components/account-details/DetailsForm";
 
@@ -9,6 +10,7 @@ export default function SetupAccount() {
     const navigate = useNavigate();
     const [user, set_user] = useState(null);
     const [error, set_error] = useState(null);
+    const [successful_form, set_successful_form] = useState(false);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
@@ -37,9 +39,18 @@ export default function SetupAccount() {
                         saving you from having to constantly re-enter it later in the future.
                     </p>
                 </div>
-
-                <DetailsForm error={error} set_error={set_error} user={user} />
+                <DetailsForm error={error} set_error={set_error} user={user} set_successful_form={set_successful_form} />
             </div>
+            {successful_form && (
+                <div>
+                    <Banner type="success"> Your details have been saved successfully.</Banner>
+                    <Link to="/featured">
+                        <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                            Go to Home
+                        </button>
+                    </ Link>
+                </div>
+            )}
         </div>
     )
 }

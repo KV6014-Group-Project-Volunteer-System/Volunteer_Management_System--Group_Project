@@ -4,7 +4,7 @@ import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
 
-// Handle user authentication state changes and upsert user
+// Handle user authentication state changes
 export const handle_auth_state_change = (auth, set_user) => {
     return onAuthStateChanged(auth, async (user) => {
         if (user) {
@@ -14,7 +14,6 @@ export const handle_auth_state_change = (auth, set_user) => {
         }
     });
 };
-
 
 /**
  * Add a user to the database.
@@ -47,7 +46,7 @@ export async function edit_user_details({ firstname, surname, dateOfBirth, postc
 /**
  * Get the details of the current user.
  * 
- * @returns {object} An object (dictionary) containing all the information of the user --
+ * @returns {Promise} An object (dictionary) containing all the information of the user --
  * including their userID, email, firstname, surname, date of birth, postcode, city residence,
  * phone number, qualifications, weekly hour preferences and the date the account was created. 
  * 

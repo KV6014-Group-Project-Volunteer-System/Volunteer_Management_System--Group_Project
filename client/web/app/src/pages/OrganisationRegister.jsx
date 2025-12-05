@@ -1,19 +1,19 @@
 import { BackendRequest } from "../config/BackendRequest";
-import { add_user_to_organisation, get_response_error } from "../config/volunteering_service_utils";
-import AccountDetails from "./AccountDetails";
+import { add_user_to_organisation, get_response_error, get_user_details, get_organisation_details } from "../config/volunteering_service_utils";
+import DetailsForm from "../components/account-details/DetailsForm"
 import { useState, useEffect } from "react";
 import Banner from "../components/general/Banner";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
 import NotFound from "./NotFound";
-import { get_organisation_details } from "../config/volunteering_service_utils";
 import RenderError from "../errors/RenderError";
 
 export default function OrganisationRegister() {
     const navigate = useNavigate();
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
+    const [user_details, set_user_details] = useState({});
     const { organisation_id } = useParams();
     const [loading, set_loading] = useState(true);
     const [not_found, set_not_found] = useState(false);
@@ -24,6 +24,8 @@ export default function OrganisationRegister() {
     const [preferred_days, set_preferred_days] = useState([]);
     const [organisation_name, set_organisation_name] = useState("");
 
+    const [successful_form_application, set_successful_form_application] = useState(false);
+    const [successful_form_user_details, set_successful_form_user_details] = useState(false);
     const [successful_form, set_successful_form] = useState(false);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
@@ -31,6 +33,7 @@ export default function OrganisationRegister() {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 set_user(user);
+                load_user_profile();
                 load_organisation_name();
             } else {
                 // Navigate the user to the login screen if they are not signed in.
@@ -40,6 +43,17 @@ export default function OrganisationRegister() {
 
         return () => unsubscribe();
     }, [navigate, auth]);
+
+    async function load_user_profile() {
+        try {
+            const details = await get_user_details();
+            set_user_details(details?.data.tblUser);
+        } catch (error) {
+            set_error({ page: `Error loading user profile: ${error}.` });
+        }
+
+    }
+
 
     //TODO: Check if the user is already registered to an organisation
     async function load_organisation_name() {
@@ -117,13 +131,19 @@ export default function OrganisationRegister() {
                 set_error(get_response_error(data))
             }
         } catch (error) {
-            set_error({ form: `${error}` })
+            set_error({ form_application: `${error}` })
             return
         }
 
         if (response.status === 200) {
-            console.log("this should trigger")
-            update_database(pref_hours);
+            if (successful_form_user_details) {
+                //TODO: Only if the other form has been submitted
+                console.log("this should trigger")
+                update_database(pref_hours);
+            } else {
+                set_error({ form: "You must have saved your profile details first" })
+            }
+
         }
 
     }
@@ -139,13 +159,13 @@ export default function OrganisationRegister() {
             console.log(result)
             set_successful_form(true);
         } catch (error) {
-                        console.log("The request", {
+            console.log("The request", {
                 organisationID: organisation_id,
                 preferredWeeklyHours: pref_hours,
                 preferredWeeklyDays: preferred_days.join(", ")
             })
             console.log(error);
-            set_error({ form: `${error}. Please Try Again.` });
+            set_error({ form_application: `${error}. Please Try Again.` });
         }
     }
 
@@ -162,8 +182,27 @@ export default function OrganisationRegister() {
     return (
         <>
             <h1>{organisation_name}: Volunteer Application Form</h1>
-            <p>Please ensure your details sure your details are up to date first before continuing.</p>
-            <AccountDetails />
+            <p>Please ensure your details your details are up to date first before continuing.</p>
+            <div className="divide-y divide-gray-200">
+                <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">
+                    <DetailsForm
+                        error={error}
+                        set_error={set_error}
+                        user={user}
+                        initial_values={user_details}
+                        set_successful_form={set_successful_form_user_details} />
+                </div>
+                {successful_form_user_details && (
+                    <div>
+                        <Banner type="success"> Your details have been saved successfully.</Banner>
+                        <Link to="/featured">
+                            <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                                Go to Home
+                            </button>
+                        </ Link>
+                    </div>
+                )}
+            </div >
             <form onSubmit={handle_submit}>
                 <div name="hour-availability">
                     <h3>Availability (Hours per Week)</h3>
@@ -212,10 +251,10 @@ export default function OrganisationRegister() {
                 </div>
                 <button>Submit Registration Form</button>
             </form>
-            {RenderError(error, "form")}
+            {RenderError(error, "form_application")}
             {successful_form && (
                 <div>
-                    <Banner type="success"> Your details have been saved successfully.</Banner>
+                    <Banner type="success"> Your application to join {organisation_name} has been successfully submitted.</Banner>
                     <Link to="/featured">
                         <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                             Go to Home

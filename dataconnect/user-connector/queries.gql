@@ -91,6 +91,12 @@ query qryUserOrganisation($userID: String!) @auth(level: USER) {
   }
 }
 
+query qryUserOrganisations @auth(level: USER) {
+  UserOrganisations {
+    preferredWeeklyDays
+  }
+}
+
 query ListOrganisationsAndUsers @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
   UserOrganisations {
     organisationID {

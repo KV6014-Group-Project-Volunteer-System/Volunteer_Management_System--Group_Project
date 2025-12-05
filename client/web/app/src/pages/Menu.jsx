@@ -1,0 +1,47 @@
+import { Link, useNavigate } from "react-router-dom";
+import { Logout } from "../components/authentication/Logout";
+import { useEffect, useState } from "react";
+import { auth } from "../config/firebase_config";
+import { onAuthStateChanged } from "firebase/auth";
+
+export default function Menu() {
+    const navigate = useNavigate();
+    const [error, set_error] = useState(null);
+
+    // Get the Current User. If they are not signed in, navigate them to the login page.
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                set_user(user);
+            } else {
+                // Navigate the user to the login screen if they are not signed in.
+                navigate("/");
+            }
+        });
+
+        return () => unsubscribe();
+    }, [navigate, auth]);
+
+    return (
+        <div>
+            <Link to="/my-account">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Account
+                </button>
+            </ Link>
+            <Link to="/my-account">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Settings
+                </button>
+            </ Link>
+            <Link to="/accessibility">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Accessibility
+                </button>
+            </ Link>
+            <Logout set_runtime_error={set_error} ></Logout>
+        </div>
+
+
+    )
+}

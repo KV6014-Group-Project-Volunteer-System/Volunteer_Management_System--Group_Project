@@ -216,11 +216,6 @@ export default function OrganisationRegister() {
                 {successful_form_user_details && (
                     <div>
                         <Banner type="success"> Your details have been saved successfully.</Banner>
-                        <Link to="/featured">
-                            <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-                                Go to Home
-                            </button>
-                        </ Link>
                     </div>
                 )}
             </div >

@@ -22,7 +22,7 @@ export default function AuthenticationPage() {
       if (user) {
         set_user(user);
         // Navigate the user to the home screen if they are already logged in.
-        // navigate("/featured");
+        navigate("/featured");
       } else {
         set_user(null);
       }
@@ -78,11 +78,6 @@ export default function AuthenticationPage() {
 
             <p className="text-sm text-gray-700 my-4">By clicking continue, you agree to our Terms of Service and Privacy Policy</p>
             
-          </div>
-          <div className="bg-white px-6 py-5 shadow-sm sm:rounded-lg sm:px-12 mt-6">
-            <h2 className="font-bold text-center text-red-500">🧪 Dev Zone</h2>
-            <p>Current User: {user?.email}, {user?.uid}</p>
-            <Logout set_runtime_error={set_runtime_error} />
           </div>
         </div>
       </div>

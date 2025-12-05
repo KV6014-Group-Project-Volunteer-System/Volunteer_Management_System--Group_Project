@@ -76,24 +76,19 @@ query GetOrganisationsForUser($userID: String!) @auth(level: USER) {
   }
 }
 
-query qryUserOrganisation($userID: String!) @auth(level: USER) {
-  tblUsers {
+query qryUserOrganisation @auth(level: USER) {
+  tblUsers(where: {userID: { eq_expr: "auth.uid" }}) {
     email
     dateCreated
     UserOrganisations_on_userID {
       preferredWeeklyHours
+      preferredWeeklyDays
       organisationID {
         name
         type
         dateCreated
       }
     }
-  }
-}
-
-query qryUserOrganisations @auth(level: USER) {
-  UserOrganisations {
-    preferredWeeklyDays
   }
 }
 
@@ -115,17 +110,5 @@ query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
     }
     preferredWeeklyHours
     preferredWeeklyDays
-  }
-}
-
-query ListOrganisationsAndUsers @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
-  UserOrganisations {
-    organisationID {
-      name
-      type
-    }
-    userID {
-      dateCreated
-    }
   }
 }

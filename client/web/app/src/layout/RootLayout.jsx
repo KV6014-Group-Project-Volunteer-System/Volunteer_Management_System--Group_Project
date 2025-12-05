@@ -4,7 +4,7 @@ import { Outlet } from "react-router-dom";
 export default function RootLayout() {
     return (
         <>
-            <div>
+            <div className="pb-32">
                 <Outlet/>
             </div>
             <NavigationBar />

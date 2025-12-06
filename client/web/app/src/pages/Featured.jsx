@@ -6,7 +6,7 @@ import { get_user_events } from "../config/volunteering_service_utils";
 import { Link, useNavigate } from "react-router-dom";
 import RenderError from "../errors/RenderError";
 import { DynamicFilter } from "../components/DynamicFilter";
-import { apply_filters, generate_filter_criteria } from "../utils/filtering";
+import { apply_filters, generate_date_filter_criteria, generate_filter_criteria, get_date_bucket } from "../utils/filtering";
 
 //TODO: Implement this page
 export default function Featured() {
@@ -16,7 +16,9 @@ export default function Featured() {
     const [loading, set_loading] = useState(true);
 
     const [events, set_events] = useState([]);
-    const [filter_criteria, set_filter_criteria] = useState([]);
+    const [organisation_filter_criteria, set_organisation_filter_criteria] = useState([]);
+    const [date_filter_criteria, set_date_filter_criteria] = useState([]);
+
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
@@ -48,7 +50,7 @@ export default function Featured() {
                 return;
             }
 
-            const user = result.data.tblUsers[0];            
+            const user = result.data.tblUsers[0];
 
             const all_events = user.UserOrganisations_on_userID.flatMap(user_organisation => {
                 const org = user_organisation.organisationID;
@@ -66,7 +68,7 @@ export default function Featured() {
                 }));
             });
 
-            
+
 
             set_events(all_events);
 
@@ -75,15 +77,30 @@ export default function Featured() {
         }
     }
 
+    const DATE_FILTERS = [
+        { type: "Today", completed: false },
+        { type: "This Week", completed: false },
+        { type: "This Month", completed: false },
+        { type: "Upcoming", completed: false },
+    ];
+
     /**
      * Whenever the list of events changes, create filter criteria based
      * on each organisation's name.
      */
     useEffect(() => {
-        set_filter_criteria(generate_filter_criteria(events, "organisationName"));
+        set_organisation_filter_criteria(generate_filter_criteria(events, "organisationName"));
+        set_date_filter_criteria(generate_date_filter_criteria(events));
     }, [events]);
 
-    const filtered_events = apply_filters(events, filter_criteria, ["organisationName"]);
+    const events_with_date_bucket = events.map(event => ({
+        ...event,
+        date_bucket: get_date_bucket(event)
+    }));
+
+    let filtered_events = apply_filters(events_with_date_bucket, organisation_filter_criteria, "organisationName");
+
+    filtered_events = apply_filters(filtered_events, date_filter_criteria, "date_bucket");
 
     if (loading) {
         return (
@@ -120,9 +137,20 @@ export default function Featured() {
 
                         <div className="filter">
                             <h1>Filter</h1>
-                            <ul>
-                                <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
-                            </ul>
+                            <div className="filter-organisation">
+                                <h2>Organisation</h2>
+                                <ul>
+                                    <DynamicFilter filter_criteria={organisation_filter_criteria} set_filter_criteria={set_organisation_filter_criteria} />
+                                </ul>
+                            </div>
+                            <div className="filter-date">
+                                <h2>Date</h2>
+                                <ul>
+                                    <DynamicFilter filter_criteria={date_filter_criteria} set_filter_criteria={set_date_filter_criteria} />
+                                </ul>
+                            </div>
+
+
                         </div>
                     </>
                 )}

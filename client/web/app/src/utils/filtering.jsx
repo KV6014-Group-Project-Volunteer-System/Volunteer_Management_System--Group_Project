@@ -26,22 +26,63 @@ export function apply_filters(items, criteria, key) {
 }
 
 export function generate_filter_criteria(items, key) {
-    const count_map = new Map();
+    const item_count = {};
 
     // Count how many times each value of the specified key appears in the items array.
     // (The map/set stops any duplicates)
-    items.forEach(item => {
-        if (!item[key]) return;
+    for (const item of items) {
+        const value = item[key];
 
-        count_map.set(item[key], (count_map.get(item[key]) || 0) + 1);
-    });
+        if (!value) return;
+
+        // Set the counter to 0 if the key is not in the object; otherwise, increment it by 1.
+        item_count[value] = (item_count[value] || 0) + 1;
+    };
 
     // Create a new array of objects where each object has a type, count and completed status.
-    const filter = [...count_map.entries()]
-        .map(([type, count]) => ({
-            type,
-            count,
-            completed: false
-        }));
+    const filter = Object.entries(item_count).map(([type, count]) => ({
+        type,
+        count,
+        completed: false
+    }));
     return filter;
+}
+
+export function get_date_bucket(event) {
+    const now = new Date();
+    const start = new Date(event.startTime);
+
+    if (start.toDateString() === now.toDateString()) return "Today";
+
+    const diffDays = (start - now) / (1000 * 60 * 60 * 24);
+    if (diffDays >= 0 && diffDays <= 7) return "This Week";
+
+    if (
+        start.getMonth() === now.getMonth() &&
+        start.getFullYear() === now.getFullYear()
+    ) return "This Month";
+
+    if (start >= now) return "Upcoming";
+
+    return null;
+}
+
+export function generate_date_filter_criteria(events) {
+    const buckets = {};
+
+    events.forEach(event => {
+        const bucket = event.date_bucket;
+
+        // Ignore events with dates that don't fall into a bucket
+        if (!bucket) return;
+
+        buckets[bucket] = (buckets[bucket] || 0) + 1;
+
+    })
+
+    return Object.entries(buckets).map(([type, count]) => ({
+        type,
+        count,
+        completed: false
+    }));
 }

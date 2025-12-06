@@ -64,7 +64,7 @@ export default function Featured() {
             set_events(all_events);
 
         } catch (error) {
-            set_error({ page: { error } })
+            set_error({ page: `${error}` })
         }
     }
 

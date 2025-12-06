@@ -48,5 +48,5 @@ export function backend_URI() {
   if (process.env.NODE_ENV === "development") {
     return "http://127.0.0.1:5001/volunteer-management-sys-36160/us-central1";
   } else
-    return "/";
+    return "https://us-central1-volunteer-management-sys-36160.cloudfunctions.net";
 }

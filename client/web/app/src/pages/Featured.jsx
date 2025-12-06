@@ -43,7 +43,12 @@ export default function Featured() {
         try {
             const result = await get_user_events();
 
-            const user = result.data.tblUsers[0];
+            // If the user is not apart of any organisation
+            if (result.data.tblUsers.length === 0) {
+                return;
+            }
+
+            const user = result.data.tblUsers[0];            
 
             const all_events = user.UserOrganisations_on_userID.flatMap(user_organisation => {
                 const org = user_organisation.organisationID;
@@ -60,6 +65,8 @@ export default function Featured() {
                     locationAddress: event.locationAddress
                 }));
             });
+
+            
 
             set_events(all_events);
 

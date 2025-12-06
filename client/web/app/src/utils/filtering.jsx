@@ -24,3 +24,24 @@ export function apply_filters(items, criteria, key) {
     // Otherwise, keep only the items whose key is in the active filter 
     return items.filter(item => active.includes(item[key]));
 }
+
+export function generate_filter_criteria(items, key) {
+    const count_map = new Map();
+
+    // Count how many times each value of the specified key appears in the items array.
+    // (The map/set stops any duplicates)
+    items.forEach(item => {
+        if (!item[key]) return;
+
+        count_map.set(item[key], (count_map.get(item[key]) || 0) + 1);
+    });
+
+    // Create a new array of objects where each object has a type, count and completed status.
+    const filter = [...count_map.entries()]
+        .map(([type, count]) => ({
+            type,
+            count,
+            completed: false
+        }));
+    return filter;
+}

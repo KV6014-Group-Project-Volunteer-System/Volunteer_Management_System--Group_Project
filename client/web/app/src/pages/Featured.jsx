@@ -6,7 +6,7 @@ import { get_user_events } from "../config/volunteering_service_utils";
 import { Link, useNavigate } from "react-router-dom";
 import RenderError from "../errors/RenderError";
 import { DynamicFilter } from "../components/DynamicFilter";
-import { apply_filters } from "../utils/filtering";
+import { apply_filters, generate_filter_criteria } from "../utils/filtering";
 
 //TODO: Implement this page
 export default function Featured() {
@@ -68,24 +68,12 @@ export default function Featured() {
         }
     }
 
-    // Get the filter criteria (organisations)
+    /**
+     * Whenever the list of events changes, create filter criteria based
+     * on each organisation's name.
+     */
     useEffect(() => {
-        const org_count = new Map();
-
-        events.forEach(event => {
-            if (!event.organisationName) return;
-
-            org_count.set(event.organisationName, (org_count.get(event.organisationName) || 0) + 1);
-        });
-
-        const sorted_org_types = [...org_count.entries()]
-            .map(([type, count]) => ({
-                type,
-                count,
-                completed: false
-            }));
-
-        set_filter_criteria(sorted_org_types);
+        set_filter_criteria(generate_filter_criteria(events, "organisationName"));
     }, [events]);
 
     const filtered_events = apply_filters(events, filter_criteria, ["organisationName"]);

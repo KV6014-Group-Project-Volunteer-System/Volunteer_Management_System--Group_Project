@@ -6,7 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
 import { DynamicFilter } from "../components/DynamicFilter";
-import { apply_filters } from "../utils/filtering";
+import { apply_filters, generate_filter_criteria } from "../utils/filtering";
+import RenderError from "../errors/RenderError";
 
 export default function OrganisationSearch() {
     const navigate = useNavigate();
@@ -50,24 +51,12 @@ export default function OrganisationSearch() {
         set_organisations(organisations);
     }
 
-    // Dynamically get the filter criteria
+    /**
+     * Whenever the list of organisations changes, create filter criteria based
+     * on each organisation's "type"
+     */
     useEffect(() => {
-        const org_type_count = new Map();
-
-        organisations.forEach(org => {
-            if (!org.type) return;
-
-            org_type_count.set(org.type, (org_type_count.get(org.type) || 0) + 1);
-        });
-
-        const sorted_org_types = [...org_type_count.entries()]
-            .map(([type, count]) => ({
-                type,
-                count,
-                completed: false
-            }));
-
-        set_filter_criteria(sorted_org_types);
+        set_filter_criteria(generate_filter_criteria(organisations, "type"));
     }, [organisations]);
 
     const filtered_organisations = apply_filters(organisations, filter_criteria, ["type"]);
@@ -83,46 +72,44 @@ export default function OrganisationSearch() {
     return (
         <>
             <h1 className="header1">Organisation Search</h1>
-            {error?.page ? (
-                <FormFieldError message={error.page} />
-            ) : (
-                <>
-                    <div className="table">
-                        {organisations.length === 0 && "No Organisations are listed or match your criteria"}
-                        <table className="table table-organisation-search">
-                            <thead className="table-header">
-                                <tr className="table-row header">
-                                    <th>Name</th>
-                                    <th>Type</th>
-                                </tr>
-                            </thead>
-                            <tbody className="table-body">
-                                {filtered_organisations.map(organisation => {
-                                    return (
-                                        <tr className="table-row" key={organisation.organisationID}>
-                                            <td>
-                                                <Link to={`/search/organisation/${organisation.organisationID}`}>
-                                                    {organisation.name}
-                                                </Link>
-                                            </td>
-                                            <td>{organisation.type}</td>
-                                        </tr>
-                                    )
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
-                    <br />
-                    <div className="Filter">
-                        <h2 className="header2">Filter</h2>
-                        <h3 className="header3">Organisation Type</h3>
-                        <ul>
-                            {filter_criteria.length === 0 && "There are no organisations listed."}
-                            <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
-                        </ul>
-                    </div></>
-            )
-            }
+            {RenderError(error, "page")}
+            <>
+                <div className="table">
+                    {organisations.length === 0 && "No Organisations are listed or match your criteria"}
+                    <table className="table table-organisation-search">
+                        <thead className="table-header">
+                            <tr className="table-row header">
+                                <th>Name</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody className="table-body">
+                            {filtered_organisations.map(organisation => {
+                                return (
+                                    <tr className="table-row" key={organisation.organisationID}>
+                                        <td>
+                                            <Link to={`/search/organisation/${organisation.organisationID}`}>
+                                                {organisation.name}
+                                            </Link>
+                                        </td>
+                                        <td>{organisation.type}</td>
+                                    </tr>
+                                )
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div className="Filter">
+                    <h2 className="header2">Filter</h2>
+                    <h3 className="header3">Organisation Type</h3>
+                    <ul>
+                        {filter_criteria.length === 0 && "There are no organisations listed."}
+                        <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
+                    </ul>
+                </div></>
+
+
 
         </>
     )

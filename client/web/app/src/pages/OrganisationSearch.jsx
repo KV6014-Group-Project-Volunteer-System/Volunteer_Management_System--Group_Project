@@ -141,7 +141,8 @@ export default function OrganisationSearch() {
                                 return (
                                     <li key={criterion.type}>
                                         <input
-                                            name="filter-criterion"
+                                            name={`filter-${criterion.type}`}
+                                            id={`filter-${criterion.type}`}
                                             type="checkbox"
                                             checked={criterion.completed}
                                             onChange={e => toggle_filter(criterion.type, e.target.checked)}

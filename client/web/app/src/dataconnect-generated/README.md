@@ -13,9 +13,9 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryOrganisations*](#qryorganisations)
   - [*qryOrganisationDetails*](#qryorganisationdetails)
   - [*qryOrganisationEvents*](#qryorganisationevents)
-  - [*GetOrganisationsForUser*](#getorganisationsforuser)
   - [*qryUserOrganisation*](#qryuserorganisation)
   - [*qryUserOrganisationMembership*](#qryuserorganisationmembership)
+  - [*qryUserOrganisationEvents*](#qryuserorganisationevents)
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
@@ -609,126 +609,6 @@ executeQuery(ref).then((response) => {
 });
 ```
 
-## GetOrganisationsForUser
-You can execute the `GetOrganisationsForUser` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
-```typescript
-getOrganisationsForUser(vars: GetOrganisationsForUserVariables): QueryPromise<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-
-interface GetOrganisationsForUserRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetOrganisationsForUserVariables): QueryRef<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-}
-export const getOrganisationsForUserRef: GetOrganisationsForUserRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
-```typescript
-getOrganisationsForUser(dc: DataConnect, vars: GetOrganisationsForUserVariables): QueryPromise<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-
-interface GetOrganisationsForUserRef {
-  ...
-  (dc: DataConnect, vars: GetOrganisationsForUserVariables): QueryRef<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-}
-export const getOrganisationsForUserRef: GetOrganisationsForUserRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getOrganisationsForUserRef:
-```typescript
-const name = getOrganisationsForUserRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `GetOrganisationsForUser` query requires an argument of type `GetOrganisationsForUserVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
-
-```typescript
-export interface GetOrganisationsForUserVariables {
-  userID: string;
-}
-```
-### Return Type
-Recall that executing the `GetOrganisationsForUser` query returns a `QueryPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `GetOrganisationsForUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface GetOrganisationsForUserData {
-  tblUsers: ({
-    email: string;
-    dateCreated: TimestampString;
-    UserOrganisations_on_userID: ({
-      preferredWeeklyHours: number;
-      organisationID: {
-        name: string;
-        type: string;
-        dateCreated: TimestampString;
-      };
-    })[];
-  })[];
-}
-```
-### Using `GetOrganisationsForUser`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, getOrganisationsForUser, GetOrganisationsForUserVariables } from '@dataconnect/generated';
-
-// The `GetOrganisationsForUser` query requires an argument of type `GetOrganisationsForUserVariables`:
-const getOrganisationsForUserVars: GetOrganisationsForUserVariables = {
-  userID: ..., 
-};
-
-// Call the `getOrganisationsForUser()` function to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await getOrganisationsForUser(getOrganisationsForUserVars);
-// Variables can be defined inline as well.
-const { data } = await getOrganisationsForUser({ userID: ..., });
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await getOrganisationsForUser(dataConnect, getOrganisationsForUserVars);
-
-console.log(data.tblUsers);
-
-// Or, you can use the `Promise` API.
-getOrganisationsForUser(getOrganisationsForUserVars).then((response) => {
-  const data = response.data;
-  console.log(data.tblUsers);
-});
-```
-
-### Using `GetOrganisationsForUser`'s `QueryRef` function
-
-```typescript
-import { getDataConnect, executeQuery } from 'firebase/data-connect';
-import { connectorConfig, getOrganisationsForUserRef, GetOrganisationsForUserVariables } from '@dataconnect/generated';
-
-// The `GetOrganisationsForUser` query requires an argument of type `GetOrganisationsForUserVariables`:
-const getOrganisationsForUserVars: GetOrganisationsForUserVariables = {
-  userID: ..., 
-};
-
-// Call the `getOrganisationsForUserRef()` function to get a reference to the query.
-const ref = getOrganisationsForUserRef(getOrganisationsForUserVars);
-// Variables can be defined inline as well.
-const ref = getOrganisationsForUserRef({ userID: ..., });
-
-// You can also pass in a `DataConnect` instance to the `QueryRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = getOrganisationsForUserRef(dataConnect, getOrganisationsForUserVars);
-
-// Call `executeQuery()` on the reference to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeQuery(ref);
-
-console.log(data.tblUsers);
-
-// Or, you can use the `Promise` API.
-executeQuery(ref).then((response) => {
-  const data = response.data;
-  console.log(data.tblUsers);
-});
-```
-
 ## qryUserOrganisation
 You can execute the `qryUserOrganisation` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
 ```typescript
@@ -949,6 +829,114 @@ console.log(data.UserOrganisations);
 executeQuery(ref).then((response) => {
   const data = response.data;
   console.log(data.UserOrganisations);
+});
+```
+
+## qryUserOrganisationEvents
+You can execute the `qryUserOrganisationEvents` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryUserOrganisationEvents(): QueryPromise<QryUserOrganisationEventsData, undefined>;
+
+interface QryUserOrganisationEventsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserOrganisationEventsData, undefined>;
+}
+export const qryUserOrganisationEventsRef: QryUserOrganisationEventsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryUserOrganisationEvents(dc: DataConnect): QueryPromise<QryUserOrganisationEventsData, undefined>;
+
+interface QryUserOrganisationEventsRef {
+  ...
+  (dc: DataConnect): QueryRef<QryUserOrganisationEventsData, undefined>;
+}
+export const qryUserOrganisationEventsRef: QryUserOrganisationEventsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryUserOrganisationEventsRef:
+```typescript
+const name = qryUserOrganisationEventsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryUserOrganisationEvents` query has no variables.
+### Return Type
+Recall that executing the `qryUserOrganisationEvents` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryUserOrganisationEventsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryUserOrganisationEventsData {
+  tblUsers: ({
+    UserOrganisations_on_userID: ({
+      preferredWeeklyHours: number;
+      preferredWeeklyDays: string;
+      organisationID: {
+        name: string;
+        Events_on_organisationID: ({
+          eventID: UUIDString;
+          title: string;
+          type: string;
+          startTime: TimestampString;
+          endTime: TimestampString;
+          description: string;
+          locationAddress: string;
+        } & tblEvent_Key)[];
+      };
+    })[];
+  })[];
+}
+```
+### Using `qryUserOrganisationEvents`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryUserOrganisationEvents } from '@dataconnect/generated';
+
+
+// Call the `qryUserOrganisationEvents()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryUserOrganisationEvents();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryUserOrganisationEvents(dataConnect);
+
+console.log(data.tblUsers);
+
+// Or, you can use the `Promise` API.
+qryUserOrganisationEvents().then((response) => {
+  const data = response.data;
+  console.log(data.tblUsers);
+});
+```
+
+### Using `qryUserOrganisationEvents`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryUserOrganisationEventsRef } from '@dataconnect/generated';
+
+
+// Call the `qryUserOrganisationEventsRef()` function to get a reference to the query.
+const ref = qryUserOrganisationEventsRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryUserOrganisationEventsRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.tblUsers);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.tblUsers);
 });
 ```
 

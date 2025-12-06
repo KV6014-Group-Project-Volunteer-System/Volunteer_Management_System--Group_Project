@@ -5,7 +5,6 @@ import { onAuthStateChanged } from "firebase/auth";
 import { get_organisation_details, get_organisation_events } from "../config/volunteering_service_utils";
 import FormFieldError from "../errors/FormFieldError";
 import NotFound from "./NotFound";
-import Event from "../components/events/EventMoreDetails";
 import EventMoreDetails from "../components/events/EventMoreDetails";
 import EventLessDetails from "../components/events/EventLessDetails";
 
@@ -19,6 +18,8 @@ export default function OrganisationPage() {
     const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
     const [events, set_events] = useState([]);
+    const [events_to_show, set_events_to_show] = useState([]);
+
     const [closest_event, set_closest_event] = useState({});
 
 
@@ -41,6 +42,9 @@ export default function OrganisationPage() {
     useEffect(() => {
         if (events.length > 0) {
             set_closest_event(events[0]);
+
+            // Remove the closest event to avoid duplication
+            set_events_to_show(events.slice(1, -1))
         }
     }, [events])
 
@@ -101,7 +105,6 @@ export default function OrganisationPage() {
             const org_events = result?.data.Events;
 
             set_events(org_events);
-            console.log(org_events);
         } catch (error) {
             set_error({ page: `${error}. Please Try Again.` })
         }
@@ -132,7 +135,7 @@ export default function OrganisationPage() {
                     {organisation.description}
                 </p>
                 <Link to={"register-form"}>
-                <button type="button">Apply to Organisation</button>
+                    <button type="button">Apply to Organisation</button>
                 </Link>                
             </div>
 
@@ -148,7 +151,7 @@ export default function OrganisationPage() {
 
                         <div className="upcoming-events-list-less-details">
                             <ul>
-                                {events.map(event => {
+                                {events_to_show.map(event => {
                                     return (
                                         <li className="list-row" key={event.eventID}>
                                             <EventLessDetails event={event}/>

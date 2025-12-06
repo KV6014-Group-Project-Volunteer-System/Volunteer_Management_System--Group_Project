@@ -8,6 +8,7 @@ import OrganisationPage from "./pages/OrganisationPage";
 import OrganisationRegister from "./pages/OrganisationRegister";
 import Menu from "./pages/Menu";
 import RootLayout from "./layout/RootLayout";
+import Featured from "./pages/Featured";
 
 export default function App() {
     return (
@@ -26,7 +27,8 @@ export default function App() {
                     <Route path="/search/organisation/:organisation_id" element={<OrganisationPage />} />
                     <Route path="/search/organisation/:organisation_id/register-form" element={<OrganisationRegister />} />
                     <Route path="/event/:event_id" element={<OrganisationPage />} />
-                    <Route path="/menu" element={<Menu />} />                    
+                    <Route path="/menu" element={<Menu />} />
+                    <Route path="/featured" element={<Featured />} />               
                 </Route>
 
             </Routes>

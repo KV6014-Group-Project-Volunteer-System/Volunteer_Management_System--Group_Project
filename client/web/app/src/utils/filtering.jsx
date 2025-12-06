@@ -48,15 +48,15 @@ export function generate_filter_criteria(items, key) {
     return filter;
 }
 
+/**
+ * 
+ * @param {Object} event An object event, which must contain one key:
+ * - startTime {timestamp}: A timestamp representing the exact starting time of an event.
+ * @returns Which date bucket the event starting time corresponds to.
+ */
 export function get_date_bucket(event) {
     const now = new Date();
     const start = new Date(event.startTime);
-    console.log("==============")
-    console.log("Now: ", now, " Start: ", start)
-    console.log("Now: ", now.getMonth(), " Start: ", start.getMonth())
-    console.log("Now: ", now.getFullYear(), " Start: ", start.getFullYear())
-
-    
 
     if (start.toDateString() === now.toDateString()) return "Today";
 

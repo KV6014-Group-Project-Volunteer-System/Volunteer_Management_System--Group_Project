@@ -5,11 +5,14 @@ import FormFieldError from "../errors/FormFieldError";
 import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
+import { DynamicFilter } from "../components/DynamicFilter";
+import { apply_filters } from "../utils/filtering";
 
 export default function OrganisationSearch() {
     const navigate = useNavigate();
     const [organisations, set_organisations] = useState([]);
     const [filter_criteria, set_filter_criteria] = useState([]);
+    const [loading, set_loading] = useState(true);
 
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
@@ -19,8 +22,10 @@ export default function OrganisationSearch() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
+                set_loading(true);
                 set_user(user);
                 load_organisations();
+                set_loading(false);
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -40,7 +45,6 @@ export default function OrganisationSearch() {
             const result = await get_organisations();
             organisations = result?.data.Organisations;
         } catch (error) {
-            console.log(error.code)
             set_error({ page: `${error} Please Try Again.` })
         }
         set_organisations(organisations);
@@ -66,38 +70,15 @@ export default function OrganisationSearch() {
         set_filter_criteria(sorted_org_types);
     }, [organisations]);
 
-    /**
-     * A subroutine that captures the current state of each checkbox.
-     * 
-     * @param {string} target_type A string representing the organisation type the filter is attempting to filter by.
-     * @param {boolean} completed A boolean value representing the current state of the checkbox.
-     * True means the checkbox is checked; false means otherwise.
-     * 
-     * @returns {void}
-     */
-    function toggle_filter(target_type, completed) {
-        set_filter_criteria(filter_criteria => {
-            return filter_criteria.map(criterion => {
-                if (criterion.type === target_type) {
-                    return { ...criterion, completed }
-                }
+    const filtered_organisations = apply_filters(organisations, filter_criteria, ["type"]);
 
-                return criterion
-            })
-        })
-
+    if (loading) {
+        return (
+            <div className="loading-screen">
+                <p>Loading...</p>
+            </div>
+        );
     }
-
-    /**
-     * An array representing the filtered list of organisations.
-     */
-    const filtered_organisations = organisations.filter(org => {
-        const active_filters = filter_criteria
-            .filter(f => f.completed)
-            .map(f => f.type);
-
-        return active_filters.length === 0 || active_filters.includes(org.type);
-    });
 
     return (
         <>
@@ -137,20 +118,7 @@ export default function OrganisationSearch() {
                         <h3 className="header3">Organisation Type</h3>
                         <ul>
                             {filter_criteria.length === 0 && "There are no organisations listed."}
-                            {filter_criteria.map(criterion => {
-                                return (
-                                    <li key={criterion.type}>
-                                        <input
-                                            name={`filter-${criterion.type}`}
-                                            id={`filter-${criterion.type}`}
-                                            type="checkbox"
-                                            checked={criterion.completed}
-                                            onChange={e => toggle_filter(criterion.type, e.target.checked)}
-                                        />
-                                        <label htmlFor={`filter-${criterion.type}`}>{criterion.type} ({criterion.count})</label>
-                                    </li>
-                                )
-                            })}
+                            <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
                         </ul>
                     </div></>
             )

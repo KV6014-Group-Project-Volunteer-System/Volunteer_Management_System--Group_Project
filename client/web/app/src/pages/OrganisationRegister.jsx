@@ -201,8 +201,11 @@ export default function OrganisationRegister() {
     }
 
     return (
-        <>
-            <h1>{organisation_name}: Volunteer Application Form</h1>
+        <>  
+            {error?.page ? 
+            "Error."
+            : 
+            <h1>{organisation_name}: Volunteer Application Form</h1>}
             <p>Please ensure your details your details are up to date first before continuing.</p>
             <div className="divide-y divide-gray-200">
                 <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">

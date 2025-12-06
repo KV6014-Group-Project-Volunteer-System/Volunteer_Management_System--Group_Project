@@ -24,25 +24,6 @@ export interface AddOrganisationEventVariables {
   organisationID?: UUIDString | null;
 }
 
-export interface GetOrganisationsForUserData {
-  tblUsers: ({
-    email: string;
-    dateCreated: TimestampString;
-    UserOrganisations_on_userID: ({
-      preferredWeeklyHours: number;
-      organisationID: {
-        name: string;
-        type: string;
-        dateCreated: TimestampString;
-      };
-    })[];
-  })[];
-}
-
-export interface GetOrganisationsForUserVariables {
-  userID: string;
-}
-
 export interface MtrAddUserOrganisationData {
   UserOrganisation_insert: tblUserOrganisation_Key;
 }
@@ -165,6 +146,27 @@ export interface QryUserOrganisationData {
         name: string;
         type: string;
         dateCreated: TimestampString;
+      };
+    })[];
+  })[];
+}
+
+export interface QryUserOrganisationEventsData {
+  tblUsers: ({
+    UserOrganisations_on_userID: ({
+      preferredWeeklyHours: number;
+      preferredWeeklyDays: string;
+      organisationID: {
+        name: string;
+        Events_on_organisationID: ({
+          eventID: UUIDString;
+          title: string;
+          type: string;
+          startTime: TimestampString;
+          endTime: TimestampString;
+          description: string;
+          locationAddress: string;
+        } & tblEvent_Key)[];
       };
     })[];
   })[];
@@ -382,18 +384,6 @@ export const qryOrganisationEventsRef: QryOrganisationEventsRef;
 export function qryOrganisationEvents(vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
 export function qryOrganisationEvents(dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
 
-interface GetOrganisationsForUserRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetOrganisationsForUserVariables): QueryRef<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetOrganisationsForUserVariables): QueryRef<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-  operationName: string;
-}
-export const getOrganisationsForUserRef: GetOrganisationsForUserRef;
-
-export function getOrganisationsForUser(vars: GetOrganisationsForUserVariables): QueryPromise<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-export function getOrganisationsForUser(dc: DataConnect, vars: GetOrganisationsForUserVariables): QueryPromise<GetOrganisationsForUserData, GetOrganisationsForUserVariables>;
-
 interface QryUserOrganisationRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<QryUserOrganisationData, undefined>;
@@ -417,4 +407,16 @@ export const qryUserOrganisationMembershipRef: QryUserOrganisationMembershipRef;
 
 export function qryUserOrganisationMembership(vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
 export function qryUserOrganisationMembership(dc: DataConnect, vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
+
+interface QryUserOrganisationEventsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserOrganisationEventsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryUserOrganisationEventsData, undefined>;
+  operationName: string;
+}
+export const qryUserOrganisationEventsRef: QryUserOrganisationEventsRef;
+
+export function qryUserOrganisationEvents(): QueryPromise<QryUserOrganisationEventsData, undefined>;
+export function qryUserOrganisationEvents(dc: DataConnect): QueryPromise<QryUserOrganisationEventsData, undefined>;
 

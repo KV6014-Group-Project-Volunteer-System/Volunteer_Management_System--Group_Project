@@ -39,6 +39,11 @@ export default function Menu() {
                     Accessibility
                 </button>
             </ Link>
+            <Link to="/notifications/preferences">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Notification Preferences
+                </button>
+            </ Link>
             <Logout set_runtime_error={set_error} ></Logout>
         </div>
 

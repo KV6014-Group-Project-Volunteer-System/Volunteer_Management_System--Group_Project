@@ -51,19 +51,27 @@ export function generate_filter_criteria(items, key) {
 export function get_date_bucket(event) {
     const now = new Date();
     const start = new Date(event.startTime);
+    console.log("==============")
+    console.log("Now: ", now, " Start: ", start)
+    console.log("Now: ", now.getMonth(), " Start: ", start.getMonth())
+    console.log("Now: ", now.getFullYear(), " Start: ", start.getFullYear())
+
+    
 
     if (start.toDateString() === now.toDateString()) return "Today";
 
-    const diffDays = (start - now) / (1000 * 60 * 60 * 24);
-    if (diffDays >= 0 && diffDays <= 7) return "This Week";
+    const diff_days = (start - now) / (1000 * 60 * 60 * 24);
 
+    if (diff_days >= 0 && diff_days <= 7) return "This Week";
+    
     if (
         start.getMonth() === now.getMonth() &&
         start.getFullYear() === now.getFullYear()
-    ) return "This Month";
+    ) return "Later This Month";
 
     if (start >= now) return "Upcoming";
 
+    // Ignore past events as we don't want to make a filter of them
     return null;
 }
 
@@ -78,11 +86,49 @@ export function generate_date_filter_criteria(events) {
 
         buckets[bucket] = (buckets[bucket] || 0) + 1;
 
-    })
+    });
 
-    return Object.entries(buckets).map(([type, count]) => ({
+    const order = ["Today", "This Week", "Later This Month", "Upcoming"];
+
+    const filter = Object.entries(buckets).map(([type, count]) => ({
         type,
         count,
         completed: false
-    }));
+    }))
+    .sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type)); // sort into standard order
+
+    return filter;
+}
+
+export function filter_by_date(events, criteria) {
+    const active = criteria.filter(f => f.completed).map(f => f.type);
+
+    if (active.length === 0) return events;
+
+    const now = new Date();
+
+    // Filter the criteria
+    const filtered = events.filter(event => {
+        const start = new Date(event.startTime);
+
+        return active.some(filter => {
+            if (filter === "Today") {
+                return start.toDateString() === now.toDateString();
+            }
+            if (filter === "This Week") {
+                const diffDays = (start - now) / (1000 * 60 * 60 * 24);
+                return diffDays >= 0 && diffDays <= 7;
+            }
+            if (filter === "This Month") {
+                return (
+                    start.getMonth() === now.getMonth() &&
+                    start.getFullYear() === now.getFullYear()
+                );
+            }
+            if (filter === "Upcoming") {
+                return start >= now;
+            }
+            return false;
+        });
+    });
 }

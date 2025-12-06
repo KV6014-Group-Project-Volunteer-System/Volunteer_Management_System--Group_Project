@@ -6,7 +6,7 @@ import { get_user_events } from "../config/volunteering_service_utils";
 import { Link, useNavigate } from "react-router-dom";
 import RenderError from "../errors/RenderError";
 import { DynamicFilter } from "../components/DynamicFilter";
-import { apply_filters, generate_date_filter_criteria, generate_filter_criteria, get_date_bucket } from "../utils/filtering";
+import { apply_filters, filter_by_date, generate_date_filter_criteria, generate_filter_criteria, get_date_bucket } from "../utils/filtering";
 
 //TODO: Implement this page
 export default function Featured() {
@@ -64,41 +64,34 @@ export default function Featured() {
                     startTime: event.startTime,
                     endTime: event.endTime,
                     description: event.description,
-                    locationAddress: event.locationAddress
+                    locationAddress: event.locationAddress,
+                    date_bucket: get_date_bucket(event)
                 }));
             });
 
+            // Remove dates in the past
+            const upcoming_events = all_events.filter(event => new Date(event.startTime) >= new Date());
 
+            // Order the events by start time
+            upcoming_events.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
 
-            set_events(all_events);
+            set_events(upcoming_events);
 
         } catch (error) {
             set_error({ page: `${error}` })
         }
     }
 
-    const DATE_FILTERS = [
-        { type: "Today", completed: false },
-        { type: "This Week", completed: false },
-        { type: "This Month", completed: false },
-        { type: "Upcoming", completed: false },
-    ];
-
     /**
      * Whenever the list of events changes, create filter criteria based
-     * on each organisation's name.
+     * on each organisation's name and the dates of events.
      */
     useEffect(() => {
         set_organisation_filter_criteria(generate_filter_criteria(events, "organisationName"));
         set_date_filter_criteria(generate_date_filter_criteria(events));
     }, [events]);
 
-    const events_with_date_bucket = events.map(event => ({
-        ...event,
-        date_bucket: get_date_bucket(event)
-    }));
-
-    let filtered_events = apply_filters(events_with_date_bucket, organisation_filter_criteria, "organisationName");
+    let filtered_events = apply_filters(events, organisation_filter_criteria, "organisationName");
 
     filtered_events = apply_filters(filtered_events, date_filter_criteria, "date_bucket");
 

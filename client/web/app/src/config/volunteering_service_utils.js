@@ -4,6 +4,29 @@ import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
 
+
+/**
+ * Converts a timestamp to just a 24 hour format.
+ * 
+ * @param {string} timestamp A string representing an ISO-8601 date/time.
+ * @returns {string} The time in a hh:mm format.
+ */
+export function format_time(timestamp) {
+    const d = new Date(timestamp);
+    return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: true })
+}
+
+/**
+ * Converts a timestamp to just a Day, Month, Year format
+ * 
+ * @param {string} timestamp A string representing an ISO-8601 date/time.
+ * @return {string} The Day, Month and Year in a dd/mm/yyyy format.
+ */
+export function format_date(timestamp) {
+    const d = new Date(timestamp);
+    return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
+}
+
 // Handle user authentication state changes
 export const handle_auth_state_change = (auth, set_user) => {
     return onAuthStateChanged(auth, async (user) => {

@@ -5,6 +5,9 @@ import { onAuthStateChanged } from "firebase/auth";
 import { get_organisation_details, get_organisation_events } from "../config/volunteering_service_utils";
 import FormFieldError from "../errors/FormFieldError";
 import NotFound from "./NotFound";
+import Event from "../components/events/EventMoreDetails";
+import EventMoreDetails from "../components/events/EventMoreDetails";
+import EventLessDetails from "../components/events/EventLessDetails";
 
 export default function OrganisationPage() {
     const navigate = useNavigate();
@@ -38,7 +41,6 @@ export default function OrganisationPage() {
     useEffect(() => {
         if (events.length > 0) {
             set_closest_event(events[0]);
-            console.log(typeof (events[0].startTime))
         }
     }, [events])
 
@@ -104,29 +106,7 @@ export default function OrganisationPage() {
             set_error({ page: `${error}. Please Try Again.` })
         }
     }
-
-    /**
-     * Converts a timestamp to just a Day, Month, Year format
-     * 
-     * @param {string} timestamp A string representing an ISO-8601 date/time.
-     * @return {string} The Day, Month and Year in a dd/mm/yyyy format.
-     */
-    function format_date(timestamp) {
-        const d = new Date(timestamp);
-        return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
-    }
-
-    /**
-     * Converts a timestamp to just a 24 hour format.
-     * 
-     * @param {string} timestamp A string representing an ISO-8601 date/time.
-     * @returns {string} The time in a hh:mm format.
-     */
-    function format_time(timestamp) {
-        const d = new Date(timestamp);
-        return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: true })
-    }
-    
+   
     if (loading) {
         return (
             <div className="loading-screen">
@@ -163,23 +143,15 @@ export default function OrganisationPage() {
                 ) : (
                     <>
                         <div className="upcoming-event-singular">
-                            <p className="title-and-date">{closest_event?.title} | {format_date(closest_event.startTime)}</p>
-                            <p className="location-and-time">{closest_event.locationAddress} | {format_time(closest_event.startTime)} - {format_time(closest_event?.endTime)}</p>
-                            <p className="description">{closest_event.description}</p>
-                            <Link to={`/event/${closest_event.eventID}`} >
-                                <button type="button">Register to Event</button>
-                            </Link>
+                            <EventMoreDetails event={closest_event}/>
                         </div>
 
-                        <div className="upcoming-events-list">
+                        <div className="upcoming-events-list-less-details">
                             <ul>
                                 {events.map(event => {
                                     return (
                                         <li className="list-row" key={event.eventID}>
-                                            <p className="title-and-date">{event.title} | {format_date(event.startTime)}</p>
-                                            <Link to={`/event/${event.eventID}`} >
-                                                <button type="button">View More Details</button>
-                                            </Link>
+                                            <EventLessDetails event={event}/>
                                         </li>
                                     )
                                 })}

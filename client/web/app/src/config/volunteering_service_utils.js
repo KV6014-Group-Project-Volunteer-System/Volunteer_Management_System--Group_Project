@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEvents, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -107,9 +107,19 @@ export async function get_organisation_details(organisationID) {
     }
 }
 
-export async function get_organisation_events(organisationID) {
+export async function get_organisation_events_future(organisationID) {
     try {
-        const result = await qryOrganisationEvents({ organisationID });
+        const result = await qryOrganisationEventsFuture({ organisationID });
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+export async function get_organisation_events_past(organisationID) {
+    try {
+        const result = await qryOrganisationEventsPast({ organisationID });
         return result;
     } catch (error) {
         console.log(error)
@@ -161,6 +171,21 @@ export async function get_user_events() {
         console.log(error)
         throw new DatabaseError("", error.code);
     }
+}
+
+/**
+ * Checks whether the user is already a member to the organisation.
+ */
+export async function check_user_organisation_membership(organisation_id) {
+
+    const membership = await get_user_organisation_membership(organisation_id);
+    console.log(membership)
+    if (membership) {
+        console.log("return true")
+        return true;
+    }
+
+    return false;
 }
 
 export const get_response_error = (data) => {

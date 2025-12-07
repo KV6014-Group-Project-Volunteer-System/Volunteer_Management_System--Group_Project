@@ -94,7 +94,7 @@ export interface QryOrganisationDetailsVariables {
   organisationID: UUIDString;
 }
 
-export interface QryOrganisationEventsData {
+export interface QryOrganisationEventsFutureData {
   Events: ({
     eventID: UUIDString;
     title: string;
@@ -106,8 +106,24 @@ export interface QryOrganisationEventsData {
   } & tblEvent_Key)[];
 }
 
-export interface QryOrganisationEventsVariables {
-  organisationID?: UUIDString | null;
+export interface QryOrganisationEventsFutureVariables {
+  organisationID: UUIDString;
+}
+
+export interface QryOrganisationEventsPastData {
+  Events: ({
+    eventID: UUIDString;
+    title: string;
+    type: string;
+    startTime: TimestampString;
+    endTime: TimestampString;
+    description: string;
+    locationAddress: string;
+  } & tblEvent_Key)[];
+}
+
+export interface QryOrganisationEventsPastVariables {
+  organisationID: UUIDString;
 }
 
 export interface QryOrganisationsData {
@@ -228,6 +244,114 @@ export interface tblUser_Key {
   __typename?: 'tblUser_Key';
 }
 
+interface QryUsersRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUsersData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryUsersData, undefined>;
+  operationName: string;
+}
+export const qryUsersRef: QryUsersRef;
+
+export function qryUsers(): QueryPromise<QryUsersData, undefined>;
+export function qryUsers(dc: DataConnect): QueryPromise<QryUsersData, undefined>;
+
+interface QryUserDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserDetailsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryUserDetailsData, undefined>;
+  operationName: string;
+}
+export const qryUserDetailsRef: QryUserDetailsRef;
+
+export function qryUserDetails(): QueryPromise<QryUserDetailsData, undefined>;
+export function qryUserDetails(dc: DataConnect): QueryPromise<QryUserDetailsData, undefined>;
+
+interface QryOrganisationsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryOrganisationsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryOrganisationsData, undefined>;
+  operationName: string;
+}
+export const qryOrganisationsRef: QryOrganisationsRef;
+
+export function qryOrganisations(): QueryPromise<QryOrganisationsData, undefined>;
+export function qryOrganisations(dc: DataConnect): QueryPromise<QryOrganisationsData, undefined>;
+
+interface QryOrganisationDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+  operationName: string;
+}
+export const qryOrganisationDetailsRef: QryOrganisationDetailsRef;
+
+export function qryOrganisationDetails(vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+export function qryOrganisationDetails(dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
+
+interface QryOrganisationEventsFutureRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryOrganisationEventsFutureVariables): QueryRef<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryOrganisationEventsFutureVariables): QueryRef<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
+  operationName: string;
+}
+export const qryOrganisationEventsFutureRef: QryOrganisationEventsFutureRef;
+
+export function qryOrganisationEventsFuture(vars: QryOrganisationEventsFutureVariables): QueryPromise<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
+export function qryOrganisationEventsFuture(dc: DataConnect, vars: QryOrganisationEventsFutureVariables): QueryPromise<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
+
+interface QryOrganisationEventsPastRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryOrganisationEventsPastVariables): QueryRef<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryOrganisationEventsPastVariables): QueryRef<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+  operationName: string;
+}
+export const qryOrganisationEventsPastRef: QryOrganisationEventsPastRef;
+
+export function qryOrganisationEventsPast(vars: QryOrganisationEventsPastVariables): QueryPromise<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+export function qryOrganisationEventsPast(dc: DataConnect, vars: QryOrganisationEventsPastVariables): QueryPromise<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+
+interface QryUserOrganisationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserOrganisationData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryUserOrganisationData, undefined>;
+  operationName: string;
+}
+export const qryUserOrganisationRef: QryUserOrganisationRef;
+
+export function qryUserOrganisation(): QueryPromise<QryUserOrganisationData, undefined>;
+export function qryUserOrganisation(dc: DataConnect): QueryPromise<QryUserOrganisationData, undefined>;
+
+interface QryUserOrganisationMembershipRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryUserOrganisationMembershipVariables): QueryRef<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryUserOrganisationMembershipVariables): QueryRef<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
+  operationName: string;
+}
+export const qryUserOrganisationMembershipRef: QryUserOrganisationMembershipRef;
+
+export function qryUserOrganisationMembership(vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
+export function qryUserOrganisationMembership(dc: DataConnect, vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
+
+interface QryUserOrganisationEventsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<QryUserOrganisationEventsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<QryUserOrganisationEventsData, undefined>;
+  operationName: string;
+}
+export const qryUserOrganisationEventsRef: QryUserOrganisationEventsRef;
+
+export function qryUserOrganisationEvents(): QueryPromise<QryUserOrganisationEventsData, undefined>;
+export function qryUserOrganisationEvents(dc: DataConnect): QueryPromise<QryUserOrganisationEventsData, undefined>;
+
 interface QryAddUserRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
@@ -323,100 +447,4 @@ export const mtrAddUserOrganisationRef: MtrAddUserOrganisationRef;
 
 export function mtrAddUserOrganisation(vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
 export function mtrAddUserOrganisation(dc: DataConnect, vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
-
-interface QryUsersRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryUsersData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryUsersData, undefined>;
-  operationName: string;
-}
-export const qryUsersRef: QryUsersRef;
-
-export function qryUsers(): QueryPromise<QryUsersData, undefined>;
-export function qryUsers(dc: DataConnect): QueryPromise<QryUsersData, undefined>;
-
-interface QryUserDetailsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryUserDetailsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryUserDetailsData, undefined>;
-  operationName: string;
-}
-export const qryUserDetailsRef: QryUserDetailsRef;
-
-export function qryUserDetails(): QueryPromise<QryUserDetailsData, undefined>;
-export function qryUserDetails(dc: DataConnect): QueryPromise<QryUserDetailsData, undefined>;
-
-interface QryOrganisationsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryOrganisationsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryOrganisationsData, undefined>;
-  operationName: string;
-}
-export const qryOrganisationsRef: QryOrganisationsRef;
-
-export function qryOrganisations(): QueryPromise<QryOrganisationsData, undefined>;
-export function qryOrganisations(dc: DataConnect): QueryPromise<QryOrganisationsData, undefined>;
-
-interface QryOrganisationDetailsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryRef<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
-  operationName: string;
-}
-export const qryOrganisationDetailsRef: QryOrganisationDetailsRef;
-
-export function qryOrganisationDetails(vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
-export function qryOrganisationDetails(dc: DataConnect, vars: QryOrganisationDetailsVariables): QueryPromise<QryOrganisationDetailsData, QryOrganisationDetailsVariables>;
-
-interface QryOrganisationEventsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars?: QryOrganisationEventsVariables): QueryRef<QryOrganisationEventsData, QryOrganisationEventsVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryRef<QryOrganisationEventsData, QryOrganisationEventsVariables>;
-  operationName: string;
-}
-export const qryOrganisationEventsRef: QryOrganisationEventsRef;
-
-export function qryOrganisationEvents(vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
-export function qryOrganisationEvents(dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
-
-interface QryUserOrganisationRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryUserOrganisationData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryUserOrganisationData, undefined>;
-  operationName: string;
-}
-export const qryUserOrganisationRef: QryUserOrganisationRef;
-
-export function qryUserOrganisation(): QueryPromise<QryUserOrganisationData, undefined>;
-export function qryUserOrganisation(dc: DataConnect): QueryPromise<QryUserOrganisationData, undefined>;
-
-interface QryUserOrganisationMembershipRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: QryUserOrganisationMembershipVariables): QueryRef<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryUserOrganisationMembershipVariables): QueryRef<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
-  operationName: string;
-}
-export const qryUserOrganisationMembershipRef: QryUserOrganisationMembershipRef;
-
-export function qryUserOrganisationMembership(vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
-export function qryUserOrganisationMembership(dc: DataConnect, vars: QryUserOrganisationMembershipVariables): QueryPromise<QryUserOrganisationMembershipData, QryUserOrganisationMembershipVariables>;
-
-interface QryUserOrganisationEventsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<QryUserOrganisationEventsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<QryUserOrganisationEventsData, undefined>;
-  operationName: string;
-}
-export const qryUserOrganisationEventsRef: QryUserOrganisationEventsRef;
-
-export function qryUserOrganisationEvents(): QueryPromise<QryUserOrganisationEventsData, undefined>;
-export function qryUserOrganisationEvents(dc: DataConnect): QueryPromise<QryUserOrganisationEventsData, undefined>;
 

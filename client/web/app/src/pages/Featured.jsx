@@ -89,7 +89,12 @@ export default function Featured() {
      */
     useEffect(() => {
         set_organisation_filter_criteria(generate_filter_criteria(events, "organisationName"));
-        set_date_filter_criteria(generate_date_filter_criteria(events));
+
+        const date_criteria = (generate_date_filter_criteria(events));
+        if (date_criteria.length > 0) {
+            set_date_filter_criteria(generate_date_filter_criteria(events));
+        }
+        
     }, [events]);
 
     let filtered_events = apply_filters(events, organisation_filter_criteria, "organisationName");

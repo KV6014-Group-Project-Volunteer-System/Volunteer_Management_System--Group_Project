@@ -1,5 +1,5 @@
 import { BackendRequest } from "../config/BackendRequest";
-import { add_user_to_organisation, get_response_error, get_user_details, get_organisation_details, get_user_organisation_membership } from "../config/volunteering_service_utils";
+import { add_user_to_organisation, get_response_error, get_user_details, get_organisation_details, check_user_organisation_membership } from "../config/volunteering_service_utils";
 import DetailsForm from "../components/account-details/DetailsForm"
 import { useState, useEffect } from "react";
 import Banner from "../components/general/Banner";
@@ -34,7 +34,7 @@ export default function OrganisationRegister() {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 set_loading(true);
-                set_user(user);
+                set_user(user);                
                 check_membership();
                 load_user_profile();
                 load_organisation_name();
@@ -47,6 +47,11 @@ export default function OrganisationRegister() {
 
         return () => unsubscribe();
     }, [navigate, auth]);
+
+
+    async function check_membership() {
+        set_member(await check_user_organisation_membership(organisation_id));
+    }
 
     async function load_user_profile() {
         try {
@@ -83,19 +88,6 @@ export default function OrganisationRegister() {
         }
     }
 
-    //TODO: Check if the user is already registered to an organisation
-    /**
-     * Checks whether the user is already a member to the organisation.
-     */
-    async function check_membership() {
-        set_member(false);
-
-        const membership = await get_user_organisation_membership(organisation_id);
-        console.log(membership)
-        if (membership) {
-            set_member(true);
-        }
-    }
 
     /**
      * Adds or Removes the input day from the array of preferred days.

@@ -7,6 +7,7 @@ import FormFieldError from "../errors/FormFieldError";
 import NotFound from "./NotFound";
 import EventMoreDetails from "../components/events/EventMoreDetails";
 import EventLessDetails from "../components/events/EventLessDetails";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function OrganisationPage() {
     const navigate = useNavigate();
@@ -110,13 +111,7 @@ export default function OrganisationPage() {
         }
     }
    
-    if (loading) {
-        return (
-            <div className="loading-screen">
-                <p>Loading organisation...</p>
-            </div>
-        );
-    }
+    if (loading) return <LoadingScreen />;
 
     if (not_found) return <NotFound />
 

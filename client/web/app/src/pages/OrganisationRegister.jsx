@@ -8,6 +8,7 @@ import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
 import NotFound from "./NotFound";
 import RenderError from "../errors/RenderError";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function OrganisationRegister() {
     const navigate = useNavigate();
@@ -32,10 +33,12 @@ export default function OrganisationRegister() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
+                set_loading(true);
                 set_user(user);
                 check_membership();
                 load_user_profile();
                 load_organisation_name();
+                set_loading(false);
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -56,7 +59,6 @@ export default function OrganisationRegister() {
     }
 
     async function load_organisation_name() {
-        set_loading(true);
         let org = null;
 
         const is_valid_uuid = /^[0-9A-Fa-f]{32}$/.test(organisation_id);
@@ -79,8 +81,6 @@ export default function OrganisationRegister() {
                 set_error({ page: `${error}. Please Try Again.` })
             }
         }
-
-        set_loading(false);
     }
 
     //TODO: Check if the user is already registered to an organisation
@@ -171,23 +171,11 @@ export default function OrganisationRegister() {
             console.log(result)
             set_successful_form(true);
         } catch (error) {
-            console.log("The request", {
-                organisationID: organisation_id,
-                preferredWeeklyHours: pref_hours,
-                preferredWeeklyDays: preferred_days.join(", ")
-            })
-            console.log(error);
             set_error({ form_application: `${error}. Please Try Again.` });
         }
     }
 
-    if (loading) {
-        return (
-            <div className="loading-screen">
-                <p>Loading registration form...</p>
-            </div>
-        );
-    }
+    if (loading) return <LoadingScreen />;
 
     if (not_found) return <NotFound />
 
@@ -258,11 +246,12 @@ export default function OrganisationRegister() {
                         {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(day => (
                             <li key={day}>
                                 <input
+                                    id={day}
                                     type="checkbox"
                                     checked={preferred_days.includes(day)}
                                     onChange={() => toggle_day(day)}
                                 />
-                                <label>{day}</label>
+                                <label htmlFor={day}>{day}</label>
                             </li>
                         ))}
                     </ul>

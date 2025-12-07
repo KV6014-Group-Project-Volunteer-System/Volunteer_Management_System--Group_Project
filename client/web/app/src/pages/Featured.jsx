@@ -7,6 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 import RenderError from "../errors/RenderError";
 import { DynamicFilter } from "../components/DynamicFilter";
 import { apply_filters, generate_filter_criteria } from "../utils/filtering";
+import LoadingScreen from "../components/LoadingScreen";
 
 //TODO: Implement this page
 export default function Featured() {
@@ -85,13 +86,7 @@ export default function Featured() {
 
     const filtered_events = apply_filters(events, filter_criteria, ["organisationName"]);
 
-    if (loading) {
-        return (
-            <div className="loading-screen">
-                <p>Loading...</p>
-            </div>
-        );
-    }
+    if (loading) return <LoadingScreen />;
 
     return (
         <div>

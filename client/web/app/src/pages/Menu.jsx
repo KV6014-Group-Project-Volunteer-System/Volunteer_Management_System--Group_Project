@@ -7,6 +7,7 @@ import { onAuthStateChanged } from "firebase/auth";
 export default function Menu() {
     const navigate = useNavigate();
     const [error, set_error] = useState(null);
+    const [user, set_user] = useState(null);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {

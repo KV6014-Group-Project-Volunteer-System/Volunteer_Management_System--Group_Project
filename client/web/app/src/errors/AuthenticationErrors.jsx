@@ -3,7 +3,7 @@ export class AuthenticationError extends Error {
         super(message);
         this.name = "Authentication Error";
         this.code = code;
-        this.set_reason_phrase(message);
+        this.set_reason_phrase();
     }
 
     set_reason_phrase() {
@@ -23,8 +23,11 @@ export class AuthenticationError extends Error {
             case "auth/email-already-in-use":
                 this.message = "The email entered has already been used. Try logging in with that email instead."
                 break;
+            case "auth/popup-closed-by-user":
+                this.message = "The Single Sign-On popup was closed before completing authentication. Please try again."
+                break;
             default:
-                this.message = "Error not tracked: " & this.message;
+                this.message = "Error not tracked: " + this.code;
                 break;                
         }
     }

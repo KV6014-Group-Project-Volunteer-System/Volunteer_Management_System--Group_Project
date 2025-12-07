@@ -18,6 +18,7 @@ export class AuthenticationError extends Error {
                 this.message = "You have entered a password with too few characters. Passwords should be at least 6 characters long.";
                 break;
             case "auth/invalid-credential":
+            case "auth/wrong-password":
                 this.message = "Invalid Credentials: The email and password you have entered do match those of an existing account.";
                 break;
             case "auth/email-already-in-use":

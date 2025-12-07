@@ -105,7 +105,7 @@ query qryUserOrganisationEvents @auth(level: USER) {
       preferredWeeklyDays
       organisationID {
         name
-        Events_on_organisationID {
+        Events_on_organisationID (orderBy: [{startTime: DESC}]){
           eventID
           title
           type

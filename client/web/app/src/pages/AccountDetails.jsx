@@ -5,10 +5,12 @@ import { useNavigate, Link } from "react-router-dom";
 import { get_user_details } from "../config/volunteering_service_utils";
 import DetailsForm from "../components/account-details/DetailsForm";
 import Banner from "../components/general/Banner";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function AccountDetails() {
     const navigate = useNavigate();
     const [successful_form, set_successful_form] = useState(false);
+    const [loading, set_loading] = useState(true);
 
     const [user, set_user] = useState(null);
     const [user_details, set_user_details] = useState({});
@@ -18,8 +20,10 @@ export default function AccountDetails() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
+                set_loading(true);
                 set_user(user);
                 load_user_profile();
+                set_loading(false);
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -40,6 +44,8 @@ export default function AccountDetails() {
         }        
         
     }
+
+    if (loading) return <LoadingScreen />;
 
     return (
         <div className="divide-y divide-gray-200">

@@ -34,11 +34,24 @@ def cors_response(body, status=200):
         }
     )
 
-def get_default_headers() -> dict[str, str]:
+def get_default_headers(req) -> dict[str, str]:
+    allowed_domains: set = {
+        "https://volunteer-management-sys-36160.web.app",
+        "http://localhost:5173"
+    }
+
+    origin = req.headers.get("origin", "")
+    print(origin)
+    print(origin in allowed_domains)
+    if origin in allowed_domains:
+        allowed_origin = origin
+    else:
+        allowed_origin = "null"
+
     return {
             "Content-Type": "application/json",
             "Content-langauge": "en",
-            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Origin": allowed_origin,
             "Access-Control-Allow-Headers": "*",
     }
 
@@ -64,7 +77,7 @@ def api_profile_details(req: https_fn.Request) -> https_fn.Response:
         headers={}
 
     # Append default headers
-    headers.update(get_default_headers())
+    headers.update(get_default_headers(req))
 
     return https_fn.Response(json.dumps(data), status=status_code, headers=headers)
 
@@ -89,6 +102,6 @@ def api_organisation_registeration_form(req: https_fn.Request) -> https_fn.Respo
         headers={}
 
     # Append default headers
-    headers.update(get_default_headers())
+    headers.update(get_default_headers(req))
 
     return https_fn.Response(json.dumps(data), status=status_code, headers=headers)

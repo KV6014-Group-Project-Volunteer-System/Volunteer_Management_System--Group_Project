@@ -49,8 +49,30 @@ query qryOrganisationDetails($organisationID: UUID!) @auth(level: USER) {
   }
 }
 
-query qryOrganisationEvents($organisationID: UUID) @auth(level: USER) {
-  Events(where: {organisationIDOrganisationID: {eq: $organisationID}}, orderBy: [{startTime: ASC}]) {
+query qryOrganisationEventsFuture($organisationID: UUID!) @auth(level: USER) {
+  Events(where: {_and: 
+  [
+    {organisationIDOrganisationID: {eq: $organisationID}}
+    {startTime: {gt_time: {now: true}}}
+  ]},
+  orderBy: [{startTime: ASC}]) {
+    eventID
+    title
+    type
+    startTime
+    endTime
+    description
+    locationAddress
+    }
+}
+
+query qryOrganisationEventsPast($organisationID: UUID!) @auth(level: USER) {
+  Events(where: {_and: 
+  [
+    {organisationIDOrganisationID: {eq: $organisationID}}
+    {startTime: {lt_time: {now: true}}}
+  ]},
+  orderBy: [{startTime: DESC}]) {
     eventID
     title
     type
@@ -105,7 +127,7 @@ query qryUserOrganisationEvents @auth(level: USER) {
       preferredWeeklyDays
       organisationID {
         name
-        Events_on_organisationID {
+        Events_on_organisationID (orderBy: [{startTime: DESC}]){
           eventID
           title
           type

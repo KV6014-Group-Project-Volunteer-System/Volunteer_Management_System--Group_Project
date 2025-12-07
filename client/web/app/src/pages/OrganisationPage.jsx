@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
-import { get_organisation_details, get_organisation_events } from "../config/volunteering_service_utils";
-import FormFieldError from "../errors/FormFieldError";
+import { check_user_organisation_membership, get_organisation_details, get_organisation_events_future, get_organisation_events_past } from "../config/volunteering_service_utils";
 import NotFound from "./NotFound";
 import EventMoreDetails from "../components/events/EventMoreDetails";
+import EventLessDetailsWithLink from "../components/events/EventLessDetailsWithLink";
 import EventLessDetails from "../components/events/EventLessDetails";
+import LoadingScreen from "../components/LoadingScreen";
+import RenderError from "../errors/RenderError";
 
 export default function OrganisationPage() {
     const navigate = useNavigate();
@@ -19,7 +21,10 @@ export default function OrganisationPage() {
     const [organisation, set_organisation] = useState({});
     const [events, set_events] = useState([]);
     const [events_to_show, set_events_to_show] = useState([]);
+    const [is_member, set_member] = useState(false);
 
+    const [future_events, set_future_events] = useState([]);
+    const [past_events, set_past_events] = useState([]);
     const [closest_event, set_closest_event] = useState({});
 
 
@@ -27,8 +32,11 @@ export default function OrganisationPage() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
+                set_loading(true);
                 set_user(user);
+                check_membership();
                 load_organisation();
+                set_loading(false);
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -40,16 +48,17 @@ export default function OrganisationPage() {
 
     // Only set the closest event once the rest are loaded
     useEffect(() => {
-        if (events.length > 0) {
-            set_closest_event(events[0]);
-
+        console.log("Future Events: ", future_events)
+        if (future_events.length > 0) {
+            set_closest_event(future_events[0]);
+            console.log("this should happen")
             // Remove the closest event to avoid duplication
-            set_events_to_show(events.slice(1, -1))
+            set_events_to_show(future_events.slice(1, -1));
         }
-    }, [events])
+    }, [future_events, past_events])
 
     function load_organisation() {
-        set_loading(true);
+
 
         // Load organisation
         set_org(organisation_id);
@@ -60,8 +69,10 @@ export default function OrganisationPage() {
 
         console.log("Events: ", events)
         console.log("Closest Event: ", events[0])
+    }
 
-        set_loading(false);
+    async function check_membership() {
+        set_member(await check_user_organisation_membership(organisation_id));
     }
 
     /**
@@ -101,52 +112,51 @@ export default function OrganisationPage() {
      */
     async function load_organisation_events(organisation_id) {
         try {
-            const result = await get_organisation_events(organisation_id);
-            const org_events = result?.data.Events;
+            const future_result = await get_organisation_events_future(organisation_id);
+            const past_result = await get_organisation_events_past(organisation_id);
 
-            set_events(org_events);
+            const future_org_events = future_result?.data.Events;
+            const past_org_events = past_result?.data.Events;
+
+            set_future_events(future_org_events);
+            set_past_events(past_org_events);
+            set_events(events);
+
         } catch (error) {
             set_error({ page: `${error}. Please Try Again.` })
         }
     }
-   
-    if (loading) {
-        return (
-            <div className="loading-screen">
-                <p>Loading organisation...</p>
-            </div>
-        );
-    }
+
+    if (loading) return <LoadingScreen />;
 
     if (not_found) return <NotFound />
 
     return (
         <div className="organisation-profile">
-            {error?.page ? (
-                <FormFieldError message={error.page} />
-            ) : (
-                <></>
-            )
-            }
+            {RenderError(error, "page")}
             <h1 className="header1">{organisation.name}</h1>
             <div className="basic-details">
                 <label htmlFor="about-us">About Us</label>
                 <p className="description" id="about-us">
                     {organisation.description}
                 </p>
-                <Link to={"register-form"}>
-                    <button type="button">Apply to Organisation</button>
-                </Link>                
+
+                {!is_member && (
+                    <Link to={"register-form"}>
+                        <button type="button">Apply to Organisation</button>
+                    </Link>
+                )}
+
             </div>
 
             <div className="events">
                 <h2 className="header2">Upcoming Events</h2>
-                {events.length === 0 ? (
+                {future_events.length === 0 ? (
                     "There are no upcoming events for this organisation"
                 ) : (
                     <>
                         <div className="upcoming-event-singular">
-                            <EventMoreDetails event={closest_event}/>
+                            <EventMoreDetails event={closest_event} />
                         </div>
 
                         <div className="upcoming-events-list-less-details">
@@ -154,7 +164,7 @@ export default function OrganisationPage() {
                                 {events_to_show.map(event => {
                                     return (
                                         <li className="list-row" key={event.eventID}>
-                                            <EventLessDetails event={event}/>
+                                            <EventLessDetailsWithLink event={event} />
                                         </li>
                                     )
                                 })}
@@ -162,6 +172,22 @@ export default function OrganisationPage() {
                             </ul>
                         </div>
                     </>
+                )
+                }
+                {past_events.length > 0 && (
+                    <div className="past-events-list-less-details">
+                        <h2 className="header2">Past Events</h2>
+                        <ul>
+                            {past_events.map(event => {
+                                return (
+                                    <li className="list-row" key={event.eventID}>
+                                        <EventLessDetails event={event} />
+                                    </li>
+                                )
+                            })}
+
+                        </ul>
+                    </div>
                 )
                 }
 

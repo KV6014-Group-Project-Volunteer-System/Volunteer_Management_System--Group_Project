@@ -1,13 +1,15 @@
-import NavigationBar from "../components/NavigationBar";
+import BottomNavigationBar from "../components/navigation/BottomNavigationBar";
 import { Outlet } from "react-router-dom";
+import TopNavigationBar from "../components/navigation/TopNavigationBar";
 
 export default function RootLayout() {
     return (
         <>
-            <div className="pb-32">
-                <Outlet/>
+            <TopNavigationBar />
+            <div className="pt-20 pb-32">
+                <Outlet />
             </div>
-            <NavigationBar />
+            <BottomNavigationBar />
         </>
     )
 }

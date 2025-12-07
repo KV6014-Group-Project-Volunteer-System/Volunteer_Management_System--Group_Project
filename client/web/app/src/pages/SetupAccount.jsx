@@ -5,18 +5,22 @@ import { useNavigate, Link } from "react-router-dom";
 import Banner from "../components/general/Banner";
 
 import DetailsForm from "../components/account-details/DetailsForm";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function SetupAccount() {
     const navigate = useNavigate();
     const [user, set_user] = useState(null);
     const [error, set_error] = useState(null);
     const [successful_form, set_successful_form] = useState(false);
+    const [loading, set_loading] = useState(true);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
+                set_loading(true);
                 set_user(user);
+                set_loading(false);
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -25,6 +29,8 @@ export default function SetupAccount() {
 
         return () => unsubscribe();
     }, [navigate, auth]);
+
+    if (loading) return <LoadingScreen />;
 
     return (
         <div className="divide-y divide-gray-200">

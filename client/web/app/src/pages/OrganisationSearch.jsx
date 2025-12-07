@@ -8,6 +8,7 @@ import { auth } from "../config/firebase_config";
 import { DynamicFilter } from "../components/DynamicFilter";
 import { apply_filters, generate_filter_criteria } from "../utils/filtering";
 import RenderError from "../errors/RenderError";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function OrganisationSearch() {
     const navigate = useNavigate();
@@ -61,13 +62,7 @@ export default function OrganisationSearch() {
 
     const filtered_organisations = apply_filters(organisations, filter_criteria, ["type"]);
 
-    if (loading) {
-        return (
-            <div className="loading-screen">
-                <p>Loading...</p>
-            </div>
-        );
-    }
+    if (loading) return <LoadingScreen />;
 
     return (
         <>

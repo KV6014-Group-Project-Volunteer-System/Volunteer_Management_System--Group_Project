@@ -12,7 +12,8 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryUserDetails*](#qryuserdetails)
   - [*qryOrganisations*](#qryorganisations)
   - [*qryOrganisationDetails*](#qryorganisationdetails)
-  - [*qryOrganisationEvents*](#qryorganisationevents)
+  - [*qryOrganisationEventsFuture*](#qryorganisationeventsfuture)
+  - [*qryOrganisationEventsPast*](#qryorganisationeventspast)
   - [*qryUserOrganisation*](#qryuserorganisation)
   - [*qryUserOrganisationMembership*](#qryuserorganisationmembership)
   - [*qryUserOrganisationEvents*](#qryuserorganisationevents)
@@ -488,49 +489,49 @@ executeQuery(ref).then((response) => {
 });
 ```
 
-## qryOrganisationEvents
-You can execute the `qryOrganisationEvents` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+## qryOrganisationEventsFuture
+You can execute the `qryOrganisationEventsFuture` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
 ```typescript
-qryOrganisationEvents(vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+qryOrganisationEventsFuture(vars: QryOrganisationEventsFutureVariables): QueryPromise<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
 
-interface QryOrganisationEventsRef {
+interface QryOrganisationEventsFutureRef {
   ...
   /* Allow users to create refs without passing in DataConnect */
-  (vars?: QryOrganisationEventsVariables): QueryRef<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+  (vars: QryOrganisationEventsFutureVariables): QueryRef<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
 }
-export const qryOrganisationEventsRef: QryOrganisationEventsRef;
+export const qryOrganisationEventsFutureRef: QryOrganisationEventsFutureRef;
 ```
 You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
 ```typescript
-qryOrganisationEvents(dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryPromise<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+qryOrganisationEventsFuture(dc: DataConnect, vars: QryOrganisationEventsFutureVariables): QueryPromise<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
 
-interface QryOrganisationEventsRef {
+interface QryOrganisationEventsFutureRef {
   ...
-  (dc: DataConnect, vars?: QryOrganisationEventsVariables): QueryRef<QryOrganisationEventsData, QryOrganisationEventsVariables>;
+  (dc: DataConnect, vars: QryOrganisationEventsFutureVariables): QueryRef<QryOrganisationEventsFutureData, QryOrganisationEventsFutureVariables>;
 }
-export const qryOrganisationEventsRef: QryOrganisationEventsRef;
+export const qryOrganisationEventsFutureRef: QryOrganisationEventsFutureRef;
 ```
 
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryOrganisationEventsRef:
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryOrganisationEventsFutureRef:
 ```typescript
-const name = qryOrganisationEventsRef.operationName;
+const name = qryOrganisationEventsFutureRef.operationName;
 console.log(name);
 ```
 
 ### Variables
-The `qryOrganisationEvents` query has an optional argument of type `QryOrganisationEventsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+The `qryOrganisationEventsFuture` query requires an argument of type `QryOrganisationEventsFutureVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
 
 ```typescript
-export interface QryOrganisationEventsVariables {
-  organisationID?: UUIDString | null;
+export interface QryOrganisationEventsFutureVariables {
+  organisationID: UUIDString;
 }
 ```
 ### Return Type
-Recall that executing the `qryOrganisationEvents` query returns a `QueryPromise` that resolves to an object with a `data` property.
+Recall that executing the `qryOrganisationEventsFuture` query returns a `QueryPromise` that resolves to an object with a `data` property.
 
-The `data` property is an object of type `QryOrganisationEventsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+The `data` property is an object of type `QryOrganisationEventsFutureData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
-export interface QryOrganisationEventsData {
+export interface QryOrganisationEventsFutureData {
   Events: ({
     eventID: UUIDString;
     title: string;
@@ -542,59 +543,172 @@ export interface QryOrganisationEventsData {
   } & tblEvent_Key)[];
 }
 ```
-### Using `qryOrganisationEvents`'s action shortcut function
+### Using `qryOrganisationEventsFuture`'s action shortcut function
 
 ```typescript
 import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, qryOrganisationEvents, QryOrganisationEventsVariables } from '@dataconnect/generated';
+import { connectorConfig, qryOrganisationEventsFuture, QryOrganisationEventsFutureVariables } from '@dataconnect/generated';
 
-// The `qryOrganisationEvents` query has an optional argument of type `QryOrganisationEventsVariables`:
-const qryOrganisationEventsVars: QryOrganisationEventsVariables = {
-  organisationID: ..., // optional
+// The `qryOrganisationEventsFuture` query requires an argument of type `QryOrganisationEventsFutureVariables`:
+const qryOrganisationEventsFutureVars: QryOrganisationEventsFutureVariables = {
+  organisationID: ..., 
 };
 
-// Call the `qryOrganisationEvents()` function to execute the query.
+// Call the `qryOrganisationEventsFuture()` function to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await qryOrganisationEvents(qryOrganisationEventsVars);
+const { data } = await qryOrganisationEventsFuture(qryOrganisationEventsFutureVars);
 // Variables can be defined inline as well.
-const { data } = await qryOrganisationEvents({ organisationID: ..., });
-// Since all variables are optional for this query, you can omit the `QryOrganisationEventsVariables` argument.
-const { data } = await qryOrganisationEvents();
+const { data } = await qryOrganisationEventsFuture({ organisationID: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
-const { data } = await qryOrganisationEvents(dataConnect, qryOrganisationEventsVars);
+const { data } = await qryOrganisationEventsFuture(dataConnect, qryOrganisationEventsFutureVars);
 
 console.log(data.Events);
 
 // Or, you can use the `Promise` API.
-qryOrganisationEvents(qryOrganisationEventsVars).then((response) => {
+qryOrganisationEventsFuture(qryOrganisationEventsFutureVars).then((response) => {
   const data = response.data;
   console.log(data.Events);
 });
 ```
 
-### Using `qryOrganisationEvents`'s `QueryRef` function
+### Using `qryOrganisationEventsFuture`'s `QueryRef` function
 
 ```typescript
 import { getDataConnect, executeQuery } from 'firebase/data-connect';
-import { connectorConfig, qryOrganisationEventsRef, QryOrganisationEventsVariables } from '@dataconnect/generated';
+import { connectorConfig, qryOrganisationEventsFutureRef, QryOrganisationEventsFutureVariables } from '@dataconnect/generated';
 
-// The `qryOrganisationEvents` query has an optional argument of type `QryOrganisationEventsVariables`:
-const qryOrganisationEventsVars: QryOrganisationEventsVariables = {
-  organisationID: ..., // optional
+// The `qryOrganisationEventsFuture` query requires an argument of type `QryOrganisationEventsFutureVariables`:
+const qryOrganisationEventsFutureVars: QryOrganisationEventsFutureVariables = {
+  organisationID: ..., 
 };
 
-// Call the `qryOrganisationEventsRef()` function to get a reference to the query.
-const ref = qryOrganisationEventsRef(qryOrganisationEventsVars);
+// Call the `qryOrganisationEventsFutureRef()` function to get a reference to the query.
+const ref = qryOrganisationEventsFutureRef(qryOrganisationEventsFutureVars);
 // Variables can be defined inline as well.
-const ref = qryOrganisationEventsRef({ organisationID: ..., });
-// Since all variables are optional for this query, you can omit the `QryOrganisationEventsVariables` argument.
-const ref = qryOrganisationEventsRef();
+const ref = qryOrganisationEventsFutureRef({ organisationID: ..., });
 
 // You can also pass in a `DataConnect` instance to the `QueryRef` function.
 const dataConnect = getDataConnect(connectorConfig);
-const ref = qryOrganisationEventsRef(dataConnect, qryOrganisationEventsVars);
+const ref = qryOrganisationEventsFutureRef(dataConnect, qryOrganisationEventsFutureVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.Events);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.Events);
+});
+```
+
+## qryOrganisationEventsPast
+You can execute the `qryOrganisationEventsPast` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryOrganisationEventsPast(vars: QryOrganisationEventsPastVariables): QueryPromise<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+
+interface QryOrganisationEventsPastRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryOrganisationEventsPastVariables): QueryRef<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+}
+export const qryOrganisationEventsPastRef: QryOrganisationEventsPastRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryOrganisationEventsPast(dc: DataConnect, vars: QryOrganisationEventsPastVariables): QueryPromise<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+
+interface QryOrganisationEventsPastRef {
+  ...
+  (dc: DataConnect, vars: QryOrganisationEventsPastVariables): QueryRef<QryOrganisationEventsPastData, QryOrganisationEventsPastVariables>;
+}
+export const qryOrganisationEventsPastRef: QryOrganisationEventsPastRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryOrganisationEventsPastRef:
+```typescript
+const name = qryOrganisationEventsPastRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryOrganisationEventsPast` query requires an argument of type `QryOrganisationEventsPastVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface QryOrganisationEventsPastVariables {
+  organisationID: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `qryOrganisationEventsPast` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryOrganisationEventsPastData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryOrganisationEventsPastData {
+  Events: ({
+    eventID: UUIDString;
+    title: string;
+    type: string;
+    startTime: TimestampString;
+    endTime: TimestampString;
+    description: string;
+    locationAddress: string;
+  } & tblEvent_Key)[];
+}
+```
+### Using `qryOrganisationEventsPast`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryOrganisationEventsPast, QryOrganisationEventsPastVariables } from '@dataconnect/generated';
+
+// The `qryOrganisationEventsPast` query requires an argument of type `QryOrganisationEventsPastVariables`:
+const qryOrganisationEventsPastVars: QryOrganisationEventsPastVariables = {
+  organisationID: ..., 
+};
+
+// Call the `qryOrganisationEventsPast()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryOrganisationEventsPast(qryOrganisationEventsPastVars);
+// Variables can be defined inline as well.
+const { data } = await qryOrganisationEventsPast({ organisationID: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryOrganisationEventsPast(dataConnect, qryOrganisationEventsPastVars);
+
+console.log(data.Events);
+
+// Or, you can use the `Promise` API.
+qryOrganisationEventsPast(qryOrganisationEventsPastVars).then((response) => {
+  const data = response.data;
+  console.log(data.Events);
+});
+```
+
+### Using `qryOrganisationEventsPast`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryOrganisationEventsPastRef, QryOrganisationEventsPastVariables } from '@dataconnect/generated';
+
+// The `qryOrganisationEventsPast` query requires an argument of type `QryOrganisationEventsPastVariables`:
+const qryOrganisationEventsPastVars: QryOrganisationEventsPastVariables = {
+  organisationID: ..., 
+};
+
+// Call the `qryOrganisationEventsPastRef()` function to get a reference to the query.
+const ref = qryOrganisationEventsPastRef(qryOrganisationEventsPastVars);
+// Variables can be defined inline as well.
+const ref = qryOrganisationEventsPastRef({ organisationID: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryOrganisationEventsPastRef(dataConnect, qryOrganisationEventsPastVars);
 
 // Call `executeQuery()` on the reference to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.

@@ -32,6 +32,7 @@ export class BackendRequest {
      */
     async send() {
         try {
+            console.log(`${this.backend_URI}/${this.url_path}`)
             const response = await fetch(`${this.backend_URI}/${this.url_path}`, {
                 method: "POST",
                 headers: this.headers,

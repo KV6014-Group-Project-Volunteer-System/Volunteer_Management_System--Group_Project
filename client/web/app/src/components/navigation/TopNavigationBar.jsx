@@ -1,19 +1,53 @@
-import { Link } from "react-router-dom"
+import { ArrowLeftIcon } from "@heroicons/react/20/solid";
+import { ChatBubbleLeftIcon, FunnelIcon } from "@heroicons/react/24/outline";
+import { Link, useNavigate } from "react-router-dom"
 
-export default function TopNavigationBar() {
+function UiSelector(name) {
+    const navigate = useNavigate();
+
+    switch (name) {
+        case "messages":
+            return (
+                <Link to="/Messages" className="col-span-1">
+                    <ChatBubbleLeftIcon className="h-6 w-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />
+                </Link>
+            );
+        case "back":
+            return (
+                <Link to={'..'} onClick={(e) => {
+                    e.preventDefault();
+                    navigate(-1);
+                }}
+                    className="col-span-1">
+                    <ArrowLeftIcon className="h-6 w-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />
+                </Link>
+            );
+        case "filter":
+            return (
+                <FunnelIcon className="col-span-1 h-6 w-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />
+            );
+        default:
+            return null;
+    }
+}
+
+export default function TopNavigationBar({ nav }) {
+    if (!nav.showTop) return null;
+
+
     return (
-        <nav className="fixed top-0 left-0 w-full bg-black text-white z-50 shadow-md">
-            <div className="relative flex items-center justify-center p-4">
 
-                <h1 className="text-xl font-bold tracking-wide">
-                    App Name
+        <nav className="fixed top-0 left-0 w-full bg-white text-black z-50 shadow-md">
+            <div className="relative grid grid-cols-6 items-center justify-center p-4">
+                {UiSelector(nav.leftButton)}
+
+                <h1 className="col-span-4 text-center text-xl font-bold tracking-wide">
+                    {!nav.title ? "App Name" : nav.title}
                 </h1>
 
-                <Link to="/Messages" className="absolute right-4 top-1/2 -translate-y-1/2">
-                    <button type="button" className="rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-500 active:bg-green-700 transition-colors">
-                        Messages
-                    </button>
-                </Link>
+                <div className="justify-self-end">
+                    {UiSelector(nav.rightButton)}
+                </div>
 
             </div>
         </nav>

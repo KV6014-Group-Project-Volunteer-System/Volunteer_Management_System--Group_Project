@@ -9,6 +9,7 @@ import { DynamicFilter } from "../components/DynamicFilter";
 import { apply_filters, generate_filter_criteria } from "../utils/filtering";
 import RenderError from "../errors/RenderError";
 import LoadingScreen from "../components/LoadingScreen";
+import { useNavigation } from "../contexts/NavigationContext";
 
 export default function OrganisationSearch() {
     const navigate = useNavigate();
@@ -18,6 +19,18 @@ export default function OrganisationSearch() {
 
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
+
+    const { setNav } = useNavigation();
+
+    useEffect(() => {
+        setNav({
+            showTop: true,
+            showBottom: true,
+            title: "Organization Search", // Use Null to display org name / logo
+            leftButton: "back",
+            rightButton: null,
+        });
+    }, [setNav]);
 
     //TODO: decompose this UI into multiple components
     // Get the Current User. If they are not signed in, navigate them to the login page.

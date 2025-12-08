@@ -8,6 +8,7 @@ import RenderError from "../errors/RenderError";
 import { DynamicFilter } from "../components/DynamicFilter";
 import { apply_filters, generate_date_filter_criteria, generate_filter_criteria, get_date_bucket } from "../utils/filtering";
 import LoadingScreen from "../components/LoadingScreen";
+import { useNavigation } from "../contexts/NavigationContext";
 
 //TODO: Implement this page
 export default function Featured() {
@@ -19,6 +20,19 @@ export default function Featured() {
     const [events, set_events] = useState([]);
     const [organisation_filter_criteria, set_organisation_filter_criteria] = useState([]);
     const [date_filter_criteria, set_date_filter_criteria] = useState([]);
+
+    const { setNav } = useNavigation();
+
+    useEffect(() => {
+        setNav({
+            showTop: true,
+            showBottom: true,
+            title: null, // Use Null to display org name / logo
+            leftButton: "filter",
+            rightButton: "messages",
+        });
+    }, [setNav]);
+
 
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
@@ -94,7 +108,7 @@ export default function Featured() {
         if (date_criteria.length > 0) {
             set_date_filter_criteria(generate_date_filter_criteria(events));
         }
-        
+
     }, [events]);
 
     let filtered_events = apply_filters(events, organisation_filter_criteria, "organisationName");

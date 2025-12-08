@@ -3,11 +3,24 @@ import { Logout } from "../components/authentication/Logout";
 import { useEffect, useState } from "react";
 import { auth } from "../config/firebase_config";
 import { onAuthStateChanged } from "firebase/auth";
+import { useNavigation } from "../contexts/NavigationContext";
+
 
 export default function Menu() {
     const navigate = useNavigate();
     const [error, set_error] = useState(null);
     const [user, set_user] = useState(null);
+    const { setNav } = useNavigation();
+
+    useEffect(() => {
+        setNav({
+        showTop: true,
+        showBottom: true,
+        title: "Menu", // Use Null to display org name / logo
+        leftButton: "back",
+        rightButton: null,
+    });
+    }, [setNav]);
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {

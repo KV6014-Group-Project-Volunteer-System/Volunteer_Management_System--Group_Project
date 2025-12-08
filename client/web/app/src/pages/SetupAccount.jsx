@@ -3,11 +3,24 @@ import { auth } from '../config/firebase_config';
 import { onAuthStateChanged } from "firebase/auth";
 import { useNavigate, Link } from "react-router-dom";
 import Banner from "../components/general/Banner";
+import { useNavigation } from "../contexts/NavigationContext";
 
 import DetailsForm from "../components/account-details/DetailsForm";
 import LoadingScreen from "../components/LoadingScreen";
 
 export default function SetupAccount() {
+    const { setNav } = useNavigation();
+
+    useEffect(() => {
+        setNav({
+        showTop: true,
+        showBottom: false,
+        title: "Setup Account", // Use Null to display org name / logo
+        leftButton: null,
+        rightButton: null,
+    });
+    }, [setNav]);
+
     const navigate = useNavigate();
     const [user, set_user] = useState(null);
     const [error, set_error] = useState(null);
@@ -54,7 +67,7 @@ export default function SetupAccount() {
                         <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                             Go to Home
                         </button>
-                    </ Link>
+                    </Link>
                 </div>
             )}
         </div>

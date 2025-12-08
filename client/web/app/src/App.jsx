@@ -9,29 +9,32 @@ import OrganisationRegister from "./pages/OrganisationRegister";
 import Menu from "./pages/Menu";
 import RootLayout from "./layout/RootLayout";
 import Featured from "./pages/Featured";
+import { NavigationProvider } from "./contexts/NavigationContext";
 
 export default function App() {
     return (
-        <Router>
-            <Routes>
+        <NavigationProvider>
+            <Router>
+                <Routes>
 
-                {/* No layout for authentication or the NotFound page */}
-                <Route path="/" element={<AuthenticationPage />} />
-                <Route path="*" element={<NotFound />} />
+                    {/* No layout for authentication or the NotFound page */}
+                    <Route path="/" element={<AuthenticationPage />} />
+                    <Route path="*" element={<NotFound />} />
 
-                {/* All other pages use RootLayout */}
-                <Route element={<RootLayout />}>
-                    <Route path="/my-account" element={<AccountDetails />} />
-                    <Route path="/setup-account" element={<SetupAccount />} />
-                    <Route path="/search/organisation" element={<OrganisationSearch />} />
-                    <Route path="/search/organisation/:organisation_id" element={<OrganisationPage />} />
-                    <Route path="/search/organisation/:organisation_id/register-form" element={<OrganisationRegister />} />
-                    <Route path="/event/:event_id" element={<OrganisationPage />} />
-                    <Route path="/menu" element={<Menu />} />
-                    <Route path="/featured" element={<Featured />} />               
-                </Route>
+                    {/* All other pages use RootLayout */}
+                    <Route element={<RootLayout />}>
+                        <Route path="/my-account" element={<AccountDetails />} />
+                        <Route path="/setup-account" element={<SetupAccount />} />
+                        <Route path="/search/organisation" element={<OrganisationSearch />} />
+                        <Route path="/search/organisation/:organisation_id" element={<OrganisationPage />} />
+                        <Route path="/search/organisation/:organisation_id/register-form" element={<OrganisationRegister />} />
+                        <Route path="/event/:event_id" element={<OrganisationPage />} />
+                        <Route path="/menu" element={<Menu />} />
+                        <Route path="/featured" element={<Featured />} />               
+                    </Route>
 
-            </Routes>
-        </Router>
+                </Routes>
+            </Router>
+        </NavigationProvider>
     );
 }

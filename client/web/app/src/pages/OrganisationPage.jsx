@@ -9,6 +9,7 @@ import EventLessDetailsWithLink from "../components/events/EventLessDetailsWithL
 import EventLessDetails from "../components/events/EventLessDetails";
 import LoadingScreen from "../components/LoadingScreen";
 import RenderError from "../errors/RenderError";
+import { useNavigation } from "../contexts/NavigationContext";
 
 export default function OrganisationPage() {
     const navigate = useNavigate();
@@ -26,6 +27,18 @@ export default function OrganisationPage() {
     const [future_events, set_future_events] = useState([]);
     const [past_events, set_past_events] = useState([]);
     const [closest_event, set_closest_event] = useState({});
+
+    const { setNav } = useNavigation();
+
+    useEffect(() => {
+        setNav({
+            showTop: true,
+            showBottom: true,
+            title: null, // Use Null to display org name / logo
+            leftButton: "back",
+            rightButton: null,
+        });
+    }, [setNav]);
 
 
     // Get the Current User. If they are not signed in, navigate them to the login page.

@@ -9,6 +9,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import NotFound from "./NotFound";
 import RenderError from "../errors/RenderError";
 import LoadingScreen from "../components/LoadingScreen";
+import { useNavigation } from "../contexts/NavigationContext";
 
 export default function OrganisationRegister() {
     const navigate = useNavigate();
@@ -29,12 +30,24 @@ export default function OrganisationRegister() {
     const [successful_form_user_details, set_successful_form_user_details] = useState(false);
     const [successful_form, set_successful_form] = useState(false);
 
+    const { setNav } = useNavigation();
+
+    useEffect(() => {
+        setNav({
+            showTop: true,
+            showBottom: true,
+            title: "Organization Register", // Use Null to display org name / logo
+            leftButton: "back",
+            rightButton: null,
+        });
+    }, [setNav]);
+
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 set_loading(true);
-                set_user(user);                
+                set_user(user);
                 check_membership();
                 load_user_profile();
                 load_organisation_name();
@@ -181,11 +194,11 @@ export default function OrganisationRegister() {
     }
 
     return (
-        <>  
-            {error?.page ? 
-            "Error."
-            : 
-            <h1>{organisation_name}: Volunteer Application Form</h1>}
+        <>
+            {error?.page ?
+                "Error."
+                :
+                <h1>{organisation_name}: Volunteer Application Form</h1>}
             <p>Please ensure your details your details are up to date first before continuing.</p>
             <div className="divide-y divide-gray-200">
                 <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">
@@ -251,7 +264,7 @@ export default function OrganisationRegister() {
                 </div>
                 {!successful_form && (
                     <button>Submit Registration Form</button>
-                )}                
+                )}
             </form>
             {RenderError(error, "form_application")}
             {successful_form && (

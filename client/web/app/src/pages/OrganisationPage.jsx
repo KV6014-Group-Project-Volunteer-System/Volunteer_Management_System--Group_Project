@@ -85,7 +85,8 @@ export default function OrganisationPage() {
     }
 
     async function check_membership() {
-        set_member(await check_user_organisation_membership(organisation_id));
+        const member = await check_user_organisation_membership(organisation_id)
+        set_member(member);
     }
 
     /**

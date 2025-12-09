@@ -1,5 +1,5 @@
 query qryUsers @auth(level: NO_ACCESS) {
-  tblUsers(orderBy: [{email: ASC}]){
+  tblUsers(orderBy: [{dateCreated: ASC}]){
     userID
     email
     firstname

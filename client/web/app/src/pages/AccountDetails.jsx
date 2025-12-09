@@ -56,7 +56,7 @@ export default function AccountDetails() {
     return (
         <div className="divide-y divide-gray-200">
             <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">
-                <DetailsForm error={error} set_error={set_error} user={user} initial_values={{ firstname, surname, date_of_birth, postcode, city_residence, phone_number, qualifications, weekly_hour_preferences }} set_successful_form={set_successful_form} />
+                <DetailsForm error={error} set_error={set_error} user={user} initial_values={user_details} set_successful_form={set_successful_form} />
             </div>
             {successful_form && (
                 <div>

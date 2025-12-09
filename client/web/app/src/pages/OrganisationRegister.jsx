@@ -63,7 +63,8 @@ export default function OrganisationRegister() {
 
 
     async function check_membership() {
-        set_member(await check_user_organisation_membership(organisation_id));
+        const member = await check_user_organisation_membership(organisation_id)
+        set_member(member);
     }
 
     async function load_user_profile() {

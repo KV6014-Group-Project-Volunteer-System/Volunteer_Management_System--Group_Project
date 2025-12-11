@@ -111,9 +111,6 @@ export default function OrganisationSearch() {
                     ))}
                 </ul>
                 <br />
-                {/* <div className="Filter">
-                    <h2 className="header2">Filter</h2>
-                    <h3 className="header3">Organisation Type</h3> */}
                     <h2 className="pb-2">Filters</h2>
                     <fieldset>
                         <legend className="text-base font-semibold text-gray-900">Organisation Type</legend>

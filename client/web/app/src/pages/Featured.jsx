@@ -9,6 +9,8 @@ import { DynamicFilter } from "../components/DynamicFilter";
 import { apply_filters, generate_date_filter_criteria, generate_filter_criteria, get_date_bucket } from "../utils/filtering";
 import LoadingScreen from "../components/LoadingScreen";
 import { useNavigation } from "../contexts/NavigationContext";
+import Banner from "../components/general/Banner";
+import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 
 //TODO: Implement this page
 export default function Featured() {
@@ -118,15 +120,17 @@ export default function Featured() {
     if (loading) return <LoadingScreen />;
 
     return (
-        <div>
+        <div className="flex flex-col p-4 space-y-4">
             {RenderError(error, "page")}
             <Link to={"/search/organisation"}>
-                <button type="button">Search for Organisations</button>
+                <button className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                        <MagnifyingGlassIcon className="h-5 w-5 mr-2" /> Search for Organisations
+                </button>
             </Link>
 
             <div className="events">
                 {events.length === 0 ? (
-                    "There are no upcoming events for any organisations you are a part of."
+                    <Banner type="info">There are no upcoming events for any organisations you are a part of.</Banner>
                 ) : (
                     <>
                         <div className="events-list">

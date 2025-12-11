@@ -10,6 +10,7 @@ import { apply_filters, generate_filter_criteria } from "../utils/filtering";
 import RenderError from "../errors/RenderError";
 import LoadingScreen from "../components/LoadingScreen";
 import { useNavigation } from "../contexts/NavigationContext";
+import Banner from "../components/general/Banner";
 
 export default function OrganisationSearch() {
     const navigate = useNavigate();
@@ -79,46 +80,48 @@ export default function OrganisationSearch() {
 
     return (
         <>
-            <h1 className="header1">Organisation Search</h1>
             {RenderError(error, "page")}
             <>
-                <div className="table">
-                    {organisations.length === 0 && "No Organisations are listed or match your criteria"}
-                    <table className="table table-organisation-search">
-                        <thead className="table-header">
-                            <tr className="table-row header">
-                                <th>Name</th>
-                                <th>Type</th>
-                            </tr>
-                        </thead>
-                        <tbody className="table-body">
-                            {filtered_organisations.map(organisation => {
-                                return (
-                                    <tr className="table-row" key={organisation.organisationID}>
-                                        <td>
-                                            <Link to={`/search/organisation/${organisation.organisationID}`}>
-                                                {organisation.name}
-                                            </Link>
-                                        </td>
-                                        <td>{organisation.type}</td>
-                                    </tr>
-                                )
-                            })}
-                        </tbody>
-                    </table>
-                </div>
+                {organisations.length === 0 && <Banner type="warning"> No Organisations are listed or match your criteria</Banner>}
+                <ul role="list">
+                    {filtered_organisations.map(organisation => (
+                        <li key={organisation.organisationID} className="flex items-center justify-between gap-x-6 py-5 border-b border-gray-300">
+                            <div className="min-w-0">
+                                <div className="flex items-start gap-x-3">
+                                    <p className="text-sm/6 font-semibold text-gray-900">{organisation.name}</p>
+                                </div>
+                                <div className="mt-1 flex items-center gap-x-2 text-xs/5 text-gray-500">
+                                    <p className="whitespace-nowrap">
+                                        {organisation.type}
+                                    </p>
+                                    <svg viewBox="0 0 2 2" className="size-0.5 fill-current">
+                                        <circle r={1} cx={1} cy={1} />
+                                    </svg>
+                                    <p className="truncate">Created on {new Date(organisation.dateCreated).toLocaleDateString()}</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-none items-center gap-x-4">
+                                <Link to={`/search/organisation/${organisation.organisationID}`}
+                                    className="text-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-xs inset-ring inset-ring-gray-300 hover:bg-gray-50"
+                                >
+                                    View <br className="block sm:hidden"/> Organisation
+                                </Link>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
                 <br />
-                <div className="Filter">
+                {/* <div className="Filter">
                     <h2 className="header2">Filter</h2>
-                    <h3 className="header3">Organisation Type</h3>
-                    <ul>
-                        {filter_criteria.length === 0 && "There are no organisations listed."}
-                        <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
-                    </ul>
-                </div></>
-
-
-
-        </>
-    )
+                    <h3 className="header3">Organisation Type</h3> */}
+                    <h2 className="pb-2">Filters</h2>
+                    <fieldset>
+                        <legend className="text-base font-semibold text-gray-900">Organisation Type</legend>
+                        <div className="mt-4 divide-y divide-gray-200 border-t border-b border-gray-200">
+                            <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
+                        </div>
+                    </fieldset>
+                </>
+            </>
+            )
 }

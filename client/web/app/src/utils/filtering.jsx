@@ -12,7 +12,7 @@
  * @returns {Array} A new array containing only the items that match at least one active criterion.
  *   If no criteria are active, however, all items are returned.
  */
-export function apply_filters(items, criteria, key) {
+export function apply_filters(items, criteria = [], key) {
     // Get which current filters are active
     const active = criteria
         .filter(f => f.completed)

@@ -14,7 +14,7 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryDeleteEvents, qryDeleteUserOrganisations, qryAddOrganisation, addOrganisationEvent, mtrAddUserOrganisation, mtrAddUserToEvent, qryUsers } from '@dataconnect/generated';
+import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryDeleteEvents, qryDeleteUserOrganisations, mtrDeleteUserOrganisation, qryAddOrganisation, addOrganisationEvent, mtrAddUserOrganisation, mtrAddUserToEvent } from '@dataconnect/generated';
 
 
 // Operation qryAddUser:  For variables, look at type QryAddUserVars in ../index.d.ts
@@ -32,6 +32,9 @@ const { data } = await QryDeleteEvents(dataConnect);
 // Operation qryDeleteUserOrganisations: 
 const { data } = await QryDeleteUserOrganisations(dataConnect);
 
+// Operation mtrDeleteUserOrganisation:  For variables, look at type MtrDeleteUserOrganisationVars in ../index.d.ts
+const { data } = await MtrDeleteUserOrganisation(dataConnect, mtrDeleteUserOrganisationVars);
+
 // Operation qryAddOrganisation:  For variables, look at type QryAddOrganisationVars in ../index.d.ts
 const { data } = await QryAddOrganisation(dataConnect, qryAddOrganisationVars);
 
@@ -43,9 +46,6 @@ const { data } = await MtrAddUserOrganisation(dataConnect, mtrAddUserOrganisatio
 
 // Operation mtrAddUserToEvent:  For variables, look at type MtrAddUserToEventVars in ../index.d.ts
 const { data } = await MtrAddUserToEvent(dataConnect, mtrAddUserToEventVars);
-
-// Operation qryUsers: 
-const { data } = await QryUsers(dataConnect);
 
 
 ```

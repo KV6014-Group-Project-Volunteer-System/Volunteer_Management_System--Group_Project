@@ -45,6 +45,14 @@ export interface MtrAddUserToEventVariables {
   hoursWorked?: number | null;
 }
 
+export interface MtrDeleteUserOrganisationData {
+  Organisation_delete?: tblOrganisation_Key | null;
+}
+
+export interface MtrDeleteUserOrganisationVariables {
+  organisationID: UUIDString;
+}
+
 export interface QryAddOrganisationData {
   Organisation_insert: tblOrganisation_Key;
 }
@@ -353,6 +361,18 @@ export const qryDeleteUserOrganisationsRef: QryDeleteUserOrganisationsRef;
 
 export function qryDeleteUserOrganisations(): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
 export function qryDeleteUserOrganisations(dc: DataConnect): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
+
+interface MtrDeleteUserOrganisationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+  operationName: string;
+}
+export const mtrDeleteUserOrganisationRef: MtrDeleteUserOrganisationRef;
+
+export function mtrDeleteUserOrganisation(vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+export function mtrDeleteUserOrganisation(dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
 
 interface QryAddOrganisationRef {
   /* Allow users to create refs without passing in DataConnect */

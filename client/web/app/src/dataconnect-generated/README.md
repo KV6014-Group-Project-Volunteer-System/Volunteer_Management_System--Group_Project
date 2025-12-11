@@ -25,6 +25,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryDeleteAllUsers*](#qrydeleteallusers)
   - [*qryDeleteEvents*](#qrydeleteevents)
   - [*qryDeleteUserOrganisations*](#qrydeleteuserorganisations)
+  - [*mtrDeleteUserOrganisation*](#mtrdeleteuserorganisation)
   - [*qryAddOrganisation*](#qryaddorganisation)
   - [*AddOrganisationEvent*](#addorganisationevent)
   - [*mtrAddUserOrganisation*](#mtradduserorganisation)
@@ -1819,6 +1820,115 @@ console.log(data.UserOrganisation_deleteMany);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.UserOrganisation_deleteMany);
+});
+```
+
+## mtrDeleteUserOrganisation
+You can execute the `mtrDeleteUserOrganisation` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+mtrDeleteUserOrganisation(vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+
+interface MtrDeleteUserOrganisationRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+}
+export const mtrDeleteUserOrganisationRef: MtrDeleteUserOrganisationRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+mtrDeleteUserOrganisation(dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+
+interface MtrDeleteUserOrganisationRef {
+  ...
+  (dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+}
+export const mtrDeleteUserOrganisationRef: MtrDeleteUserOrganisationRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the mtrDeleteUserOrganisationRef:
+```typescript
+const name = mtrDeleteUserOrganisationRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `mtrDeleteUserOrganisation` mutation requires an argument of type `MtrDeleteUserOrganisationVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MtrDeleteUserOrganisationVariables {
+  organisationID: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `mtrDeleteUserOrganisation` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MtrDeleteUserOrganisationData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MtrDeleteUserOrganisationData {
+  Organisation_delete?: tblOrganisation_Key | null;
+}
+```
+### Using `mtrDeleteUserOrganisation`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, mtrDeleteUserOrganisation, MtrDeleteUserOrganisationVariables } from '@dataconnect/generated';
+
+// The `mtrDeleteUserOrganisation` mutation requires an argument of type `MtrDeleteUserOrganisationVariables`:
+const mtrDeleteUserOrganisationVars: MtrDeleteUserOrganisationVariables = {
+  organisationID: ..., 
+};
+
+// Call the `mtrDeleteUserOrganisation()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await mtrDeleteUserOrganisation(mtrDeleteUserOrganisationVars);
+// Variables can be defined inline as well.
+const { data } = await mtrDeleteUserOrganisation({ organisationID: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await mtrDeleteUserOrganisation(dataConnect, mtrDeleteUserOrganisationVars);
+
+console.log(data.Organisation_delete);
+
+// Or, you can use the `Promise` API.
+mtrDeleteUserOrganisation(mtrDeleteUserOrganisationVars).then((response) => {
+  const data = response.data;
+  console.log(data.Organisation_delete);
+});
+```
+
+### Using `mtrDeleteUserOrganisation`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, mtrDeleteUserOrganisationRef, MtrDeleteUserOrganisationVariables } from '@dataconnect/generated';
+
+// The `mtrDeleteUserOrganisation` mutation requires an argument of type `MtrDeleteUserOrganisationVariables`:
+const mtrDeleteUserOrganisationVars: MtrDeleteUserOrganisationVariables = {
+  organisationID: ..., 
+};
+
+// Call the `mtrDeleteUserOrganisationRef()` function to get a reference to the mutation.
+const ref = mtrDeleteUserOrganisationRef(mtrDeleteUserOrganisationVars);
+// Variables can be defined inline as well.
+const ref = mtrDeleteUserOrganisationRef({ organisationID: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = mtrDeleteUserOrganisationRef(dataConnect, mtrDeleteUserOrganisationVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.Organisation_delete);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.Organisation_delete);
 });
 ```
 

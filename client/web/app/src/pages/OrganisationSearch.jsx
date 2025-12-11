@@ -73,7 +73,7 @@ export default function OrganisationSearch() {
         set_filter_criteria(generate_filter_criteria(organisations, "type"));
     }, [organisations]);
 
-    const filtered_organisations = apply_filters(organisations, filter_criteria, ["type"]);
+    const filtered_organisations = apply_filters(organisations, filter_criteria, "type");
 
     if (loading) return <LoadingScreen />;
 

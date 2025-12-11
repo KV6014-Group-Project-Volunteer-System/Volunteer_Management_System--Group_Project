@@ -64,6 +64,14 @@ export default function EventPage() {
             const result = await get_users_on_event(event_id);
             const users = result?.data.EventUsers;
 
+            // Filter users into rota and reserve
+            // Flatten the array to get just a user
+            const all_users = users.flatMap(user_on_event => {
+                const user = user_on_event.userID
+                console.log(user)
+                return 
+
+            })
             console.log(users)
            // set_event(event);
         } catch (error) {

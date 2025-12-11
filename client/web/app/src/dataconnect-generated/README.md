@@ -17,6 +17,8 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryUserOrganisation*](#qryuserorganisation)
   - [*qryUserOrganisationMembership*](#qryuserorganisationmembership)
   - [*qryUserOrganisationEvents*](#qryuserorganisationevents)
+  - [*qryEventDetails*](#qryeventdetails)
+  - [*qryUsersOnEvent*](#qryusersonevent)
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
@@ -26,6 +28,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryAddOrganisation*](#qryaddorganisation)
   - [*AddOrganisationEvent*](#addorganisationevent)
   - [*mtrAddUserOrganisation*](#mtradduserorganisation)
+  - [*mtrAddUserToEvent*](#mtraddusertoevent)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `user-connector`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -1054,6 +1057,241 @@ executeQuery(ref).then((response) => {
 });
 ```
 
+## qryEventDetails
+You can execute the `qryEventDetails` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryEventDetails(vars: QryEventDetailsVariables): QueryPromise<QryEventDetailsData, QryEventDetailsVariables>;
+
+interface QryEventDetailsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryEventDetailsVariables): QueryRef<QryEventDetailsData, QryEventDetailsVariables>;
+}
+export const qryEventDetailsRef: QryEventDetailsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryEventDetails(dc: DataConnect, vars: QryEventDetailsVariables): QueryPromise<QryEventDetailsData, QryEventDetailsVariables>;
+
+interface QryEventDetailsRef {
+  ...
+  (dc: DataConnect, vars: QryEventDetailsVariables): QueryRef<QryEventDetailsData, QryEventDetailsVariables>;
+}
+export const qryEventDetailsRef: QryEventDetailsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryEventDetailsRef:
+```typescript
+const name = qryEventDetailsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryEventDetails` query requires an argument of type `QryEventDetailsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface QryEventDetailsVariables {
+  eventID: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `qryEventDetails` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryEventDetailsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryEventDetailsData {
+  Event?: {
+    eventID: UUIDString;
+    title: string;
+    type: string;
+    startTime: TimestampString;
+    endTime: TimestampString;
+    description: string;
+    locationAddress: string;
+    volunteersNeeded: number;
+  } & tblEvent_Key;
+}
+```
+### Using `qryEventDetails`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryEventDetails, QryEventDetailsVariables } from '@dataconnect/generated';
+
+// The `qryEventDetails` query requires an argument of type `QryEventDetailsVariables`:
+const qryEventDetailsVars: QryEventDetailsVariables = {
+  eventID: ..., 
+};
+
+// Call the `qryEventDetails()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryEventDetails(qryEventDetailsVars);
+// Variables can be defined inline as well.
+const { data } = await qryEventDetails({ eventID: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryEventDetails(dataConnect, qryEventDetailsVars);
+
+console.log(data.Event);
+
+// Or, you can use the `Promise` API.
+qryEventDetails(qryEventDetailsVars).then((response) => {
+  const data = response.data;
+  console.log(data.Event);
+});
+```
+
+### Using `qryEventDetails`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryEventDetailsRef, QryEventDetailsVariables } from '@dataconnect/generated';
+
+// The `qryEventDetails` query requires an argument of type `QryEventDetailsVariables`:
+const qryEventDetailsVars: QryEventDetailsVariables = {
+  eventID: ..., 
+};
+
+// Call the `qryEventDetailsRef()` function to get a reference to the query.
+const ref = qryEventDetailsRef(qryEventDetailsVars);
+// Variables can be defined inline as well.
+const ref = qryEventDetailsRef({ eventID: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryEventDetailsRef(dataConnect, qryEventDetailsVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.Event);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.Event);
+});
+```
+
+## qryUsersOnEvent
+You can execute the `qryUsersOnEvent` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryUsersOnEvent(vars: QryUsersOnEventVariables): QueryPromise<QryUsersOnEventData, QryUsersOnEventVariables>;
+
+interface QryUsersOnEventRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryUsersOnEventVariables): QueryRef<QryUsersOnEventData, QryUsersOnEventVariables>;
+}
+export const qryUsersOnEventRef: QryUsersOnEventRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryUsersOnEvent(dc: DataConnect, vars: QryUsersOnEventVariables): QueryPromise<QryUsersOnEventData, QryUsersOnEventVariables>;
+
+interface QryUsersOnEventRef {
+  ...
+  (dc: DataConnect, vars: QryUsersOnEventVariables): QueryRef<QryUsersOnEventData, QryUsersOnEventVariables>;
+}
+export const qryUsersOnEventRef: QryUsersOnEventRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryUsersOnEventRef:
+```typescript
+const name = qryUsersOnEventRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryUsersOnEvent` query requires an argument of type `QryUsersOnEventVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface QryUsersOnEventVariables {
+  eventID: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `qryUsersOnEvent` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryUsersOnEventData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryUsersOnEventData {
+  EventUsers: ({
+    volunteerType: string;
+    hoursWorked?: number | null;
+    userID: {
+      userID: string;
+      firstname?: string | null;
+      surname?: string | null;
+    } & tblUser_Key;
+  })[];
+}
+```
+### Using `qryUsersOnEvent`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryUsersOnEvent, QryUsersOnEventVariables } from '@dataconnect/generated';
+
+// The `qryUsersOnEvent` query requires an argument of type `QryUsersOnEventVariables`:
+const qryUsersOnEventVars: QryUsersOnEventVariables = {
+  eventID: ..., 
+};
+
+// Call the `qryUsersOnEvent()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryUsersOnEvent(qryUsersOnEventVars);
+// Variables can be defined inline as well.
+const { data } = await qryUsersOnEvent({ eventID: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryUsersOnEvent(dataConnect, qryUsersOnEventVars);
+
+console.log(data.EventUsers);
+
+// Or, you can use the `Promise` API.
+qryUsersOnEvent(qryUsersOnEventVars).then((response) => {
+  const data = response.data;
+  console.log(data.EventUsers);
+});
+```
+
+### Using `qryUsersOnEvent`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryUsersOnEventRef, QryUsersOnEventVariables } from '@dataconnect/generated';
+
+// The `qryUsersOnEvent` query requires an argument of type `QryUsersOnEventVariables`:
+const qryUsersOnEventVars: QryUsersOnEventVariables = {
+  eventID: ..., 
+};
+
+// Call the `qryUsersOnEventRef()` function to get a reference to the query.
+const ref = qryUsersOnEventRef(qryUsersOnEventVars);
+// Variables can be defined inline as well.
+const ref = qryUsersOnEventRef({ eventID: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryUsersOnEventRef(dataConnect, qryUsersOnEventVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.EventUsers);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.EventUsers);
+});
+```
+
 # Mutations
 
 There are two ways to execute a Data Connect Mutation using the generated Web SDK:
@@ -1739,7 +1977,8 @@ export interface AddOrganisationEventVariables {
   endTime: TimestampString;
   description: string;
   locationAddress: string;
-  organisationID?: UUIDString | null;
+  volunteersNeeded: number;
+  organisationID: UUIDString;
 }
 ```
 ### Return Type
@@ -1765,14 +2004,15 @@ const addOrganisationEventVars: AddOrganisationEventVariables = {
   endTime: ..., 
   description: ..., 
   locationAddress: ..., 
-  organisationID: ..., // optional
+  volunteersNeeded: ..., 
+  organisationID: ..., 
 };
 
 // Call the `addOrganisationEvent()` function to execute the mutation.
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await addOrganisationEvent(addOrganisationEventVars);
 // Variables can be defined inline as well.
-const { data } = await addOrganisationEvent({ title: ..., type: ..., startTime: ..., endTime: ..., description: ..., locationAddress: ..., organisationID: ..., });
+const { data } = await addOrganisationEvent({ title: ..., type: ..., startTime: ..., endTime: ..., description: ..., locationAddress: ..., volunteersNeeded: ..., organisationID: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -1801,13 +2041,14 @@ const addOrganisationEventVars: AddOrganisationEventVariables = {
   endTime: ..., 
   description: ..., 
   locationAddress: ..., 
-  organisationID: ..., // optional
+  volunteersNeeded: ..., 
+  organisationID: ..., 
 };
 
 // Call the `addOrganisationEventRef()` function to get a reference to the mutation.
 const ref = addOrganisationEventRef(addOrganisationEventVars);
 // Variables can be defined inline as well.
-const ref = addOrganisationEventRef({ title: ..., type: ..., startTime: ..., endTime: ..., description: ..., locationAddress: ..., organisationID: ..., });
+const ref = addOrganisationEventRef({ title: ..., type: ..., startTime: ..., endTime: ..., description: ..., locationAddress: ..., volunteersNeeded: ..., organisationID: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -1860,8 +2101,8 @@ The `mtrAddUserOrganisation` mutation requires an argument of type `MtrAddUserOr
 
 ```typescript
 export interface MtrAddUserOrganisationVariables {
-  organisationID?: UUIDString | null;
-  preferredWeeklyHours?: number | null;
+  organisationID: UUIDString;
+  preferredWeeklyHours: number;
   preferredWeeklyDays: string;
 }
 ```
@@ -1882,8 +2123,8 @@ import { connectorConfig, mtrAddUserOrganisation, MtrAddUserOrganisationVariable
 
 // The `mtrAddUserOrganisation` mutation requires an argument of type `MtrAddUserOrganisationVariables`:
 const mtrAddUserOrganisationVars: MtrAddUserOrganisationVariables = {
-  organisationID: ..., // optional
-  preferredWeeklyHours: ..., // optional
+  organisationID: ..., 
+  preferredWeeklyHours: ..., 
   preferredWeeklyDays: ..., 
 };
 
@@ -1914,8 +2155,8 @@ import { connectorConfig, mtrAddUserOrganisationRef, MtrAddUserOrganisationVaria
 
 // The `mtrAddUserOrganisation` mutation requires an argument of type `MtrAddUserOrganisationVariables`:
 const mtrAddUserOrganisationVars: MtrAddUserOrganisationVariables = {
-  organisationID: ..., // optional
-  preferredWeeklyHours: ..., // optional
+  organisationID: ..., 
+  preferredWeeklyHours: ..., 
   preferredWeeklyDays: ..., 
 };
 
@@ -1938,6 +2179,121 @@ console.log(data.UserOrganisation_insert);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.UserOrganisation_insert);
+});
+```
+
+## mtrAddUserToEvent
+You can execute the `mtrAddUserToEvent` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+mtrAddUserToEvent(vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+
+interface MtrAddUserToEventRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+}
+export const mtrAddUserToEventRef: MtrAddUserToEventRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+mtrAddUserToEvent(dc: DataConnect, vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+
+interface MtrAddUserToEventRef {
+  ...
+  (dc: DataConnect, vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+}
+export const mtrAddUserToEventRef: MtrAddUserToEventRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the mtrAddUserToEventRef:
+```typescript
+const name = mtrAddUserToEventRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `mtrAddUserToEvent` mutation requires an argument of type `MtrAddUserToEventVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MtrAddUserToEventVariables {
+  eventID: UUIDString;
+  volunteerType: string;
+  hoursWorked?: number | null;
+}
+```
+### Return Type
+Recall that executing the `mtrAddUserToEvent` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MtrAddUserToEventData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MtrAddUserToEventData {
+  EventUser_insert: tblEventUser_Key;
+}
+```
+### Using `mtrAddUserToEvent`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, mtrAddUserToEvent, MtrAddUserToEventVariables } from '@dataconnect/generated';
+
+// The `mtrAddUserToEvent` mutation requires an argument of type `MtrAddUserToEventVariables`:
+const mtrAddUserToEventVars: MtrAddUserToEventVariables = {
+  eventID: ..., 
+  volunteerType: ..., 
+  hoursWorked: ..., // optional
+};
+
+// Call the `mtrAddUserToEvent()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await mtrAddUserToEvent(mtrAddUserToEventVars);
+// Variables can be defined inline as well.
+const { data } = await mtrAddUserToEvent({ eventID: ..., volunteerType: ..., hoursWorked: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await mtrAddUserToEvent(dataConnect, mtrAddUserToEventVars);
+
+console.log(data.EventUser_insert);
+
+// Or, you can use the `Promise` API.
+mtrAddUserToEvent(mtrAddUserToEventVars).then((response) => {
+  const data = response.data;
+  console.log(data.EventUser_insert);
+});
+```
+
+### Using `mtrAddUserToEvent`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, mtrAddUserToEventRef, MtrAddUserToEventVariables } from '@dataconnect/generated';
+
+// The `mtrAddUserToEvent` mutation requires an argument of type `MtrAddUserToEventVariables`:
+const mtrAddUserToEventVars: MtrAddUserToEventVariables = {
+  eventID: ..., 
+  volunteerType: ..., 
+  hoursWorked: ..., // optional
+};
+
+// Call the `mtrAddUserToEventRef()` function to get a reference to the mutation.
+const ref = mtrAddUserToEventRef(mtrAddUserToEventVars);
+// Variables can be defined inline as well.
+const ref = mtrAddUserToEventRef({ eventID: ..., volunteerType: ..., hoursWorked: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = mtrAddUserToEventRef(dataConnect, mtrAddUserToEventVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.EventUser_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.EventUser_insert);
 });
 ```
 

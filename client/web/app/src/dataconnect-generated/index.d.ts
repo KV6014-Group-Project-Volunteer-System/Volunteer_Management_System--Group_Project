@@ -21,7 +21,8 @@ export interface AddOrganisationEventVariables {
   endTime: TimestampString;
   description: string;
   locationAddress: string;
-  organisationID?: UUIDString | null;
+  volunteersNeeded: number;
+  organisationID: UUIDString;
 }
 
 export interface MtrAddUserOrganisationData {
@@ -29,9 +30,19 @@ export interface MtrAddUserOrganisationData {
 }
 
 export interface MtrAddUserOrganisationVariables {
-  organisationID?: UUIDString | null;
-  preferredWeeklyHours?: number | null;
+  organisationID: UUIDString;
+  preferredWeeklyHours: number;
   preferredWeeklyDays: string;
+}
+
+export interface MtrAddUserToEventData {
+  EventUser_insert: tblEventUser_Key;
+}
+
+export interface MtrAddUserToEventVariables {
+  eventID: UUIDString;
+  volunteerType: string;
+  hoursWorked?: number | null;
 }
 
 export interface QryAddOrganisationData {
@@ -78,6 +89,23 @@ export interface QryEditUserDetailsVariables {
   phoneNumber: string;
   qualifications: string;
   weeklyHourPreference: number;
+}
+
+export interface QryEventDetailsData {
+  Event?: {
+    eventID: UUIDString;
+    title: string;
+    type: string;
+    startTime: TimestampString;
+    endTime: TimestampString;
+    description: string;
+    locationAddress: string;
+    volunteersNeeded: number;
+  } & tblEvent_Key;
+}
+
+export interface QryEventDetailsVariables {
+  eventID: UUIDString;
 }
 
 export interface QryOrganisationDetailsData {
@@ -223,6 +251,28 @@ export interface QryUsersData {
   } & tblUser_Key)[];
 }
 
+export interface QryUsersOnEventData {
+  EventUsers: ({
+    volunteerType: string;
+    hoursWorked?: number | null;
+    userID: {
+      userID: string;
+      firstname?: string | null;
+      surname?: string | null;
+    } & tblUser_Key;
+  })[];
+}
+
+export interface QryUsersOnEventVariables {
+  eventID: UUIDString;
+}
+
+export interface tblEventUser_Key {
+  userIDUserId: string;
+  eventIDEventId: UUIDString;
+  __typename?: 'tblEventUser_Key';
+}
+
 export interface tblEvent_Key {
   eventID: UUIDString;
   __typename?: 'tblEvent_Key';
@@ -340,6 +390,18 @@ export const mtrAddUserOrganisationRef: MtrAddUserOrganisationRef;
 export function mtrAddUserOrganisation(vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
 export function mtrAddUserOrganisation(dc: DataConnect, vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
 
+interface MtrAddUserToEventRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+  operationName: string;
+}
+export const mtrAddUserToEventRef: MtrAddUserToEventRef;
+
+export function mtrAddUserToEvent(vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+export function mtrAddUserToEvent(dc: DataConnect, vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<QryUsersData, undefined>;
@@ -447,4 +509,28 @@ export const qryUserOrganisationEventsRef: QryUserOrganisationEventsRef;
 
 export function qryUserOrganisationEvents(): QueryPromise<QryUserOrganisationEventsData, undefined>;
 export function qryUserOrganisationEvents(dc: DataConnect): QueryPromise<QryUserOrganisationEventsData, undefined>;
+
+interface QryEventDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryEventDetailsVariables): QueryRef<QryEventDetailsData, QryEventDetailsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryEventDetailsVariables): QueryRef<QryEventDetailsData, QryEventDetailsVariables>;
+  operationName: string;
+}
+export const qryEventDetailsRef: QryEventDetailsRef;
+
+export function qryEventDetails(vars: QryEventDetailsVariables): QueryPromise<QryEventDetailsData, QryEventDetailsVariables>;
+export function qryEventDetails(dc: DataConnect, vars: QryEventDetailsVariables): QueryPromise<QryEventDetailsData, QryEventDetailsVariables>;
+
+interface QryUsersOnEventRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryUsersOnEventVariables): QueryRef<QryUsersOnEventData, QryUsersOnEventVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryUsersOnEventVariables): QueryRef<QryUsersOnEventData, QryUsersOnEventVariables>;
+  operationName: string;
+}
+export const qryUsersOnEventRef: QryUsersOnEventRef;
+
+export function qryUsersOnEvent(vars: QryUsersOnEventVariables): QueryPromise<QryUsersOnEventData, QryUsersOnEventVariables>;
+export function qryUsersOnEvent(dc: DataConnect, vars: QryUsersOnEventVariables): QueryPromise<QryUsersOnEventData, QryUsersOnEventVariables>;
 

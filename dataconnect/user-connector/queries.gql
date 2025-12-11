@@ -141,5 +141,30 @@ query qryUserOrganisationEvents @auth(level: USER) {
   }
 }
 
+query qryEventDetails($eventID: UUID!) @auth(level: USER) {
+  Event(key: {eventID: $eventID}) {    
+      eventID
+        title
+        type
+        startTime
+        endTime
+        description
+        locationAddress
+        volunteersNeeded
+}
+}
+
+query qryUsersOnEvent($eventID: UUID!)  @auth(level: USER){
+  EventUsers {
+      volunteerType
+      hoursWorked  
+      userID {
+        userID
+        firstname
+        surname
+      }      
+    }  
+}
+
 
 

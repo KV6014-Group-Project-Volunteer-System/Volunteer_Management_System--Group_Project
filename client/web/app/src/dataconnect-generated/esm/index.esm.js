@@ -94,6 +94,17 @@ export function mtrAddUserOrganisation(dcOrVars, vars) {
   return executeMutation(mtrAddUserOrganisationRef(dcOrVars, vars));
 }
 
+export const mtrAddUserToEventRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'mtrAddUserToEvent', inputVars);
+}
+mtrAddUserToEventRef.operationName = 'mtrAddUserToEvent';
+
+export function mtrAddUserToEvent(dcOrVars, vars) {
+  return executeMutation(mtrAddUserToEventRef(dcOrVars, vars));
+}
+
 export const qryUsersRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
@@ -191,5 +202,27 @@ qryUserOrganisationEventsRef.operationName = 'qryUserOrganisationEvents';
 
 export function qryUserOrganisationEvents(dc) {
   return executeQuery(qryUserOrganisationEventsRef(dc));
+}
+
+export const qryEventDetailsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryEventDetails', inputVars);
+}
+qryEventDetailsRef.operationName = 'qryEventDetails';
+
+export function qryEventDetails(dcOrVars, vars) {
+  return executeQuery(qryEventDetailsRef(dcOrVars, vars));
+}
+
+export const qryUsersOnEventRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUsersOnEvent', inputVars);
+}
+qryUsersOnEventRef.operationName = 'qryUsersOnEvent';
+
+export function qryUsersOnEvent(dcOrVars, vars) {
+  return executeQuery(qryUsersOnEventRef(dcOrVars, vars));
 }
 

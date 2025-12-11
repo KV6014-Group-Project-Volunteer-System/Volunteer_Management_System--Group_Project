@@ -71,8 +71,6 @@ export default function OrganisationPage() {
     }, [future_events, past_events])
 
     function load_organisation() {
-
-
         // Load organisation
         set_org(organisation_id);
 

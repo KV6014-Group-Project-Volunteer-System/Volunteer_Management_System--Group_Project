@@ -30,6 +30,7 @@ type tblEvent @table(name: "tblEvent", singular: "Event",
   endTime: Timestamp!
   description: String!
   locationAddress: String!
+  volunteersNeeded: Int!
   organisationID: tblOrganisation!
  }
 
@@ -39,4 +40,12 @@ type tblEvent @table(name: "tblEvent", singular: "Event",
   organisationID: tblOrganisation!
   preferredWeeklyHours: Int!
   preferredWeeklyDays: String!
+ }
+
+type tblEventUser @table(name: "tblEventUser", singular: "EventUser",
+ plural: "EventUsers", key: ["userID", "eventID"]) {
+  userID: tblUser!
+  eventID: tblEvent!
+  volunteerType: String!
+  hoursWorked: Int
  }

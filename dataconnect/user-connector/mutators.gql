@@ -57,7 +57,7 @@ mutation qryAddOrganisation($name: String!, $type: String!, $description: String
   )
 }
 
-mutation AddOrganisationEvent($title: String!, $type: String!, $startTime: Timestamp!, $endTime: Timestamp!, $description: String!, $locationAddress: String!, $organisationID: UUID) @auth(level: USER) {
+mutation AddOrganisationEvent($title: String!, $type: String!, $startTime: Timestamp!, $endTime: Timestamp!, $description: String!, $locationAddress: String!, $volunteersNeeded: Int!, $organisationID: UUID!) @auth(level: USER) {
   Event_insert(
     data: {
       title: $title
@@ -66,12 +66,13 @@ mutation AddOrganisationEvent($title: String!, $type: String!, $startTime: Times
       endTime: $endTime
       description: $description
       locationAddress: $locationAddress
+      volunteersNeeded: $volunteersNeeded
       organisationID: { organisationID: $organisationID }
     }
   )
 }
 
-mutation mtrAddUserOrganisation($organisationID: UUID, $preferredWeeklyHours: Int, $preferredWeeklyDays: String!)  @auth(level: USER) {
+mutation mtrAddUserOrganisation($organisationID: UUID!, $preferredWeeklyHours: Int!, $preferredWeeklyDays: String!)  @auth(level: USER) {
   UserOrganisation_insert(
     data: {
       userID: {userID_expr: "auth.uid"}
@@ -82,5 +83,15 @@ mutation mtrAddUserOrganisation($organisationID: UUID, $preferredWeeklyHours: In
   )
 }
 
+mutation mtrAddUserToEvent($eventID: UUID!, $volunteerType: String!, $hoursWorked: Int) @auth(level: USER) {
+  EventUser_insert(
+    data: {
+      userID: {userID_expr: "auth.uid"}
+      eventID: { eventID: $eventID }
+      volunteerType: $volunteerType
+      hoursWorked: $hoursWorked
+    }
+  )
+}
 
 # TODO: Change these query names to have a different prefix abbreviation

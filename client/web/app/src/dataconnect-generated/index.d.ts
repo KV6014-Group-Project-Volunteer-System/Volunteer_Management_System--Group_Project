@@ -108,7 +108,10 @@ export interface QryEventDetailsData {
     endTime: TimestampString;
     description: string;
     locationAddress: string;
-    volunteersNeeded: number;
+    volunteersNeeded?: number | null;
+    organisationID: {
+      name: string;
+    };
   } & tblEvent_Key;
 }
 
@@ -185,6 +188,16 @@ export interface QryUserDetailsData {
     surname?: string | null;
     weeklyHourPreference?: number | null;
   } & tblUser_Key;
+}
+
+export interface QryUserEventsCountData {
+  EventUsers: ({
+    _count: number;
+  })[];
+}
+
+export interface QryUserEventsCountVariables {
+  userID: string;
 }
 
 export interface QryUserOrganisationData {
@@ -267,6 +280,7 @@ export interface QryUsersOnEventData {
       userID: string;
       firstname?: string | null;
       surname?: string | null;
+      email: string;
     } & tblUser_Key;
   })[];
 }
@@ -553,4 +567,16 @@ export const qryUsersOnEventRef: QryUsersOnEventRef;
 
 export function qryUsersOnEvent(vars: QryUsersOnEventVariables): QueryPromise<QryUsersOnEventData, QryUsersOnEventVariables>;
 export function qryUsersOnEvent(dc: DataConnect, vars: QryUsersOnEventVariables): QueryPromise<QryUsersOnEventData, QryUsersOnEventVariables>;
+
+interface QryUserEventsCountRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryUserEventsCountVariables): QueryRef<QryUserEventsCountData, QryUserEventsCountVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryUserEventsCountVariables): QueryRef<QryUserEventsCountData, QryUserEventsCountVariables>;
+  operationName: string;
+}
+export const qryUserEventsCountRef: QryUserEventsCountRef;
+
+export function qryUserEventsCount(vars: QryUserEventsCountVariables): QueryPromise<QryUserEventsCountData, QryUserEventsCountVariables>;
+export function qryUserEventsCount(dc: DataConnect, vars: QryUserEventsCountVariables): QueryPromise<QryUserEventsCountData, QryUserEventsCountVariables>;
 

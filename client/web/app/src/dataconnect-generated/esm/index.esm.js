@@ -237,3 +237,14 @@ export function qryUsersOnEvent(dcOrVars, vars) {
   return executeQuery(qryUsersOnEventRef(dcOrVars, vars));
 }
 
+export const qryUserEventsCountRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'qryUserEventsCount', inputVars);
+}
+qryUserEventsCountRef.operationName = 'qryUserEventsCount';
+
+export function qryUserEventsCount(dcOrVars, vars) {
+  return executeQuery(qryUserEventsCountRef(dcOrVars, vars));
+}
+

@@ -98,4 +98,5 @@ mutation mtrAddUserToEvent($eventID: UUID!, $volunteerType: String!, $hoursWorke
   )
 }
 
+
 # TODO: Change these query names to have a different prefix abbreviation

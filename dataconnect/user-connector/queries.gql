@@ -151,20 +151,29 @@ query qryEventDetails($eventID: UUID!) @auth(level: USER) {
         description
         locationAddress
         volunteersNeeded
+      organisationID {
+        name
+      }
 }
 }
 
-query qryUsersOnEvent($eventID: UUID!)  @auth(level: USER){
-  EventUsers {
+query qryUsersOnEvent($eventID: UUID!) @auth(level: USER){
+  EventUsers(where: {eventIDEventID: {eq: $eventID}}) {
       volunteerType
       hoursWorked  
       userID {
         userID
         firstname
         surname
+        email
       }      
-    }  
+    }
 }
 
 
-
+# Events that have happened in the past
+query qryUserEventsCount($userID: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  EventUsers(where: {userIDUserID: {eq: $userID}, eventID: {endTime: {lt_time: {now: true}}}}) {
+      _count
+  }
+}

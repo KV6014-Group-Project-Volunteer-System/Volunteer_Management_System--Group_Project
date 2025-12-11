@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -199,8 +199,37 @@ export async function get_event_details(eventID) {
 }
 
 export async function get_users_on_event(eventID) {
-        try {
+    try {
         const result = await qryUsersOnEvent({ eventID });
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+/**
+ * Returns the number of events a user has completed
+ * @param {String} $userID The unique identifier for a user.
+ * @returns 
+ */
+export async function get_user_events_count(userID) {
+    try {
+        const result = await qryUserEventsCount({ userID });
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+/**
+ * Add the current user to the specified event.
+ * @param {UUID} eventID The unique identifier for an event.
+ */
+export async function add_user_event(eventID, volunteerType, hoursWorked) {
+    try {
+        const result = await mtrAddUserToEvent({ eventID, volunteerType, hoursWorked });
         return result;
     } catch (error) {
         console.log(error)

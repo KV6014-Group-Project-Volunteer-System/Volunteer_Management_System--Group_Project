@@ -19,6 +19,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*qryUserOrganisationEvents*](#qryuserorganisationevents)
   - [*qryEventDetails*](#qryeventdetails)
   - [*qryUsersOnEvent*](#qryusersonevent)
+  - [*qryUserEventsCount*](#qryusereventscount)
 - [**Mutations**](#mutations)
   - [*qryAddUser*](#qryadduser)
   - [*qryEditUserDetails*](#qryedituserdetails)
@@ -1109,7 +1110,10 @@ export interface QryEventDetailsData {
     endTime: TimestampString;
     description: string;
     locationAddress: string;
-    volunteersNeeded: number;
+    volunteersNeeded?: number | null;
+    organisationID: {
+      name: string;
+    };
   } & tblEvent_Key;
 }
 ```
@@ -1226,6 +1230,7 @@ export interface QryUsersOnEventData {
       userID: string;
       firstname?: string | null;
       surname?: string | null;
+      email: string;
     } & tblUser_Key;
   })[];
 }
@@ -1279,6 +1284,117 @@ const ref = qryUsersOnEventRef({ eventID: ..., });
 // You can also pass in a `DataConnect` instance to the `QueryRef` function.
 const dataConnect = getDataConnect(connectorConfig);
 const ref = qryUsersOnEventRef(dataConnect, qryUsersOnEventVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.EventUsers);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.EventUsers);
+});
+```
+
+## qryUserEventsCount
+You can execute the `qryUserEventsCount` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+qryUserEventsCount(vars: QryUserEventsCountVariables): QueryPromise<QryUserEventsCountData, QryUserEventsCountVariables>;
+
+interface QryUserEventsCountRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryUserEventsCountVariables): QueryRef<QryUserEventsCountData, QryUserEventsCountVariables>;
+}
+export const qryUserEventsCountRef: QryUserEventsCountRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+qryUserEventsCount(dc: DataConnect, vars: QryUserEventsCountVariables): QueryPromise<QryUserEventsCountData, QryUserEventsCountVariables>;
+
+interface QryUserEventsCountRef {
+  ...
+  (dc: DataConnect, vars: QryUserEventsCountVariables): QueryRef<QryUserEventsCountData, QryUserEventsCountVariables>;
+}
+export const qryUserEventsCountRef: QryUserEventsCountRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the qryUserEventsCountRef:
+```typescript
+const name = qryUserEventsCountRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `qryUserEventsCount` query requires an argument of type `QryUserEventsCountVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface QryUserEventsCountVariables {
+  userID: string;
+}
+```
+### Return Type
+Recall that executing the `qryUserEventsCount` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `QryUserEventsCountData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface QryUserEventsCountData {
+  EventUsers: ({
+    _count: number;
+  })[];
+}
+```
+### Using `qryUserEventsCount`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, qryUserEventsCount, QryUserEventsCountVariables } from '@dataconnect/generated';
+
+// The `qryUserEventsCount` query requires an argument of type `QryUserEventsCountVariables`:
+const qryUserEventsCountVars: QryUserEventsCountVariables = {
+  userID: ..., 
+};
+
+// Call the `qryUserEventsCount()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await qryUserEventsCount(qryUserEventsCountVars);
+// Variables can be defined inline as well.
+const { data } = await qryUserEventsCount({ userID: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await qryUserEventsCount(dataConnect, qryUserEventsCountVars);
+
+console.log(data.EventUsers);
+
+// Or, you can use the `Promise` API.
+qryUserEventsCount(qryUserEventsCountVars).then((response) => {
+  const data = response.data;
+  console.log(data.EventUsers);
+});
+```
+
+### Using `qryUserEventsCount`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, qryUserEventsCountRef, QryUserEventsCountVariables } from '@dataconnect/generated';
+
+// The `qryUserEventsCount` query requires an argument of type `QryUserEventsCountVariables`:
+const qryUserEventsCountVars: QryUserEventsCountVariables = {
+  userID: ..., 
+};
+
+// Call the `qryUserEventsCountRef()` function to get a reference to the query.
+const ref = qryUserEventsCountRef(qryUserEventsCountVars);
+// Variables can be defined inline as well.
+const ref = qryUserEventsCountRef({ userID: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = qryUserEventsCountRef(dataConnect, qryUserEventsCountVars);
 
 // Call `executeQuery()` on the reference to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.

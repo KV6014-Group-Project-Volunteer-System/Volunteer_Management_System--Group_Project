@@ -30,7 +30,7 @@ type tblEvent @table(name: "tblEvent", singular: "Event",
   endTime: Timestamp!
   description: String!
   locationAddress: String!
-  volunteersNeeded: Int!
+  volunteersNeeded: Int
   organisationID: tblOrganisation!
  }
 

@@ -99,14 +99,13 @@ query qryUserOrganisation @auth(level: USER) {
   }
 }
 
-query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
-  UserOrganisations(
-    where: {_and: [
-        { userIDUserID: { eq_expr: "auth.uid" } }
-        { organisationIDOrganisationID: { eq: $organisationID } }
-      ]
-      }
-    ) {
+query RetiredqryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
+  UserOrganisation(
+    key: {
+      userIDUserID_expr: "auth.uid"
+      organisationIDOrganisationID: $organisationID
+    }
+  ) {
     userID {
       userID
       email
@@ -122,6 +121,12 @@ query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
 
 query qryUserOrganisationEvents @auth(level: USER) {
   tblUsers(where: {userID: {eq_expr: "auth.uid"}}) {
+    userID
+    EventUsers_on_userID {
+      eventID {
+        eventID
+      }
+    }
     UserOrganisations_on_userID {
       preferredWeeklyHours
       preferredWeeklyDays
@@ -141,5 +146,71 @@ query qryUserOrganisationEvents @auth(level: USER) {
   }
 }
 
+query qryEventDetails($eventID: UUID!) @auth(level: USER) {
+  Event(key: {eventID: $eventID}) {    
+      eventID
+        title
+        type
+        startTime
+        endTime
+        description
+        locationAddress
+        volunteersNeeded
+      organisationID {
+        organisationID
+        name
+      }
+}
+}
 
+query qryUsersOnEvent($eventID: UUID!) @auth(level: USER){
+  EventUsers(where: {eventIDEventID: {eq: $eventID}}) {
+      volunteerType
+      hoursWorked  
+      userID {
+        userID
+        firstname
+        surname
+        email
+      }      
+    }
+}
+
+
+# Events that have happened in the past
+query qryUserEventsCount($userID: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  EventUsers(where: {userIDUserID: {eq: $userID}, eventID: {endTime: {lt_time: {now: true}}}}) {
+      _count
+  }
+}
+
+query qryUserOrganisationDetails(
+  $organisationID: UUID!
+) @auth(level: USER) {
+  EventUsers(
+    where: {
+      userIDUserID: { eq_expr: "auth.uid" }
+      eventID: {
+        organisationIDOrganisationID: { eq: $organisationID }
+      }
+    }
+  ) {
+    hoursWorked_sum
+  }
+  UserOrganisation(key: {
+      userIDUserID_expr: "auth.uid"
+      organisationIDOrganisationID: $organisationID
+    }) {
+    preferredWeeklyHours
+    preferredWeeklyDays
+    organisationID {
+      organisationID
+      name
+    }
+    userID {
+      userID
+      email
+    }
+  }
+}
 

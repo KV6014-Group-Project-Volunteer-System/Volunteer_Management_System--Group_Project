@@ -58,7 +58,7 @@ export default function EventPage() {
      * @param {Object} event_details The details of an organisation event.
      */
     async function check_membership(event_details) {
-        if (event_details == null ) return;
+        if (event_details == null) return;
         const user_details = await get_user_organisation_membership(event_details.organisationID.organisationID);
 
         set_member(user_details.data.UserOrganisation !== null);
@@ -68,7 +68,7 @@ export default function EventPage() {
             if (user_details.data.EventUsers[0].hoursWorked_sum !== null) {
                 const hours_worked_already = user_details.data.EventUsers[0].hoursWorked_sum;
             }
-            
+
             const current_user = {
                 userID: user_details.data.UserOrganisation.userID.userID,
                 preferredWeeklyHours: user_details.data.UserOrganisation.preferredWeeklyHours,
@@ -162,7 +162,7 @@ export default function EventPage() {
             set_pending_volunteer_type(volunteer_type);
             set_pending_hours_worked(hours_worked);
             set_show_confirmation(true);
-            
+
         } else {
             await add_user_to_event(volunteer_type, hours_worked)
         }
@@ -222,7 +222,11 @@ export default function EventPage() {
             <div className="users">
                 <div className="users-rota">
                     <h2>Rota</h2>
-                    {rota_users.length === 0 && "No users have currently signed up on the rota."}
+                    {rota_users.length === 0 && (
+                        event.type === "Task"
+                            ? "No users have currently signed up on the rota."
+                            : "No users have currently signed up onto this event."
+                    )}
                     <ul className="rota-list">
                         {rota_users.map(user => {
                             return (
@@ -239,22 +243,24 @@ export default function EventPage() {
 
                 </div>
 
-                <div className="users-reserve">
-                    <h2>Reserves</h2>
-                    {reserve_users.length === 0 && "No users have currently signed up as a reserve."}
-                    <ul className="reserve-list">
-                        {reserve_users.map(user => {
-                            return (
+                {event.type !== "Training Session" && (
+                    <div className="users-reserve">
+                        <h2>Reserves</h2>
+                        {reserve_users.length === 0 && "No users have currently signed up as a reserve."}
+                        <ul className="reserve-list">
+                            {reserve_users.map(user => (
                                 <li key={user.userID}>
                                     <UserDetails user={user} />
                                 </li>
-                            )
-                        })}
-                    </ul>
-                    {
-                        !is_registered && <button onClick={() => handle_register("Reserve")}>Register for Event</button>
-                    }
-                </div>
+                            ))}
+                        </ul>
+                        {!is_registered && (
+                            <button onClick={() => handle_register("Reserve")}>
+                                Register for Event
+                            </button>
+                        )}
+                    </div>
+                )}
                 {show_confirmation && (
                     <div className="confirmation-modal">
                         <p>

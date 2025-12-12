@@ -61,12 +61,12 @@ export default function OrganisationPage() {
 
     // Only set the closest event once the rest are loaded
     useEffect(() => {
-        console.log("Future Events: ", future_events)
         if (future_events.length > 0) {
             set_closest_event(future_events[0]);
-            console.log("this should happen")
+            
             // Remove the closest event to avoid duplication
-            set_events_to_show(future_events.slice(1, -1));
+            set_events_to_show(future_events.slice(1));          
+            
         }
     }, [future_events, past_events])
 
@@ -76,10 +76,6 @@ export default function OrganisationPage() {
 
         // Load organisation events
         load_organisation_events(organisation_id);
-
-
-        console.log("Events: ", events)
-        console.log("Closest Event: ", events[0])
     }
 
     async function check_membership() {
@@ -98,8 +94,7 @@ export default function OrganisationPage() {
 
         // Validate UUIDv4
         if (!is_valid_uuid) {
-            set_not_found(true)
-            console.log("true");
+            set_not_found(true);
         } else {
             try {
                 const result = await get_organisation_details(organisation_id);
@@ -110,7 +105,6 @@ export default function OrganisationPage() {
                 }
 
                 set_organisation(org);
-                console.log(org.description)
             } catch (error) {
                 set_error({ page: `${error}. Please Try Again.` })
             }

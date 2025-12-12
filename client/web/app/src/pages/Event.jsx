@@ -30,6 +30,7 @@ export default function EventPage() {
 
     // TODO: get user details to ensure they do not go over their recommended limit
 
+    // TODO: differ between task and course
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -63,9 +64,15 @@ export default function EventPage() {
         set_member(user_details.data.UserOrganisation !== null);
 
         if (user_details.data.UserOrganisation !== null) {
+            let hours_worked_already = 0;
+            if (user_details.data.EventUsers[0].hoursWorked_sum !== null) {
+                const hours_worked_already = user_details.data.EventUsers[0].hoursWorked_sum;
+            }
+            
             const current_user = {
                 userID: user_details.data.UserOrganisation.userID.userID,
-                preferredWeeklyHours: user_details.data.UserOrganisation.preferredWeeklyHours
+                preferredWeeklyHours: user_details.data.UserOrganisation.preferredWeeklyHours,
+                hoursWorkedAlready: hours_worked_already
             };
 
             set_user(current_user);
@@ -148,12 +155,14 @@ export default function EventPage() {
         const hours_worked = (new Date(event.endTime) - new Date(event.startTime)) / (1000 * 60 * 60);
 
         if (is_registered) {
-            set_error({ form: "You have already registered for this event." })
-        } else if (hours_worked > user.preferredWeeklyHours) {
-            // Show a confirmation prompt to the user
+            set_error({ form: "You have already registered for this event." });
+
+        } else if (hours_worked > user.preferredWeeklyHours + user.hoursWorkedAlready) {
+            // Show a confirmation prompt to the user, asking whether they would like to continue
             set_pending_volunteer_type(volunteer_type);
             set_pending_hours_worked(hours_worked);
             set_show_confirmation(true);
+            
         } else {
             await add_user_to_event(volunteer_type, hours_worked)
         }
@@ -225,7 +234,7 @@ export default function EventPage() {
                     </ul>
                     {
                         !is_registered &&
-                        <button disabled={rota_users.length === event.volunteersNeeded} onClick={() => handle_register("Rota")}>Register for Event</button>
+                        <button disabled={rota_users.length === event.volunteersNeeded && rota_users.length !== 0} onClick={() => handle_register("Rota")}>Register for Event</button>
                     }
 
                 </div>
@@ -243,13 +252,13 @@ export default function EventPage() {
                         })}
                     </ul>
                     {
-                        !is_registered && <button disabled={rota_users.length === event.volunteersNeeded} onClick={() => handle_register("Reserve")}>Register for Event</button>
+                        !is_registered && <button onClick={() => handle_register("Reserve")}>Register for Event</button>
                     }
                 </div>
                 {show_confirmation && (
                     <div className="confirmation-modal">
                         <p>
-                            This event is {pending_hours_worked.toFixed(1)} hours long, which exceeds your current preferred weekly hours ({user.preferredWeeklyHours}) for {event.organisationID.name}. Do you want to proceed anyways?
+                            This event is {pending_hours_worked.toFixed(1)} hours long, which exceeds your current preferred weekly hours ({user.preferredWeeklyHours}) plus hours you have worked already this week ({user.hoursWorkedAlready}). Do you want to proceed anyways?
                         </p>
                         <button onClick={() => add_user_to_event(pending_volunteer_type, pending_hours_worked)}>
                             Yes, proceed

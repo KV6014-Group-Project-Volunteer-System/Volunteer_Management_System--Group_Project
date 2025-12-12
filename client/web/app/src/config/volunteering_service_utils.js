@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationDetails, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -148,7 +148,7 @@ export async function add_user_to_organisation(organisationID, preferredWeeklyHo
  */
 export async function get_user_organisation_membership(organisationID) {
     try {
-        const result = await qryUserOrganisationMembership({ organisationID })
+        const result = await qryUserOrganisationDetails({ organisationID })
         return result;
 
     } catch (error) {
@@ -174,7 +174,7 @@ export async function get_user_events() {
  */
 export async function check_user_organisation_membership(organisation_id) {
     const membership = await get_user_organisation_membership(organisation_id);
-
+   
     if (membership.data.UserOrganisation !== null) {
         return true;
     }

@@ -99,7 +99,7 @@ query qryUserOrganisation @auth(level: USER) {
   }
 }
 
-query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
+query RetiredqryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
   UserOrganisation(
     key: {
       userIDUserID_expr: "auth.uid"
@@ -177,3 +177,34 @@ query qryUserEventsCount($userID: String!) @auth(level: USER, insecureReason: "T
       _count
   }
 }
+
+query qryUserOrganisationDetails(
+  $organisationID: UUID!
+) @auth(level: USER) {
+  EventUsers(
+    where: {
+      userIDUserID: { eq_expr: "auth.uid" }
+      eventID: {
+        organisationIDOrganisationID: { eq: $organisationID }
+      }
+    }
+  ) {
+    hoursWorked_sum
+  }
+  UserOrganisation(key: {
+      userIDUserID_expr: "auth.uid"
+      organisationIDOrganisationID: $organisationID
+    }) {
+    preferredWeeklyHours
+    preferredWeeklyDays
+    organisationID {
+      organisationID
+      name
+    }
+    userID {
+      userID
+      email
+    }
+  }
+}
+

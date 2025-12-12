@@ -67,6 +67,10 @@ export default function Featured() {
 
             const user = result.data.tblUsers[0];
 
+            const registeredEventIDs = new Set(
+                user.EventUsers_on_userID.map(eu => eu.eventID.eventID)
+            );
+
             const all_events = user.UserOrganisations_on_userID.flatMap(user_organisation => {
                 const org = user_organisation.organisationID;
                 console.log("Organisation: ", org)
@@ -80,7 +84,8 @@ export default function Featured() {
                     endTime: event.endTime,
                     description: event.description,
                     locationAddress: event.locationAddress,
-                    date_bucket: get_date_bucket(event)
+                    date_bucket: get_date_bucket(event),
+                    is_registered: registeredEventIDs.has(event.eventID)
                 }));
             });
 
@@ -90,6 +95,7 @@ export default function Featured() {
             // Order the events by start time
             upcoming_events.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
 
+            console.log(upcoming_events);
             set_events(upcoming_events);
 
         } catch (error) {

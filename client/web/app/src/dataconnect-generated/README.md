@@ -991,23 +991,29 @@ The `data` property is an object of type `QryUserOrganisationEventsData`, which 
 ```typescript
 export interface QryUserOrganisationEventsData {
   tblUsers: ({
-    UserOrganisations_on_userID: ({
-      preferredWeeklyHours: number;
-      preferredWeeklyDays: string;
-      organisationID: {
-        name: string;
-        Events_on_organisationID: ({
-          eventID: UUIDString;
-          title: string;
-          type: string;
-          startTime: TimestampString;
-          endTime: TimestampString;
-          description: string;
-          locationAddress: string;
-        } & tblEvent_Key)[];
-      };
+    userID: string;
+    EventUsers_on_userID: ({
+      eventID: {
+        eventID: UUIDString;
+      } & tblEvent_Key;
     })[];
-  })[];
+      UserOrganisations_on_userID: ({
+        preferredWeeklyHours: number;
+        preferredWeeklyDays: string;
+        organisationID: {
+          name: string;
+          Events_on_organisationID: ({
+            eventID: UUIDString;
+            title: string;
+            type: string;
+            startTime: TimestampString;
+            endTime: TimestampString;
+            description: string;
+            locationAddress: string;
+          } & tblEvent_Key)[];
+        };
+      })[];
+  } & tblUser_Key)[];
 }
 ```
 ### Using `qryUserOrganisationEvents`'s action shortcut function

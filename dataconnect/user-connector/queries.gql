@@ -121,6 +121,12 @@ query RetiredqryUserOrganisationMembership($organisationID: UUID!) @auth(level: 
 
 query qryUserOrganisationEvents @auth(level: USER) {
   tblUsers(where: {userID: {eq_expr: "auth.uid"}}) {
+    userID
+    EventUsers_on_userID {
+      eventID {
+        eventID
+      }
+    }
     UserOrganisations_on_userID {
       preferredWeeklyHours
       preferredWeeklyDays

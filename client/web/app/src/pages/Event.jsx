@@ -66,7 +66,7 @@ export default function EventPage() {
         if (user_details.data.UserOrganisation !== null) {
             let hours_worked_already = 0;
             if (user_details.data.EventUsers[0].hoursWorked_sum !== null) {
-                const hours_worked_already = user_details.data.EventUsers[0].hoursWorked_sum;
+                hours_worked_already = user_details.data.EventUsers[0].hoursWorked_sum;
             }
 
             const current_user = {

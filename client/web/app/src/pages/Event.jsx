@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import UserDetails from "../components/events/UserDetails";
 import NotFound from "./NotFound";
 import { useNavigate, useParams } from "react-router-dom";
-import { add_user_event, check_user_organisation_membership, delete_user_event, format_date, get_event_details, get_user_events_count, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
+import { add_user_event, check_user_organisation_membership, delete_user_event, format_date, format_time, get_event_details, get_user_events_count, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
 import RenderError from "../errors/RenderError"
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
@@ -17,6 +17,9 @@ export default function EventPage() {
     const [event, set_event] = useState({});
     const [successful_register_form, set_successful_register_form] = useState(false);
     const [successful_unregister_form, set_successful_unregister_form] = useState(false);
+    const [show_confirmation, set_show_confirmation] = useState(false);
+    const [pending_volunteer_type, set_pending_volunteer_type] = useState("");
+    const [pending_hours_worked, set_pending_hours_worked] = useState(0);
 
     const [user, set_user] = useState("");
     const [error, set_error] = useState(null);
@@ -47,26 +50,26 @@ export default function EventPage() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate, auth, is_registered]);
 
     /**
      * Checks whether the user is apart of the organisation.
      * @param {Object} event_details The details of an organisation event.
      */
     async function check_membership(event_details) {
+        if (event_details == null ) return;
         const user_details = await get_user_organisation_membership(event_details.organisationID.organisationID);
 
         set_member(user_details.data.UserOrganisation !== null);
 
-        const current_user = {
-            userID: user_details.data.UserOrganisation.userID.userID,
-            email: user_details.data.UserOrganisation.userID.email,
-            firstname: user_details.data.UserOrganisation.userID.firstname,
-            surname: user_details.data.UserOrganisation.userID.surname,
-            preferredWeeklyHours: user_details.data.UserOrganisation.preferredWeeklyHours
-        };
-        console.log(current_user)
-        set_user(current_user);
+        if (user_details.data.UserOrganisation !== null) {
+            const current_user = {
+                userID: user_details.data.UserOrganisation.userID.userID,
+                preferredWeeklyHours: user_details.data.UserOrganisation.preferredWeeklyHours
+            };
+
+            set_user(current_user);
+        }
     }
 
     async function load_event_details() {
@@ -137,40 +140,35 @@ export default function EventPage() {
         }
     }
 
-    async function handle_register(volunteer_type, current_user) {
+    async function handle_register(volunteer_type) {
         set_error(null);
         set_successful_register_form(false);
         set_successful_unregister_form(false);
-        const hours_worked = event.endTime - event.startTime
+
+        const hours_worked = (new Date(event.endTime) - new Date(event.startTime)) / (1000 * 60 * 60);
 
         if (is_registered) {
             set_error({ form: "You have already registered for this event." })
-        } else if (hours_worked > user.preferred) {
-
+        } else if (hours_worked > user.preferredWeeklyHours) {
+            // Show a confirmation prompt to the user
+            set_pending_volunteer_type(volunteer_type);
+            set_pending_hours_worked(hours_worked);
+            set_show_confirmation(true);
         } else {
-            try {
-                await add_user_event(event_id, volunteer_type, hours_worked)
-                set_registered(true);
-                set_successful_register_form(true);
+            await add_user_to_event(volunteer_type, hours_worked)
+        }
+    }
 
-                const user_details = {
-                    userID: current_user.uid,
-                    firstname: current_user.firstname,
-                    surname: current_user.surname,
-                    events_count: current_user.events_count
-                }
-                console.log(user_details)
-                console.log(current_user.uid)
+    async function add_user_to_event(volunteer_type, hours_worked) {
+        try {
+            await add_user_event(event_id, volunteer_type, hours_worked)
+            set_registered(true);
+            set_successful_register_form(true);
 
-                if (volunteer_type === "Rota") {
-                    set_rota_users(prev => [...prev, user_details]); // Add current user to rota
-                } else {
-                    set_reserve_users(prev => [...prev, user_details]); // Add current user to reserve
-                }
-
-            } catch (error) {
-                set_error({ form: `${error}. Please Try Again.` })
-            }
+        } catch (error) {
+            set_error({ form: `${error}. Please Try Again.` })
+        } finally {
+            set_show_confirmation(false);
         }
     }
 
@@ -184,16 +182,14 @@ export default function EventPage() {
             set_registered(false);
             set_successful_unregister_form(true);
 
-            // Update the users manually so the page doesn't have to refresh to decrement the volunteer counters.
-            set_rota_users(prev => prev.filter(u => u.userID !== user.userID));
-            set_reserve_users(prev => prev.filter(u => u.userID !== user.userID));
         } catch (error) {
             set_error({ form: `${error}. Please Try Again.` })
         }
     }
 
     if (loading) return <LoadingScreen />;
-    //if (not_found) return <NotFound />
+
+    if (not_found) return <NotFound />
 
     if (!is_member) {
         return (
@@ -229,7 +225,7 @@ export default function EventPage() {
                     </ul>
                     {
                         !is_registered &&
-                        <button disabled={rota_users.length === event.volunteersNeeded} onClick={() => handle_register("Rota", user)}>Register for Event</button>
+                        <button disabled={rota_users.length === event.volunteersNeeded} onClick={() => handle_register("Rota")}>Register for Event</button>
                     }
 
                 </div>
@@ -247,9 +243,20 @@ export default function EventPage() {
                         })}
                     </ul>
                     {
-                        !is_registered && <button disabled={rota_users.length === event.volunteersNeeded} onClick={() => handle_register("Reserve", user)}>Register for Event</button>
+                        !is_registered && <button disabled={rota_users.length === event.volunteersNeeded} onClick={() => handle_register("Reserve")}>Register for Event</button>
                     }
                 </div>
+                {show_confirmation && (
+                    <div className="confirmation-modal">
+                        <p>
+                            This event is {pending_hours_worked.toFixed(1)} hours long, which exceeds your current preferred weekly hours ({user.preferredWeeklyHours}) for {event.organisationID.name}. Do you want to proceed anyways?
+                        </p>
+                        <button onClick={() => add_user_to_event(pending_volunteer_type, pending_hours_worked)}>
+                            Yes, proceed
+                        </button>
+                        <button onClick={() => set_show_confirmation(false)}>No, cancel</button>
+                    </div>
+                )}
                 {is_registered &&
                     <button onClick={() => handle_unregister()}>Unregister for Event</button>
                 }

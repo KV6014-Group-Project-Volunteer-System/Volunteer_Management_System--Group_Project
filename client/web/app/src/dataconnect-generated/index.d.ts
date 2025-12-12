@@ -45,6 +45,14 @@ export interface MtrAddUserToEventVariables {
   hoursWorked?: number | null;
 }
 
+export interface MtrDeleteEventUserData {
+  EventUser_delete?: tblEventUser_Key | null;
+}
+
+export interface MtrDeleteEventUserVariables {
+  eventID: UUIDString;
+}
+
 export interface MtrDeleteUserOrganisationData {
   Organisation_delete?: tblOrganisation_Key | null;
 }
@@ -110,8 +118,9 @@ export interface QryEventDetailsData {
     locationAddress: string;
     volunteersNeeded?: number | null;
     organisationID: {
+      organisationID: UUIDString;
       name: string;
-    };
+    } & tblOrganisation_Key;
   } & tblEvent_Key;
 }
 
@@ -238,7 +247,7 @@ export interface QryUserOrganisationEventsData {
 }
 
 export interface QryUserOrganisationMembershipData {
-  UserOrganisations: ({
+  UserOrganisation?: {
     userID: {
       userID: string;
       email: string;
@@ -249,7 +258,7 @@ export interface QryUserOrganisationMembershipData {
       } & tblOrganisation_Key;
         preferredWeeklyHours: number;
         preferredWeeklyDays: string;
-  })[];
+  };
 }
 
 export interface QryUserOrganisationMembershipVariables {
@@ -375,6 +384,18 @@ export const qryDeleteUserOrganisationsRef: QryDeleteUserOrganisationsRef;
 
 export function qryDeleteUserOrganisations(): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
 export function qryDeleteUserOrganisations(dc: DataConnect): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
+
+interface MtrDeleteEventUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrDeleteEventUserVariables): MutationRef<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrDeleteEventUserVariables): MutationRef<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+  operationName: string;
+}
+export const mtrDeleteEventUserRef: MtrDeleteEventUserRef;
+
+export function mtrDeleteEventUser(vars: MtrDeleteEventUserVariables): MutationPromise<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+export function mtrDeleteEventUser(dc: DataConnect, vars: MtrDeleteEventUserVariables): MutationPromise<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
 
 interface MtrDeleteUserOrganisationRef {
   /* Allow users to create refs without passing in DataConnect */

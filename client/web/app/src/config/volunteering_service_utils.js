@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationMembership, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -144,18 +144,12 @@ export async function add_user_to_organisation(organisationID, preferredWeeklyHo
 /**
  * Checks to see if the user is enrolled onto the input organisation
  * @param {UUID} organisationID The UUIDv4 of a specified organisation.
- * @returns {Boolean} Returns true if the user is in the organisation - false otherwise.
+ * @returns {Promise} The details of the user and organisation.
  */
 export async function get_user_organisation_membership(organisationID) {
     try {
         const result = await qryUserOrganisationMembership({ organisationID })
-
-        console.log(result)
-        if (result.data.UserOrganisations == 0) {
-            return false;
-        }
-
-        return true;
+        return result;
 
     } catch (error) {
         console.log(error)
@@ -174,14 +168,14 @@ export async function get_user_events() {
 }
 
 /**
- * Checks whether the user is already a member to the organisation.
+ * Checks to see if the user is enrolled onto the input organisation
+ * @param {UUID} organisationID The UUIDv4 of a specified organisation.
+ * @returns {Boolean} Returns true if the user is in the organisation - false otherwise.
  */
 export async function check_user_organisation_membership(organisation_id) {
-
     const membership = await get_user_organisation_membership(organisation_id);
-    console.log(membership)
-    if (membership) {
-        console.log("return true")
+
+    if (membership.data.UserOrganisation !== null) {
         return true;
     }
 
@@ -230,6 +224,16 @@ export async function get_user_events_count(userID) {
 export async function add_user_event(eventID, volunteerType, hoursWorked) {
     try {
         const result = await mtrAddUserToEvent({ eventID, volunteerType, hoursWorked });
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+export async function delete_user_event(eventID) {
+    try {
+        const result = await mtrDeleteEventUser({eventID});
         return result;
     } catch (error) {
         console.log(error)

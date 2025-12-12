@@ -47,6 +47,10 @@ mutation qryDeleteUserOrganisations @auth(level: NO_ACCESS) {
   UserOrganisation_deleteMany(all: true)
 }
 
+mutation mtrDeleteEventUser($eventID: UUID!) @auth(level: USER) {
+  EventUser_delete(key: {eventIDEventID: $eventID, userIDUserID_expr: "auth.uid"})
+}
+
 mutation mtrDeleteUserOrganisation($organisationID: UUID!) @auth(level: NO_ACCESS) {
   Organisation_delete(key: {organisationID: $organisationID})
 }

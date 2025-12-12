@@ -100,13 +100,12 @@ query qryUserOrganisation @auth(level: USER) {
 }
 
 query qryUserOrganisationMembership($organisationID: UUID!) @auth(level: USER) {
-  UserOrganisations(
-    where: {_and: [
-        { userIDUserID: { eq_expr: "auth.uid" } }
-        { organisationIDOrganisationID: { eq: $organisationID } }
-      ]
-      }
-    ) {
+  UserOrganisation(
+    key: {
+      userIDUserID_expr: "auth.uid"
+      organisationIDOrganisationID: $organisationID
+    }
+  ) {
     userID {
       userID
       email
@@ -152,6 +151,7 @@ query qryEventDetails($eventID: UUID!) @auth(level: USER) {
         locationAddress
         volunteersNeeded
       organisationID {
+        organisationID
         name
       }
 }

@@ -215,17 +215,23 @@ export default function EventPage() {
                 <h1>{event?.title}</h1>
                 <h1>{format_date(event?.startTime)}</h1>
                 <p className="description">{event?.description}</p>
-                <p className="volunteers-needed">{rota_users.length}/{event.volunteersNeeded} Rota Volunteers</p>
-                <p className="volunteers-reserved">{reserve_users.length} Reserve Volunteers</p>
+                {event.type === "Training Session" ? (
+                    <p>Volunteers: {rota_users.length}</p>
+                ) : (
+                    <>
+                        <p className="volunteers-needed">{rota_users.length}/{event.volunteersNeeded} Rota Volunteers</p>
+                        <p className="volunteers-reserved">{reserve_users.length} Reserve Volunteers</p>
+                    </>
+                )}
 
             </div>
             <div className="users">
                 <div className="users-rota">
-                    <h2>Rota</h2>
+
                     {rota_users.length === 0 && (
                         event.type === "Task"
-                            ? "No users have currently signed up on the rota."
-                            : "No users have currently signed up onto this event."
+                            ? <h2>Rota</h2> && "No users have currently signed up on the rota."
+                            : <h2>Volunteers</h2> && "No users have currently signed up onto this event."
                     )}
                     <ul className="rota-list">
                         {rota_users.map(user => {

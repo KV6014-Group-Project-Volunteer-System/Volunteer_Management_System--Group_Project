@@ -52,41 +52,6 @@ export default function AccountDetails() {
         }
     }
 
-    async function load_user_details() {
-        // Load user organisation
-        // Load user events registered to
-        try {
-            const result = await get_user_organisation_events();
-            console.log(result)
-
-            const all_organisations = result.data.tblUsers[0].UserOrganisations_on_userID.map(organisation => {
-                const org = organisation.organisationID;
-
-                return org
-            })
-
-            set_organisations(all_organisations);
-
-            const all_events = result.data.tblUsers[0].EventUsers_on_userID.map(event => {
-                const ev = event.eventID
-
-                return {
-                    eventTitle: ev.title,
-                    eventDate: format_date(ev.startTime),
-                    hoursWorked: event.hoursWorked
-                }
-            })
-
-            // filter events to past and future
-
-            // get organisations
-            // set_tasks_completed() with time
-            // set_tasks_registered to do
-        } catch (error) {
-
-        }
-    }
-
     return (
         <div className="divide-y divide-gray-200">
             <div className="max-w-7xl gap-x-8 gap-y-10 px-4 py-16 sm:px-6 lg:px-8">

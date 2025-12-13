@@ -377,6 +377,138 @@ export interface tblUser_Key {
   __typename?: 'tblUser_Key';
 }
 
+interface QryAddUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
+  operationName: string;
+}
+export const qryAddUserRef: QryAddUserRef;
+
+export function qryAddUser(vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
+export function qryAddUser(dc: DataConnect, vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
+
+interface QryEditUserDetailsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+  operationName: string;
+}
+export const qryEditUserDetailsRef: QryEditUserDetailsRef;
+
+export function qryEditUserDetails(vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+export function qryEditUserDetails(dc: DataConnect, vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
+
+interface QryDeleteAllUsersRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteAllUsersData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<QryDeleteAllUsersData, undefined>;
+  operationName: string;
+}
+export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
+
+export function qryDeleteAllUsers(): MutationPromise<QryDeleteAllUsersData, undefined>;
+export function qryDeleteAllUsers(dc: DataConnect): MutationPromise<QryDeleteAllUsersData, undefined>;
+
+interface QryDeleteEventsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteEventsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<QryDeleteEventsData, undefined>;
+  operationName: string;
+}
+export const qryDeleteEventsRef: QryDeleteEventsRef;
+
+export function qryDeleteEvents(): MutationPromise<QryDeleteEventsData, undefined>;
+export function qryDeleteEvents(dc: DataConnect): MutationPromise<QryDeleteEventsData, undefined>;
+
+interface QryDeleteUserOrganisationsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<QryDeleteUserOrganisationsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<QryDeleteUserOrganisationsData, undefined>;
+  operationName: string;
+}
+export const qryDeleteUserOrganisationsRef: QryDeleteUserOrganisationsRef;
+
+export function qryDeleteUserOrganisations(): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
+export function qryDeleteUserOrganisations(dc: DataConnect): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
+
+interface MtrDeleteEventUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrDeleteEventUserVariables): MutationRef<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrDeleteEventUserVariables): MutationRef<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+  operationName: string;
+}
+export const mtrDeleteEventUserRef: MtrDeleteEventUserRef;
+
+export function mtrDeleteEventUser(vars: MtrDeleteEventUserVariables): MutationPromise<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+export function mtrDeleteEventUser(dc: DataConnect, vars: MtrDeleteEventUserVariables): MutationPromise<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
+
+interface MtrDeleteUserOrganisationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+  operationName: string;
+}
+export const mtrDeleteUserOrganisationRef: MtrDeleteUserOrganisationRef;
+
+export function mtrDeleteUserOrganisation(vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+export function mtrDeleteUserOrganisation(dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
+
+interface QryAddOrganisationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
+  operationName: string;
+}
+export const qryAddOrganisationRef: QryAddOrganisationRef;
+
+export function qryAddOrganisation(vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
+export function qryAddOrganisation(dc: DataConnect, vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
+
+interface AddOrganisationEventRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AddOrganisationEventVariables): MutationRef<AddOrganisationEventData, AddOrganisationEventVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AddOrganisationEventVariables): MutationRef<AddOrganisationEventData, AddOrganisationEventVariables>;
+  operationName: string;
+}
+export const addOrganisationEventRef: AddOrganisationEventRef;
+
+export function addOrganisationEvent(vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
+export function addOrganisationEvent(dc: DataConnect, vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
+
+interface MtrAddUserOrganisationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrAddUserOrganisationVariables): MutationRef<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrAddUserOrganisationVariables): MutationRef<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
+  operationName: string;
+}
+export const mtrAddUserOrganisationRef: MtrAddUserOrganisationRef;
+
+export function mtrAddUserOrganisation(vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
+export function mtrAddUserOrganisation(dc: DataConnect, vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
+
+interface MtrAddUserToEventRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+  operationName: string;
+}
+export const mtrAddUserToEventRef: MtrAddUserToEventRef;
+
+export function mtrAddUserToEvent(vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+export function mtrAddUserToEvent(dc: DataConnect, vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
+
 interface QryUsersRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<QryUsersData, undefined>;
@@ -544,136 +676,4 @@ export const qryUserOrganisationDetailsRef: QryUserOrganisationDetailsRef;
 
 export function qryUserOrganisationDetails(vars: QryUserOrganisationDetailsVariables): QueryPromise<QryUserOrganisationDetailsData, QryUserOrganisationDetailsVariables>;
 export function qryUserOrganisationDetails(dc: DataConnect, vars: QryUserOrganisationDetailsVariables): QueryPromise<QryUserOrganisationDetailsData, QryUserOrganisationDetailsVariables>;
-
-interface QryAddUserRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryAddUserVariables): MutationRef<QryAddUserData, QryAddUserVariables>;
-  operationName: string;
-}
-export const qryAddUserRef: QryAddUserRef;
-
-export function qryAddUser(vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
-export function qryAddUser(dc: DataConnect, vars: QryAddUserVariables): MutationPromise<QryAddUserData, QryAddUserVariables>;
-
-interface QryEditUserDetailsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryEditUserDetailsVariables): MutationRef<QryEditUserDetailsData, QryEditUserDetailsVariables>;
-  operationName: string;
-}
-export const qryEditUserDetailsRef: QryEditUserDetailsRef;
-
-export function qryEditUserDetails(vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
-export function qryEditUserDetails(dc: DataConnect, vars: QryEditUserDetailsVariables): MutationPromise<QryEditUserDetailsData, QryEditUserDetailsVariables>;
-
-interface QryDeleteAllUsersRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): MutationRef<QryDeleteAllUsersData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): MutationRef<QryDeleteAllUsersData, undefined>;
-  operationName: string;
-}
-export const qryDeleteAllUsersRef: QryDeleteAllUsersRef;
-
-export function qryDeleteAllUsers(): MutationPromise<QryDeleteAllUsersData, undefined>;
-export function qryDeleteAllUsers(dc: DataConnect): MutationPromise<QryDeleteAllUsersData, undefined>;
-
-interface QryDeleteEventsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): MutationRef<QryDeleteEventsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): MutationRef<QryDeleteEventsData, undefined>;
-  operationName: string;
-}
-export const qryDeleteEventsRef: QryDeleteEventsRef;
-
-export function qryDeleteEvents(): MutationPromise<QryDeleteEventsData, undefined>;
-export function qryDeleteEvents(dc: DataConnect): MutationPromise<QryDeleteEventsData, undefined>;
-
-interface QryDeleteUserOrganisationsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): MutationRef<QryDeleteUserOrganisationsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): MutationRef<QryDeleteUserOrganisationsData, undefined>;
-  operationName: string;
-}
-export const qryDeleteUserOrganisationsRef: QryDeleteUserOrganisationsRef;
-
-export function qryDeleteUserOrganisations(): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
-export function qryDeleteUserOrganisations(dc: DataConnect): MutationPromise<QryDeleteUserOrganisationsData, undefined>;
-
-interface MtrDeleteEventUserRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: MtrDeleteEventUserVariables): MutationRef<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: MtrDeleteEventUserVariables): MutationRef<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
-  operationName: string;
-}
-export const mtrDeleteEventUserRef: MtrDeleteEventUserRef;
-
-export function mtrDeleteEventUser(vars: MtrDeleteEventUserVariables): MutationPromise<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
-export function mtrDeleteEventUser(dc: DataConnect, vars: MtrDeleteEventUserVariables): MutationPromise<MtrDeleteEventUserData, MtrDeleteEventUserVariables>;
-
-interface MtrDeleteUserOrganisationRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationRef<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
-  operationName: string;
-}
-export const mtrDeleteUserOrganisationRef: MtrDeleteUserOrganisationRef;
-
-export function mtrDeleteUserOrganisation(vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
-export function mtrDeleteUserOrganisation(dc: DataConnect, vars: MtrDeleteUserOrganisationVariables): MutationPromise<MtrDeleteUserOrganisationData, MtrDeleteUserOrganisationVariables>;
-
-interface QryAddOrganisationRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: QryAddOrganisationVariables): MutationRef<QryAddOrganisationData, QryAddOrganisationVariables>;
-  operationName: string;
-}
-export const qryAddOrganisationRef: QryAddOrganisationRef;
-
-export function qryAddOrganisation(vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
-export function qryAddOrganisation(dc: DataConnect, vars: QryAddOrganisationVariables): MutationPromise<QryAddOrganisationData, QryAddOrganisationVariables>;
-
-interface AddOrganisationEventRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: AddOrganisationEventVariables): MutationRef<AddOrganisationEventData, AddOrganisationEventVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: AddOrganisationEventVariables): MutationRef<AddOrganisationEventData, AddOrganisationEventVariables>;
-  operationName: string;
-}
-export const addOrganisationEventRef: AddOrganisationEventRef;
-
-export function addOrganisationEvent(vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
-export function addOrganisationEvent(dc: DataConnect, vars: AddOrganisationEventVariables): MutationPromise<AddOrganisationEventData, AddOrganisationEventVariables>;
-
-interface MtrAddUserOrganisationRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: MtrAddUserOrganisationVariables): MutationRef<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: MtrAddUserOrganisationVariables): MutationRef<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
-  operationName: string;
-}
-export const mtrAddUserOrganisationRef: MtrAddUserOrganisationRef;
-
-export function mtrAddUserOrganisation(vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
-export function mtrAddUserOrganisation(dc: DataConnect, vars: MtrAddUserOrganisationVariables): MutationPromise<MtrAddUserOrganisationData, MtrAddUserOrganisationVariables>;
-
-interface MtrAddUserToEventRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: MtrAddUserToEventVariables): MutationRef<MtrAddUserToEventData, MtrAddUserToEventVariables>;
-  operationName: string;
-}
-export const mtrAddUserToEventRef: MtrAddUserToEventRef;
-
-export function mtrAddUserToEvent(vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
-export function mtrAddUserToEvent(dc: DataConnect, vars: MtrAddUserToEventVariables): MutationPromise<MtrAddUserToEventData, MtrAddUserToEventVariables>;
 

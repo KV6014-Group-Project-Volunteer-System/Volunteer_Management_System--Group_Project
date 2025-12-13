@@ -29,7 +29,7 @@ export default function AuthenticationPage() {
     });
 
     return () => unsubscribe();
-  }, [navigate, auth]);
+  }, [navigate]);
 
   return (
     <div className="h-screen">

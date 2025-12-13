@@ -49,7 +49,7 @@ export default function OrganisationSearch() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     /**
      * An asynchronous subroutine that gets the list of organisations from the database and sets

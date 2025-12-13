@@ -56,7 +56,7 @@ export default function OrganisationPage() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     // Only set the closest event once the rest are loaded
     useEffect(() => {

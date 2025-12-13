@@ -34,7 +34,7 @@ export default function Menu() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     return (
         <div>

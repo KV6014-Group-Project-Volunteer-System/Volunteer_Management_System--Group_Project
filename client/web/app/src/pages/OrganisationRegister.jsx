@@ -59,7 +59,7 @@ export default function OrganisationRegister() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
 
     async function check_membership() {

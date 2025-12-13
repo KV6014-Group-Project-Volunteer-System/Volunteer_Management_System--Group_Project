@@ -9,7 +9,7 @@ export default function EventLessDetailsWithLink({ event }) {
                 <Link to={`/event/${event.eventID}`}
                     className="text-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-xs inset-ring inset-ring-gray-300 hover:bg-gray-50"
                 >
-                    View More <br className="block sm:hidden" /> Organisation
+                    View More <br className="block sm:hidden" /> Details
                 </Link>
             </div>
         </div>

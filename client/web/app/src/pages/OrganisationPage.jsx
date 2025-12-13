@@ -20,7 +20,6 @@ export default function OrganisationPage() {
 
     const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
-    const [events, set_events] = useState([]);
     const [events_to_show, set_events_to_show] = useState([]);
     const [is_member, set_member] = useState(false);
 
@@ -126,7 +125,6 @@ export default function OrganisationPage() {
 
             set_future_events(future_org_events);
             set_past_events(past_org_events);
-            set_events(events);
 
         } catch (error) {
             set_error({ page: `${error}. Please Try Again.` })

@@ -29,6 +29,7 @@ export default function AnalyticsDashboard() {
 
         return () => unsubscribe();
     }, [navigate]);
+    
     return (
         <div className="mx-auto max-w-md px-4 pb-24 md:max-w-5xl">
             {/* KPI grid */}

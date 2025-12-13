@@ -34,11 +34,11 @@ export default function OrganisationPage() {
         setNav({
             showTop: true,
             showBottom: true,
-            title: null, // Use Null to display org name / logo
+            title: organisation.name, // Use Null to display org name / logo
             leftButton: "back",
             rightButton: null,
         });
-    }, [setNav]);
+    }, [setNav, organisation]);
 
 
     // Get the Current User. If they are not signed in, navigate them to the login page.
@@ -63,10 +63,10 @@ export default function OrganisationPage() {
     useEffect(() => {
         if (future_events.length > 0) {
             set_closest_event(future_events[0]);
-            
+
             // Remove the closest event to avoid duplication
-            set_events_to_show(future_events.slice(1));          
-            
+            set_events_to_show(future_events.slice(1));
+
         }
     }, [future_events, past_events])
 
@@ -138,38 +138,47 @@ export default function OrganisationPage() {
     if (not_found) return <NotFound />
 
     return (
-        <div className="organisation-profile">
+        <>
             {RenderError(error, "page")}
-            <h1 className="header1">{organisation.name}</h1>
-            <div className="basic-details">
-                <label htmlFor="about-us">About Us</label>
-                <p className="description" id="about-us">
-                    {organisation.description}
-                </p>
+            <div className="grid grid-cols-6 gap-6 p-4">
 
-                {!is_member && (
-                    <Link to={"register-form"}>
-                        <button type="button">Apply to Organisation</button>
-                    </Link>
-                )}
-
+                <div className="col-span-2 flex flex-col gap-4">
+                    <img className="rounded-full" src={"https://img.logo.dev/name/" + organisation.name + "?token=pk_fSYrHIIkSGyfuQI7jX2WQw&format=webp&retina=true"} alt={organisation.name + "logo"} />
+                    <a className="text-gray-400 text-xs post" href="https://logo.dev">Logos provided by Logo.dev</a>
+                    {!is_member && (
+                        <Link to={"register-form"}>
+                            <button className="sm:col-span-2 my-3 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                                Apply to Organisation
+                            </button>
+                        </Link>
+                    )}
+                </div>
+                <div className="col-span-4 flex flex-col gap-4">
+                    <label htmlFor="about-us" className="text-lg font-semibold text-gray-900">About Us</label>
+                    <p className="description" id="about-us">
+                        {organisation.description}
+                    </p>
+                </div>
             </div>
 
+
+
             <div className="events">
-                <h2 className="header2">Upcoming Events</h2>
+                <h2 className="text-lg font-semibold">Upcoming Events</h2>
                 {future_events.length === 0 ? (
                     "There are no upcoming events for this organisation"
                 ) : (
                     <>
                         <div className="upcoming-event-singular">
+                            
                             <EventMoreDetails event={closest_event} />
-                        </div>
+                        </div>                
 
                         <div className="upcoming-events-list-less-details">
-                            <ul>
+                            <ul role="list">
                                 {events_to_show.map(event => {
                                     return (
-                                        <li className="list-row" key={event.eventID}>
+                                        <li key={event.eventID} className="flex items-center justify-between gap-x-6 py-2 border-b border-gray-300">
                                             <EventLessDetailsWithLink event={event} />
                                         </li>
                                     )
@@ -182,11 +191,11 @@ export default function OrganisationPage() {
                 }
                 {past_events.length > 0 && (
                     <div className="past-events-list-less-details">
-                        <h2 className="header2">Past Events</h2>
-                        <ul>
+                        <h2 className="text-lg font-semibold">Past Events</h2>
+                        <ul role="list">
                             {past_events.map(event => {
                                 return (
-                                    <li className="list-row" key={event.eventID}>
+                                    <li key={event.eventID} className="flex items-center justify-between gap-x-6 py-2 border-b border-gray-300">
                                         <EventLessDetails event={event} />
                                     </li>
                                 )
@@ -198,6 +207,7 @@ export default function OrganisationPage() {
                 }
 
             </div>
-        </div>
+            
+        </>
     )
 }

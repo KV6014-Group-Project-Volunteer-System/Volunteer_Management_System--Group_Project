@@ -77,7 +77,7 @@ export default function AuthenticationPage() {
             )}
 
             <p className="text-sm text-gray-700 my-4">By clicking continue, you agree to our Terms of Service and Privacy Policy</p>
-            
+
           </div>
         </div>
       </div>

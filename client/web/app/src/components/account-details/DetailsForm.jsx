@@ -314,7 +314,7 @@ export default function DetailsForm({ error, set_error, user, initial_values, se
                                 name="weekly-hour-availability"
                                 type="number"
                                 min="1"
-                                max="48"
+                                max="168"
                                 value={weekly_hour_preferences}
                                 onChange={e => set_weekly_hour_preferences(e.target.value)}
                                 required

@@ -6,7 +6,8 @@ from classes.Endpoint import Endpoint, ClientError
 
 class ProfileDetails(Endpoint):
     def _post(self) -> None:
-        
+        self._set_requires_key()
+
         try:
             request_data = self._request.get_json()
         except Exception as ex:
@@ -31,11 +32,6 @@ class ProfileDetails(Endpoint):
                 errors[key] = f"{key} is required."
             elif parameter == "":
                 errors[key] = f"{key} cannot be null."
-            print(f"Key: {key}, Param: {parameter}")
-
-        for param in request_data:
-            if param not in expected_keys:
-                print(f"Unexpected Key: {param}, (Value: {request_data[param]})")
 
         # Check alphabetical
         if firstname and (not isinstance(firstname, str) or not firstname.isalpha()):
@@ -58,20 +54,17 @@ class ProfileDetails(Endpoint):
         if phone_number:
             try:
                 uk_phone_number: phonenumbers.PhoneNumber = phonenumbers.parse(phone_number, "GB")
-                print(uk_phone_number)
             except NumberParseException as ex:
                 errors["phone_number"] = "Phone number format is invalid for the UK."
             else:    
                 if not phonenumbers.is_valid_number(uk_phone_number):
                     errors["phone_number"] = "Phone number format is invalid."
-                print(carrier.name_for_number(uk_phone_number, "en"))
 
         if qualifications and not isinstance(qualifications, str):
             errors["qualifications"] = "Qualifications must contain letters only."
 
         if weekly_hour_preferences and not isinstance(weekly_hour_preferences, int):
             errors["weekly_hour_preferences"] = "Weekly Hour Preference must be an integer"
-            print(type(weekly_hour_preferences))
             
         if errors:
             raise ClientError(code=400, errors=errors)

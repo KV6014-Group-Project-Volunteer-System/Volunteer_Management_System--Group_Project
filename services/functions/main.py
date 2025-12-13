@@ -11,6 +11,8 @@ from classes.ApiKey import ApiKey
 from classes.ClientError import ClientError
 from classes.ProfileDetails import ProfileDetails
 from classes.OrganisationRegistration import OrganisationRegistration
+import os
+from dotenv import load_dotenv
 
 
 # For cost control, you can set the maximum number of containers that can be
@@ -22,17 +24,8 @@ set_global_options(max_instances=10)
 
 initialize_app()
 
-def cors_response(body, status=200):
-    return https_fn.Response(
-        body,
-        status=status,
-        headers={
-            "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Headers": "*",
-            "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
-        }
-    )
+# Retrieve the API key from the .env file
+API_KEY: str = os.getenv("API_KEY", "invalid")
 
 def get_default_headers(req) -> dict[str, str]:
     allowed_domains: set = {
@@ -60,7 +53,7 @@ def get_default_headers(req) -> dict[str, str]:
 def api_profile_details(req: https_fn.Request) -> https_fn.Response:
     # Make new endpoint class
     try:
-        profile_details = ProfileDetails(req, ApiKey("hello there"))
+        profile_details = ProfileDetails(req, ApiKey(API_KEY))
         data = profile_details.get_data()
         status_code: int = profile_details.get_status_code()
         headers: dict[str, str] = profile_details.get_http_headers()
@@ -85,7 +78,7 @@ def api_profile_details(req: https_fn.Request) -> https_fn.Response:
 def api_organisation_registeration_form(req: https_fn.Request) -> https_fn.Response:
     # Make new endpoint class
     try:
-        profile_details = OrganisationRegistration(req, ApiKey("hello there"))
+        profile_details = OrganisationRegistration(req, ApiKey(API_KEY))
         data = profile_details.get_data()
         status_code: int = profile_details.get_status_code()
         headers: dict[str, str] = profile_details.get_http_headers()

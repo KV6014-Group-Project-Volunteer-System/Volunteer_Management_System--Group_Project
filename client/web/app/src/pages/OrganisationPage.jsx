@@ -44,11 +44,15 @@ export default function OrganisationPage() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
-                set_loading(true);
-                set_user(user);
-                check_membership();
-                load_organisation();
-                set_loading(false);
+                // Run the async functions in order to avoid removing the loading screen too early
+                async function init() {
+                    set_loading(true);
+                    set_user(user);
+                    await check_membership();
+                    await load_organisation();
+                    set_loading(false);
+                }
+                init();
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");

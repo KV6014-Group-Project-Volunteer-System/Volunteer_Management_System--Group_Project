@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import UserDetails from "../components/events/UserDetails";
 import NotFound from "./NotFound";
 import { useNavigate, useParams } from "react-router-dom";
-import { add_user_event, delete_user_event, format_date, format_date_short, format_time, get_event_details, get_user_events_count, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
+import { add_user_event, delete_user_event, format_date_short, format_time, get_event_details, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
 import RenderError from "../errors/RenderError"
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";

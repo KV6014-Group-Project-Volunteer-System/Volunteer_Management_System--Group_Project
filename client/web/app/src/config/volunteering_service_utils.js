@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationDetails, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationDetails, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser, qryUserOrganisationAndEvents } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -191,6 +191,16 @@ export async function get_user_organisation_membership(organisationID) {
 export async function get_user_events() {
     try {
         const result = await qryUserOrganisationEvents()
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+export async function get_user_organisation_events() {
+    try {
+        const result = await qryUserOrganisationAndEvents()
         return result;
     } catch (error) {
         console.log(error)

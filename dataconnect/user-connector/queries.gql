@@ -146,6 +146,27 @@ query qryUserOrganisationEvents @auth(level: USER) {
   }
 }
 
+query qryUserOrganisationAndEvents @auth(level: USER) {
+  tblUsers(where: {userID: {eq_expr: "auth.uid"}}) {
+    userID
+    EventUsers_on_userID {
+      hoursWorked
+      eventID {
+        eventID
+        title
+        startTime
+      }
+    }
+    UserOrganisations_on_userID {
+      preferredWeeklyHours
+      preferredWeeklyDays
+      organisationID {
+        name
+      }
+    }
+  }
+}
+
 query qryEventDetails($eventID: UUID!) @auth(level: USER) {
   Event(key: {eventID: $eventID}) {    
       eventID

@@ -4,7 +4,7 @@ export default function UserDetails({ user, current_user }) {
     return (
         <div className={is_current_user ? "bg-green-100 text-green-800" : "text-gray-900"}>
             {is_current_user && (
-                <span className="ml-2 rounded bg-gray-100 py-0.5 text-xs text-gray-700">
+                <span className="mb-1 inline-block rounded-full bg-green-600 px-3 py-1 text-xs font-bold tracking-wide text-white">
                     You
                 </span>
             )}

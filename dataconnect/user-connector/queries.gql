@@ -163,17 +163,20 @@ query qryEventDetails($eventID: UUID!) @auth(level: USER) {
 }
 }
 
-query qryUsersOnEvent($eventID: UUID!) @auth(level: USER){
+query qryUsersOnEvent($eventID: UUID!) @auth(level: USER) {
   EventUsers(where: {eventIDEventID: {eq: $eventID}}) {
-      volunteerType
-      hoursWorked  
-      userID {
-        userID
-        firstname
-        surname
-        email
-      }      
+    volunteerType
+    hoursWorked
+    userID {
+      userID
+      firstname
+      surname
+      email
+      EventUsers_on_userID(where: {eventID: {endTime: {lt_time: {now: true}}}}) {
+        _count
+      }
     }
+  }
 }
 
 
@@ -194,7 +197,7 @@ query qryUserOrganisationDetails(
         organisationIDOrganisationID: { eq: $organisationID }
       }
     }
-  ) {
+    ) {
     hoursWorked_sum
   }
   UserOrganisation(key: {

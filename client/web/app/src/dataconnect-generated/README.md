@@ -1240,6 +1240,9 @@ export interface QryUsersOnEventData {
       firstname?: string | null;
       surname?: string | null;
       email: string;
+      EventUsers_on_userID: ({
+        _count: number;
+      })[];
     } & tblUser_Key;
   })[];
 }

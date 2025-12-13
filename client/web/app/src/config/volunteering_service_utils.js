@@ -27,6 +27,12 @@ export function format_date(timestamp) {
     return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
 }
 
+/**
+ * Converts a timestamp to a Day, suffix and Month format.
+ * 
+ * @param {string} timestamp A string representing an ISO-8601 date/time.
+ * @return {string} The Day followed by a suffix (such as "st", "nd", "rd", "th") and shortform Month. 
+ */
 export function format_date_short(timestamp) {
     const d = new Date(timestamp);
     const day = d.getDate();

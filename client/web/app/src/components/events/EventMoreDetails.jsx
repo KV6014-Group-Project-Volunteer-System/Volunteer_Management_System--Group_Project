@@ -5,7 +5,7 @@ import { format_date } from "../../config/volunteering_service_utils";
 
 export default function EventMoreDetails({ event }) {
     return (
-        <li key={event.eventID} className="flex items-center justify-between gap-x-6 py-5">
+        <div className="flex items-center justify-between gap-x-6 py-5">
             <div className="min-w-0">
                 <div className="flex items-start">
                     <p className="text-sm/6 font-semibold text-gray-900">{event.title}</p>
@@ -30,7 +30,7 @@ export default function EventMoreDetails({ event }) {
                     {/* View <br className="block sm:hidden"/> Organisation */}
                 </Link>
             </div>
-        </li>
+        </div>
 
     )
 }

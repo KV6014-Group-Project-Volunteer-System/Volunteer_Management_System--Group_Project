@@ -27,6 +27,37 @@ export function format_date(timestamp) {
     return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
 }
 
+/**
+ * Converts a timestamp to a Day, suffix and Month format.
+ * 
+ * @param {string} timestamp A string representing an ISO-8601 date/time.
+ * @return {string} The Day followed by a suffix (such as "st", "nd", "rd", "th") and shortform Month. 
+ */
+export function format_date_short(timestamp) {
+    const d = new Date(timestamp);
+    const day = d.getDate();
+    const month = d.toLocaleDateString("en-GB", { month: "short" });
+
+    // Add a suffix to the date
+    let suffix = "th"
+
+    if (day < 10 || day > 13) {
+        switch (d.getDate % 10) {
+            case 1:
+                suffix = "st";
+                break;
+            case 2:
+                suffix = "nd";
+                break;
+            case 3:
+                suffix = "rd";
+                break;
+        }
+    }
+
+    return `${day}${suffix} ${month}`;
+}
+
 // Handle user authentication state changes
 export const handle_auth_state_change = (auth, set_user) => {
     return onAuthStateChanged(auth, async (user) => {
@@ -174,7 +205,7 @@ export async function get_user_events() {
  */
 export async function check_user_organisation_membership(organisation_id) {
     const membership = await get_user_organisation_membership(organisation_id);
-   
+
     if (membership.data.UserOrganisation !== null) {
         return true;
     }
@@ -233,7 +264,7 @@ export async function add_user_event(eventID, volunteerType, hoursWorked) {
 
 export async function delete_user_event(eventID) {
     try {
-        const result = await mtrDeleteEventUser({eventID});
+        const result = await mtrDeleteEventUser({ eventID });
         return result;
     } catch (error) {
         console.log(error)

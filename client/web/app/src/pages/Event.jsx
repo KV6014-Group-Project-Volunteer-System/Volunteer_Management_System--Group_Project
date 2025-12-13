@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import UserDetails from "../components/events/UserDetails";
 import NotFound from "./NotFound";
 import { useNavigate, useParams } from "react-router-dom";
-import { add_user_event, check_user_organisation_membership, delete_user_event, format_date, format_time, get_event_details, get_user_events_count, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
+import { add_user_event, delete_user_event, format_date, format_date_short, format_time, get_event_details, get_user_events_count, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
 import RenderError from "../errors/RenderError"
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
 import Banner from "../components/general/Banner";
 import LoadingScreen from "../components/LoadingScreen";
+import { useNavigation } from "../contexts/NavigationContext";
 
 export default function EventPage() {
     const navigate = useNavigate();
@@ -28,9 +29,18 @@ export default function EventPage() {
     const [is_registered, set_registered] = useState(false);
     const [loading, set_loading] = useState(true);
 
-    // TODO: get user details to ensure they do not go over their recommended limit
+    const { setNav } = useNavigation();
 
-    // TODO: differ between task and course
+    useEffect(() => {
+        setNav({
+            showTop: true,
+            showBottom: true,
+            title: event.title, // Use Null to display org name / logo
+            leftButton: "back",
+            rightButton: null,
+        });
+    }, [setNav, event]);
+
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -209,78 +219,168 @@ export default function EventPage() {
         )
     }
     return (
-        <>
+        <div className="mx-auto max-w-md px-4 pb-24">
             {RenderError(error, "page")}
-            <div className="event-details">
-                <h1>{event?.title}</h1>
-                <h1>{format_date(event?.startTime)}</h1>
-                <p className="description">{event?.description}</p>
-                {event.type === "Training Session" ? (
-                    <p>Volunteers: {rota_users.length}</p>
-                ) : (
-                    <>
-                        <p className="volunteers-needed">{rota_users.length}/{event.volunteersNeeded} Rota Volunteers</p>
-                        <p className="volunteers-reserved">{reserve_users.length} Reserve Volunteers</p>
-                    </>
-                )}
+            <div className="py-4">
+                <div className="flex items-center gap-3">
+                    <div className="flex w-14 flex-col items-center justify-center rounded-lg bg-green-600 py-2 text-white text-center">
+                        <span className="text-lg font-bold">
+                            {format_date_short(event.startTime)}
+                        </span>
+                    </div>
 
-            </div>
-            <div className="users">
-                <div className="users-rota">
-
-                    {rota_users.length === 0 && (
-                        event.type === "Task"
-                            ? <h2>Rota</h2> && "No users have currently signed up on the rota."
-                            : <h2>Volunteers</h2> && "No users have currently signed up onto this event."
-                    )}
-                    <ul className="rota-list">
-                        {rota_users.map(user => {
-                            return (
-                                <li key={user.userID}>
-                                    <UserDetails user={user} />
-                                </li>
-                            )
-                        })}
-                    </ul>
-                    {
-                        !is_registered &&
-                        <button disabled={rota_users.length === event.volunteersNeeded && rota_users.length !== 0} onClick={() => handle_register("Rota")}>Register for Event</button>
-                    }
-
+                    <div className="flex-1">
+                        <h1 className="text-lg font-semibold leading-tight">
+                            {event?.title}
+                        </h1>
+                        <p className="text-sm text-gray-500">
+                            {format_time(event.startTime)} - {format_time(event.endTime)}
+                        </p>
+                    </div>
                 </div>
 
+                <p className="mt-3 text-sm text-gray-600">
+                    {event?.description}
+                </p>
+            </div>
+            <div className="mb-6 space-y-1 text-sm">
+                {event.type === "Training Session" ? (
+                    <p className="font-medium">
+                        Volunteers: {rota_users.length}
+                    </p>
+                ) : (
+                    <>
+                        <p className="font-medium">{rota_users.length}/{event.volunteersNeeded} Rota Volunteers</p>
+                        <p className="text-gray-600">{reserve_users.length} Reserve Volunteers</p>
+                    </>
+                )}
+            </div>
+
+            <div className="mb-8 divide-y divide-gray-200">
+                <h2 className="mb-2 text-lg font-semibold">Rota</h2>
+
+                {rota_users.length === 0 ? (
+                    <p className="text-sm text-gray-500">
+                        No users have currently signed up.
+                    </p>
+                ) : (
+                    <ul className="space-y-2">
+                        {rota_users.map(volunteer => (
+                            <li key={volunteer.userID}>
+                                <UserDetails user={volunteer} current_user={user} />
+                            </li>
+                        ))}
+                    </ul>
+                )}
+                {!is_registered &&
+                    <button
+                        disabled={rota_users.length === event.volunteersNeeded && rota_users.length !== 0}
+                        onClick={() => handle_register("Rota")}
+                        className="
+                            mt-4 w-full rounded-lg bg-blue-600 py-2 text-white
+                            transition-colors
+                            hover:bg-blue-700
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+                            active:bg-blue-800
+                            disabled:bg-gray-300 disabled:cursor-not-allowed
+                        "
+                    >
+                        Register for Event
+                    </button>
+                }
+
                 {event.type !== "Training Session" && (
-                    <div className="users-reserve">
-                        <h2>Reserves</h2>
-                        {reserve_users.length === 0 && "No users have currently signed up as a reserve."}
-                        <ul className="reserve-list">
-                            {reserve_users.map(user => (
-                                <li key={user.userID}>
-                                    <UserDetails user={user} />
-                                </li>
-                            ))}
-                        </ul>
+                    <div className="mb-8 divide-y divide-gray-200">
+                        <h2 className="mb-2 text-lg font-semibold">Reserves</h2>
+
+                        {reserve_users.length === 0 ? (
+                            <p className="text-sm text-gray-500">
+                                No users have currently signed up as reserves.
+                            </p>
+                        ) : (
+                            <ul className="space-y-2">
+                                {reserve_users.map(volunteer => (
+                                    <li key={volunteer.userID}>
+                                        <UserDetails user={volunteer} current_user={user}/>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
                         {!is_registered && (
-                            <button onClick={() => handle_register("Reserve")}>
-                                Register for Event
+                            <button
+                                onClick={() => handle_register("Reserve")}
+                                className="
+                                    mt-4 w-full rounded-lg bg-gray-600 py-2 text-white
+                                    transition-colors
+                                    hover:bg-gray-700
+                                    focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2
+                                    active:bg-gray-800
+                                "
+                            >
+                                Become a Reserve
                             </button>
                         )}
                     </div>
                 )}
+
                 {show_confirmation && (
-                    <div className="confirmation-modal">
-                        <p>
-                            This event is {pending_hours_worked.toFixed(1)} hours long, which exceeds your current preferred weekly hours ({user.preferredWeeklyHours}) plus hours you have worked already this week ({user.hoursWorkedAlready}). Do you want to proceed anyways?
-                        </p>
-                        <button onClick={() => add_user_to_event(pending_volunteer_type, pending_hours_worked)}>
-                            Yes, proceed
-                        </button>
-                        <button onClick={() => set_show_confirmation(false)}>No, cancel</button>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+                        <div className="w-full max-w-sm rounded-lg bg-white p-4">
+                            <p className="mb-4 text-sm text-gray-700">
+                                This event is {pending_hours_worked.toFixed(1)} hours long, which
+                                exceeds your preferred weekly hours ({user.preferredWeeklyHours})
+                                plus hours already worked ({user.hoursWorkedAlready}). Proceed anyway?
+                            </p>
+
+                            <div className="flex gap-2">
+                                <button
+                                    onClick={() =>
+                                        add_user_to_event(pending_volunteer_type, pending_hours_worked)
+                                    }
+                                    className="
+                                        mt-4 w-full rounded-lg bg-blue-600 py-2 text-white
+                                        transition-colors
+                                        hover:bg-blue-700
+                                        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+                                        active:bg-blue-800
+                                        disabled:bg-gray-300 disabled:cursor-not-allowed
+                                    "
+                                >
+                                    Yes
+                                </button>
+                                <button
+                                    onClick={() => set_show_confirmation(false)}
+                                    className="
+                                        mt-4 w-full rounded-lg border border-gray-300 py-2 text-gray-700
+                                        transition-colors
+                                        hover:bg-gray-100
+                                        focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2
+                                        active:bg-gray-200
+                                    "
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 )}
-                {is_registered &&
-                    <button onClick={() => handle_unregister()}>Unregister for Event</button>
-                }
+
+                {is_registered && (
+                    <button
+                        onClick={() => handle_unregister()}
+                        className="
+                            w-full rounded-lg bg-red-100 py-2 text-red-700
+                            transition-colors
+                            hover:bg-red-200
+                            focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2
+                            active:bg-red-300
+                        "
+                    >
+                        Unregister from Event
+                    </button>
+                )}
+
                 {successful_register_form && (
                     <Banner type="success"> You have been successfully registered to {event.title}.</Banner>
                 )
@@ -291,6 +391,6 @@ export default function EventPage() {
                 }
                 {RenderError(error, "form")}
             </div>
-        </>
+        </div>
     )
 }

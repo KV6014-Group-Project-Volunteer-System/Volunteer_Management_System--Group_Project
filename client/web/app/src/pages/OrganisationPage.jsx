@@ -143,7 +143,11 @@ export default function OrganisationPage() {
             <div className="grid grid-cols-6 gap-6 p-4">
 
                 <div className="col-span-2 flex flex-col gap-4">
-                    <img className="rounded-full" src={"https://img.logo.dev/name/" + organisation.name + "?token=pk_fSYrHIIkSGyfuQI7jX2WQw&format=webp&retina=true"} alt={organisation.name + "logo"} />
+                    <img
+                        className="aspect-square w-24 sm:w-32 md:w-40 lg:w-48 rounded-full object-contain mx-auto"
+                        src={"https://img.logo.dev/name/" + organisation.name + "?token=pk_fSYrHIIkSGyfuQI7jX2WQw&format=webp&retina=true"}
+                        alt={organisation.name + "logo"}
+                    />
                     <a className="text-gray-400 text-xs post" href="https://logo.dev">Logos provided by Logo.dev</a>
                     {!is_member && (
                         <Link to={"register-form"}>
@@ -170,9 +174,9 @@ export default function OrganisationPage() {
                 ) : (
                     <>
                         <div className="upcoming-event-singular">
-                            
+
                             <EventMoreDetails event={closest_event} />
-                        </div>                
+                        </div>
 
                         <div className="upcoming-events-list-less-details">
                             <ul role="list">
@@ -207,7 +211,7 @@ export default function OrganisationPage() {
                 }
 
             </div>
-            
+
         </>
     )
 }

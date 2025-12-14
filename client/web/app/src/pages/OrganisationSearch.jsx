@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom";
 import { get_organisations } from "../config/volunteering_service_utils";
-import FormFieldError from "../errors/FormFieldError";
 import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
@@ -29,7 +28,7 @@ export default function OrganisationSearch() {
         setNav({
             showTop: true,
             showBottom: true,
-            title: "Organization Search", // Use Null to display org name / logo
+            title: "Organisation Search", // Use Null to display org name / logo
             leftButton: "back",
             rightButton: null,
         });

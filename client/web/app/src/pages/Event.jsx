@@ -323,7 +323,8 @@ export default function EventPage() {
                             <p className="mb-4 text-sm text-gray-700">
                                 This event is {pending_hours_worked.toFixed(1)} hours long, which
                                 exceeds your preferred weekly hours ({user.preferredWeeklyHours})
-                                plus hours already worked ({user.hoursWorkedAlready}). Proceed anyway?
+                                taking into account your hours already worked ({user.hoursWorkedAlready}). 
+                                Proceed anyway?
                             </p>
 
                             <div className="flex gap-2">

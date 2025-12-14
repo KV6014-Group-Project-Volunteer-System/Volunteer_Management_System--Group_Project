@@ -26,6 +26,9 @@ query qryUserDetails @auth(level: USER) {
     qualifications
     surname
     weeklyHourPreference
+    UserOrganisations_on_userID {
+      preferredWeeklyHours_sum
+  }
   }
 }
 

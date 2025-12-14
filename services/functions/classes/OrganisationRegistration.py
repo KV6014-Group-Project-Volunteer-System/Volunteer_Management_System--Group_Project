@@ -13,9 +13,11 @@ class OrganisationRegistration(Endpoint):
 
         preferred_hours: int = (request_data.get("preferred_hours") or 0)
         preferred_days: list[str] = (request_data.get("preferred_days") or [])
+        specified_account_hours: int = (request_data.get("specified_account_hours") or 0)
+        total_account_hours: int = (request_data.get("total_account_hours") or 0)
 
         # Check for nulls (could be a set comparison)
-        expected_keys: list[str] = ["preferred_hours", "preferred_days"]
+        expected_keys: list[str] = ["preferred_hours", "preferred_days", "specified_account_hours", "total_account_hours"]
 
         #TODO: Put this check into a function in the parent class
         for key in expected_keys:
@@ -29,6 +31,10 @@ class OrganisationRegistration(Endpoint):
             errors["preferred_hours"] = "Your Availability must be an integer."
         elif preferred_hours == 0:
             errors["preferred_hours"] = "Your Availability must be more than 0 hours."
+        elif preferred_hours > specified_account_hours:
+            errors["preferred_hours"] = f"Your Organisation Availability ({preferred_hours}) cannot be more than your overall weekly hour availability ({specified_account_hours})."
+        elif preferred_hours + total_account_hours > specified_account_hours:
+            errors["preferred_hours"] = f"Registering with this organisation at {preferred_hours} hours a week will exceed your account's set weekly hour availability. Current Total: {total_account_hours} hours. Limit: {specified_account_hours} hours."
 
         if len(preferred_days) != 0:
             for day in preferred_days:

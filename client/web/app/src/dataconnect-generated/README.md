@@ -231,6 +231,9 @@ export interface QryUserDetailsData {
     qualifications?: string | null;
     surname?: string | null;
     weeklyHourPreference?: number | null;
+    UserOrganisations_on_userID: ({
+      preferredWeeklyHours_sum?: number | null;
+    })[];
   } & tblUser_Key;
 }
 ```

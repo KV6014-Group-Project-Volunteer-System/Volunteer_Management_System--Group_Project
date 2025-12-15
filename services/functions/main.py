@@ -14,7 +14,6 @@ from classes.OrganisationRegistration import OrganisationRegistration
 import os
 from dotenv import load_dotenv
 
-
 # For cost control, you can set the maximum number of containers that can be
 # running at the same time. This helps mitigate the impact of unexpected
 # traffic spikes by instead downgrading performance. This limit is a per-function

@@ -29,14 +29,17 @@ class ApiKey:
         # Extract and decode the API Key
         client_key = authorization_header[6:]
 
+        print(client_key)
+
         try:
             decoded_client_key = base64.b64decode(client_key).decode("utf-8")
         except:
             raise ClientError(f"The authorization key used is in an invalid format ({client_key}).", 401)
+        print(decoded_client_key)
+        print(self.__api_key)
         
-
         # Verify API key
         if self.__api_key != decoded_client_key:
-            raise ClientError(f"The authorization key used is invalid ({client_key}).", 401)
+            raise ClientError(f"The authorization key used is invalid ({client_key}). Got: {decoded_client_key}; Expected: {self.__api_key}", 401)
 
         return True

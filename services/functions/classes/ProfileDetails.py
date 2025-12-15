@@ -47,7 +47,7 @@ class ProfileDetails(Endpoint):
             errors["date_of_birth"] = "Date of Birth cannot be in the future."
         # TODO: choose a different method as utcnow is deprecated
 
-        uk_postcode_format: str = r"^[A-Za-z][A-Za-z]\d\d?\s?\d[A-Za-z][A-Za-z]$"
+        uk_postcode_format: str = r"^([A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}|GIR ?0A{2})$"
         if postcode and not re.match(uk_postcode_format, postcode): # type: ignore
             errors["postcode"] = "Postcode format is invalid."
         
@@ -64,7 +64,9 @@ class ProfileDetails(Endpoint):
             errors["qualifications"] = "Qualifications must contain letters only."
 
         if weekly_hour_preferences and not isinstance(weekly_hour_preferences, int):
-            errors["weekly_hour_preferences"] = "Weekly Hour Preference must be an integer"
+            errors["weekly_hour_preferences"] = "Weekly Hour Preference must be an integer."
+        elif weekly_hour_preferences and weekly_hour_preferences > 168:
+            errors["weekly_hour_preferences"] = "Weekly Hour Preference cannot exceed the amount of hours in a week (168)."
             
         if errors:
             raise ClientError(code=400, errors=errors)

@@ -19,7 +19,7 @@ API_KEY: str = os.getenv("API_KEY", "invalid")
 class OrganisationRegistrationTestCase(TestCase):  
     def test_successful_organisation_registration(self):
         payload = {
-            "preferred_hours": 24,
+            "preferred_hours": 18,
             "preferred_days": "Monday, Tuesday",
             "specified_account_hours": 20,
             "total_account_hours": 0
@@ -47,10 +47,10 @@ class OrganisationRegistrationTestCase(TestCase):
 
     def test_extreme_organisation_registration(self):
         payload = {
-            "preferred_hours": 28,
+            "preferred_hours": 18,
             "preferred_days": "Monday, Tuesday",
             "specified_account_hours": 20,
-            "total_account_hours": 0
+            "total_account_hours": 8
         }
 
         req: DummyRequest = DummyRequest("POST", payload=payload)       

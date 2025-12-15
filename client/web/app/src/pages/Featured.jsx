@@ -1,38 +1,72 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { useEffect, useState } from "react";
+import EventMoreDetails from "../components/events/EventMoreDetails"
 import { auth } from "../config/firebase_config";
 import { get_user_events } from "../config/volunteering_service_utils";
 import { Link, useNavigate } from "react-router-dom";
+import RenderError from "../errors/RenderError";
+import { DynamicFilter } from "../components/DynamicFilter";
+import { apply_filters, generate_date_filter_criteria, generate_filter_criteria, get_date_bucket } from "../utils/filtering";
 import LoadingScreen from "../components/LoadingScreen";
 import { useNavigation } from "../contexts/NavigationContext";
-import { get_date_bucket, apply_filters } from "../utils/filtering";
 import Banner from "../components/general/Banner";
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 
+//TODO: Implement this page
 export default function Featured() {
     const navigate = useNavigate();
+    const [user, set_user] = useState("");
+    const [error, set_error] = useState(null);
     const [loading, set_loading] = useState(true);
+
     const [events, set_events] = useState([]);
+    const [organisation_filter_criteria, set_organisation_filter_criteria] = useState([]);
+    const [date_filter_criteria, set_date_filter_criteria] = useState([]);
 
     const { setNav } = useNavigation();
 
-    // --- Navigation Bar (WIZARD OF OZ FILTER BUTTON) ---
+    // --- Example Events (UI Design Mode) ---
+    const exampleEvents = [
+        {
+            title: "Tree Planting",
+            organisationName: "Green Park",
+            description: "Plant trees with a group of thirty!",
+            startTime: "14th November",
+            locationAddress: "Green Park",
+            type: "Volunteering"
+        },
+        {
+            title: "Food Drive",
+            organisationName: "Helping Hands",
+            description: "Support your community by distributing food parcels.",
+            startTime: "20th November",
+            locationAddress: "Town Hall",
+            type: "Volunteering"
+        }
+    ];
+
     useEffect(() => {
         setNav({
             showTop: true,
             showBottom: true,
-            title: "Featured",
-            leftButton: "filter",     //  filter button does nothing now
+            title: null, // Use Null to display org name / logo
+            leftButton: "filter",
             rightButton: "messages",
         });
     }, [setNav]);
 
-    // --- Authentication ---
+
+
+    // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
+                set_loading(true);
+                set_user(user);
                 load_events();
+                set_loading(false);
             } else {
+                // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
             }
         });
@@ -40,13 +74,16 @@ export default function Featured() {
         return () => unsubscribe();
     }, [navigate]);
 
-    // --- Load Real Events (kept minimal) ---
+
+    /**
+     * Loads all the events from the organisations the user is a part of.
+     */
     async function load_events() {
         try {
             const result = await get_user_events();
 
+            // If the user is not apart of any organisation
             if (result.data.tblUsers.length === 0) {
-                set_loading(false);
                 return;
             }
 
@@ -63,17 +100,21 @@ export default function Featured() {
                     eventID: event.eventID,
                     organisationName: org.name,
                     title: event.title,
-                    description: event.description,
+                    type: event.type,
                     startTime: event.startTime,
+                    endTime: event.endTime,
+                    description: event.description,
                     locationAddress: event.locationAddress,
                     date_bucket: get_date_bucket(event),
                     is_registered: registeredEventIDs.has(event.eventID)
                 }));
             });
 
-            const upcoming = all_events
-                .filter(e => new Date(e.startTime) >= new Date())
-                .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+            // Remove dates in the past
+            const upcoming_events = all_events.filter(event => new Date(event.startTime) >= new Date());
+
+            // Order the events by start time
+            upcoming_events.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
 
             console.log(upcoming_events);
             set_events(upcoming_events);
@@ -95,31 +136,13 @@ export default function Featured() {
             set_date_filter_criteria(generate_date_filter_criteria(events));
         }
 
-        set_loading(false);
-    }
+    }, [events]);
+
+    let filtered_events = apply_filters(events, organisation_filter_criteria, "organisationName");
+
+    filtered_events = apply_filters(filtered_events, date_filter_criteria, "date_bucket");
 
     if (loading) return <LoadingScreen />;
-
-    // --- Example Events (UI Design Mode) ---
-    const exampleEvents = [
-        {
-            title: "Tree Planting",
-            organisationName: "Green Park",
-            description: "Plant trees with a group of thirty!",
-            startTime: "14th November",
-            locationAddress: "Green Park",
-        },
-        {
-            title: "Food Drive",
-            organisationName: "Helping Hands",
-            description: "Support your community by distributing food parcels.",
-            startTime: "20th November",
-            locationAddress: "Town Hall",
-        }
-    ];
-
-    // Real events if available, otherwise UI examples
-    const displayEvents = events.length > 0 ? events : exampleEvents;
 
     return (
         <div className="flex flex-col p-4 space-y-4">
@@ -131,8 +154,24 @@ export default function Featured() {
             </Link>
 
             <div className="events">
+                <h2 className="text-xl font-bold mb-2">Featured Events</h2>
                 {events.length === 0 ? (
-                    <Banner type="info">There are no upcoming events for any organisations you are a part of.</Banner>
+                    <>
+                    <Banner type="info">There are no featured events for any organisations you are a part of. Below are examples.</Banner>
+                    <br />
+                    <div className="events-list">
+                            <ul>
+                                {
+                                    exampleEvents.map((event, index) => (
+                                        <li className="list-row" key={event.eventID}>
+                                            <p>{event.organisationName} | {event.type}</p>
+                                            <EventMoreDetails event={event} />
+                                        </li>
+                                    ))
+                                }
+                            </ul>
+                    </div>
+                    </>
                 ) : (
                     <>
                         <div className="events-list">
@@ -148,42 +187,26 @@ export default function Featured() {
                             </ul>
                         </div>
 
-            {/* Title */}
-            <h2 className="text-xl font-bold mb-2">Upcoming Events</h2>
+                        <div className="filter">
+                            <h1>Filter</h1>
+                            <div className="filter-organisation">
+                                <h2>Organisation</h2>
+                                <ul>
+                                    <DynamicFilter filter_criteria={organisation_filter_criteria} set_filter_criteria={set_organisation_filter_criteria} />
+                                </ul>
+                            </div>
+                            <div className="filter-date">
+                                <h2>Date</h2>
+                                <ul>
+                                    <DynamicFilter filter_criteria={date_filter_criteria} set_filter_criteria={set_date_filter_criteria} />
+                                </ul>
+                            </div>
 
-            {/* Message only shown when using example events */}
-            {events.length === 0 && (
-                <div className="text-gray-500 mb-2">Showing example events…</div>
-            )}
 
-            {/* Event Cards */}
-            <div className="space-y-4 mt-4">
-                {displayEvents.map((event, index) => (
-                    <div
-                        key={index}
-                        className="bg-white p-4 rounded-xl shadow flex justify-between items-start border border-gray-200"
-                    >
-                        {/* Event Details */}
-                        <div className="w-3/4">
-                            <p className="font-semibold text-gray-900 flex items-center gap-2">
-                                ⭐ {event.title}
-                            </p>
-                            <p className="text-sm text-gray-600">
-                                {event.organisationName} • {event.startTime}
-                            </p>
-                            <p className="text-sm text-gray-600">{event.locationAddress}</p>
-                            <p className="text-sm text-gray-700 mt-1 line-clamp-2">
-                                {event.description}
-                            </p>
                         </div>
-
-                        {/* Right Button - Wizard of Oz */}
-                        <button className="bg-green-400 hover:bg-green-500 text-white px-4 py-1 rounded-lg shadow">
-                            Button
-                        </button>
-                    </div>
-                ))}
+                    </>
+                )}
             </div>
         </div>
-    );
+    )
 }

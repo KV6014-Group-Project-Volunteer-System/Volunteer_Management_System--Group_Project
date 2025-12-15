@@ -15,9 +15,12 @@ export class BackendRequest {
      */
     constructor(url_path, body_data) {
         // Pre-defined Variables
-        this.backend_key = null; //TODO: set this key
+        this.backend_key = "QUl6YVN5QWQ5UDVTbGxtaXFyV0t3bnh3eDMxRjJaSnpyamZrZzhB";
         this.backend_URI = backend_URI();
-        this.headers = { "Content-Type": "application/json" };
+        this.headers = { 
+            "Content-Type": "application/json", 
+            "Authorization": `Bearer ${this.backend_key}`
+        };
 
         // Request-specific Variables
         this.url_path = url_path;

@@ -19,25 +19,27 @@ class ApiKey:
             authorization_header = request_headers["authorization"]
         else:
             raise ClientError("Authorization Header is not found.", 401)
-            return False
         
         # Check if the bearer token is present
         header = authorization_header[0:6]
 
         if header != "Bearer":
             raise ClientError(f"Invalid Authorization Header: {header}.", 400)
-            return False
         
         # Extract and decode the API Key
         client_key = authorization_header[6:]
 
-        if client_key[-1] != "=":
-            raise ClientError(f"The authorization key used is in an invalid format ({client_key}).", 401)
-        decoded_client_key = base64.b64decode(client_key).decode("utf-8")
+        print(client_key)
 
+        try:
+            decoded_client_key = base64.b64decode(client_key).decode("utf-8")
+        except:
+            raise ClientError(f"The authorization key used is in an invalid format ({client_key}).", 401)
+        print(decoded_client_key)
+        print(self.__api_key)
+        
         # Verify API key
         if self.__api_key != decoded_client_key:
-            raise ClientError(f"The authorization key used is invalid ({client_key}).", 401)
-            return False
+            raise ClientError(f"The authorization key used is invalid ({client_key}). Got: {decoded_client_key}; Expected: {self.__api_key}", 401)
 
         return True

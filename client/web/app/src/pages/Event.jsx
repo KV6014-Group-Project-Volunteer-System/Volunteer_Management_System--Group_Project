@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import UserDetails from "../components/events/UserDetails";
 import NotFound from "./NotFound";
 import { useNavigate, useParams } from "react-router-dom";
-import { add_user_event, delete_user_event, format_date, format_date_short, format_time, get_event_details, get_user_events_count, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
+import { add_user_event, delete_user_event, format_date_short, format_time, get_event_details, get_user_organisation_membership, get_users_on_event } from "../config/volunteering_service_utils"
 import RenderError from "../errors/RenderError"
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
@@ -121,25 +121,18 @@ export default function EventPage() {
         try {
             const result = await get_users_on_event(event_id);
             const users = result?.data.EventUsers;
+            console.log(users)
 
             // Flatten the array to get just a user
             let all_users = users.map(user => ({
                 ...user.userID,               // firstname, surname, userID
                 volunteerType: user.volunteerType,
-                hoursWorked: user.hoursWorked
+                hoursWorked: user.hoursWorked,
+                events_count: user.userID.EventUsers_on_userID[0]._count
             }));
 
-            // Query the database for the number of event completed by each user
-            // Unforntunately, this will result in N+1 querying. However, Data Connect just doesn't provide
-            // a way to have field attributes as queries.
+            // Check whether the user is already registered to the task
             for (let i = 0; i < all_users.length; i++) {
-                const user_events_count = await get_user_events_count(all_users[i].userID);
-
-                all_users[i] = {
-                    ...all_users[i],
-                    events_count: user_events_count?.data.EventUsers[0]._count
-                };
-
                 if (all_users[i].userID === current_user.uid) {
                     set_registered(true);
                 }
@@ -330,7 +323,8 @@ export default function EventPage() {
                             <p className="mb-4 text-sm text-gray-700">
                                 This event is {pending_hours_worked.toFixed(1)} hours long, which
                                 exceeds your preferred weekly hours ({user.preferredWeeklyHours})
-                                plus hours already worked ({user.hoursWorkedAlready}). Proceed anyway?
+                                taking into account your hours already worked ({user.hoursWorkedAlready}). 
+                                Proceed anyway?
                             </p>
 
                             <div className="flex gap-2">

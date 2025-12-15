@@ -11,6 +11,8 @@ import RootLayout from "./layout/RootLayout";
 import Featured from "./pages/Featured";
 import { NavigationProvider } from "./contexts/NavigationContext";
 import Event from "./pages/Event";
+import AnalyticsDashboard from "./pages/AnalyticsDashboard";
+import RetrospectiveLogTask from "./pages/RetrospectiveLogTask";
 
 export default function App() {
     return (
@@ -31,7 +33,10 @@ export default function App() {
                         <Route path="/search/organisation/:organisation_id/register-form" element={<OrganisationRegister />} />
                         <Route path="/event/:event_id" element={<Event />} />
                         <Route path="/menu" element={<Menu />} />
-                        <Route path="/featured" element={<Featured />} />               
+                        <Route path="/featured" element={<Featured />} />  
+                        <Route path="/my-account/analytics-dashboard" element={<AnalyticsDashboard />} />
+                        <Route path="retrospective-log-tasks" element={<RetrospectiveLogTask />} />              
+
                     </Route>
 
                 </Routes>

@@ -2,6 +2,7 @@ from classes.Endpoint import Endpoint, ClientError
 
 class OrganisationRegistration(Endpoint):
     def _post(self) -> None:
+        self._set_requires_key()
 
         try:
             request_data = self._request.get_json()
@@ -12,9 +13,11 @@ class OrganisationRegistration(Endpoint):
 
         preferred_hours: int = (request_data.get("preferred_hours") or 0)
         preferred_days: list[str] = (request_data.get("preferred_days") or [])
+        specified_account_hours: int = (request_data.get("specified_account_hours") or 0)
+        total_account_hours: int = (request_data.get("total_account_hours") or 0)
 
         # Check for nulls (could be a set comparison)
-        expected_keys: list[str] = ["preferred_hours", "preferred_days"]
+        expected_keys: list[str] = ["preferred_hours", "preferred_days", "specified_account_hours", "total_account_hours"]
 
         #TODO: Put this check into a function in the parent class
         for key in expected_keys:
@@ -23,31 +26,24 @@ class OrganisationRegistration(Endpoint):
                 errors[key] = f"{key} is required."
             elif parameter == "":
                 errors[key] = f"{key} cannot be null."
-            print(f"Key: {key}, Param: {parameter}")
 
-        for param in request_data:
-            if param not in expected_keys:
-                print(f"Unexpected Key: {param}, (Value: {request_data[param]})")
-
-        print("Preferred Hours Type: ", type(preferred_hours))
-        print(preferred_hours == 0)
         if preferred_hours and not isinstance(preferred_hours, int):
             errors["preferred_hours"] = "Your Availability must be an integer."
         elif preferred_hours == 0:
             errors["preferred_hours"] = "Your Availability must be more than 0 hours."
+        elif preferred_hours > specified_account_hours:
+            errors["preferred_hours"] = f"Your Organisation Availability ({preferred_hours}) cannot be more than your overall weekly hour availability ({specified_account_hours})."
+        elif preferred_hours + total_account_hours > specified_account_hours:
+            errors["preferred_hours"] = f"Registering with this organisation at {preferred_hours} hours a week will exceed your account's set weekly hour availability. Current Total: {total_account_hours} hours. Limit: {specified_account_hours} hours."
 
         if len(preferred_days) != 0:
             for day in preferred_days:
                 if not isinstance(day, str):
-                    print(type(day))
                     errors["preferred_days"] = "Each of your prefered days must only contain letters."
                 elif day == "":
                     errors["preferred_days"] = "Cannot contain nulls."
-                print(day)
         else:
             errors["preferred_days"] = "At least one day must be picked."
-
-        #TODO: Finish this
 
         if errors:
             raise ClientError(code=400, errors=errors)

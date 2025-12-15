@@ -20,7 +20,6 @@ export default function OrganisationPage() {
 
     const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
-    const [events, set_events] = useState([]);
     const [events_to_show, set_events_to_show] = useState([]);
     const [is_member, set_member] = useState(false);
 
@@ -45,11 +44,15 @@ export default function OrganisationPage() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
-                set_loading(true);
-                set_user(user);
-                check_membership();
-                load_organisation();
-                set_loading(false);
+                // Run the async functions in order to avoid removing the loading screen too early
+                async function init() {
+                    set_loading(true);
+                    set_user(user);
+                    await check_membership();
+                    await load_organisation();
+                    set_loading(false);
+                }
+                init();
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -57,7 +60,7 @@ export default function OrganisationPage() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     // Only set the closest event once the rest are loaded
     useEffect(() => {
@@ -126,7 +129,6 @@ export default function OrganisationPage() {
 
             set_future_events(future_org_events);
             set_past_events(past_org_events);
-            set_events(events);
 
         } catch (error) {
             set_error({ page: `${error}. Please Try Again.` })

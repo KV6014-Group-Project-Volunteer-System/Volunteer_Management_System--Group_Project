@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { auth } from '../config/firebase_config';
 import { onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
-import { get_user_details } from "../config/volunteering_service_utils";
+import { format_date, get_user_details, get_user_events, get_user_organisation_events } from "../config/volunteering_service_utils";
 import DetailsForm from "../components/account-details/DetailsForm";
 import { useNavigation } from "../contexts/NavigationContext";
 import Banner from "../components/general/Banner";
@@ -33,6 +33,7 @@ export default function AccountDetails() {
             if (user) {
                 set_user(user);
                 load_user_profile();
+                load_user_details()
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -40,16 +41,14 @@ export default function AccountDetails() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
-    // Load the field from the database should it exist
     async function load_user_profile() {
         try {
             const details = await get_user_details();
             set_user_details(details?.data.tblUser);
         } catch (error) {
             console.log("Error loading user profile: ", error);
-            
         }
     }
 

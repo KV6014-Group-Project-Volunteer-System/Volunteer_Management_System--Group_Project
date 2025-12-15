@@ -52,7 +52,7 @@ export default function Featured() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
 
     /**

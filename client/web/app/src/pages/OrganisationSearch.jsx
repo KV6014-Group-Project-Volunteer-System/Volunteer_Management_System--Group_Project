@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom";
 import { get_organisations } from "../config/volunteering_service_utils";
-import FormFieldError from "../errors/FormFieldError";
 import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../config/firebase_config";
@@ -16,8 +15,10 @@ export default function OrganisationSearch() {
     const navigate = useNavigate();
     const [organisations, set_organisations] = useState([]);
     const [filter_criteria, set_filter_criteria] = useState([]);
-    const [loading, set_loading] = useState(true);
+    const [sort_order, set_sort_order] = useState("asc"); 
 
+
+    const [loading, set_loading] = useState(true);
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
 
@@ -27,13 +28,12 @@ export default function OrganisationSearch() {
         setNav({
             showTop: true,
             showBottom: true,
-            title: "Organization Search", // Use Null to display org name / logo
+            title: "Organisation Search", // Use Null to display org name / logo
             leftButton: "back",
             rightButton: null,
         });
     }, [setNav]);
 
-    //TODO: decompose this UI into multiple components
     // Get the Current User. If they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -49,7 +49,7 @@ export default function OrganisationSearch() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     /**
      * An asynchronous subroutine that gets the list of organisations from the database and sets
@@ -74,7 +74,13 @@ export default function OrganisationSearch() {
         set_filter_criteria(generate_filter_criteria(organisations, "type"));
     }, [organisations]);
 
-    const filtered_organisations = apply_filters(organisations, filter_criteria, "type");
+    let filtered_organisations = apply_filters(organisations, filter_criteria, "type");
+
+    filtered_organisations = filtered_organisations.sort((a, b) => {
+        return sort_order === "asc"
+            ? a.name.localeCompare(b.name)
+            : b.name.localeCompare(a.name);
+    });
 
     if (loading) return <LoadingScreen />;
 
@@ -104,21 +110,46 @@ export default function OrganisationSearch() {
                                 <Link to={`/search/organisation/${organisation.organisationID}`}
                                     className="text-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-xs inset-ring inset-ring-gray-300 hover:bg-gray-50"
                                 >
-                                    View <br className="block sm:hidden"/> Organisation
+                                    View <br className="block sm:hidden" /> Organisation
                                 </Link>
                             </div>
                         </li>
                     ))}
                 </ul>
                 <br />
-                    <h2 className="pb-2">Filters</h2>
-                    <fieldset>
-                        <legend className="text-base font-semibold text-gray-900">Organisation Type</legend>
-                        <div className="mt-4 divide-y divide-gray-200 border-t border-b border-gray-200">
-                            <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
-                        </div>
-                    </fieldset>
-                </>
+                <h2 className="pb-2">Filters</h2>
+                <fieldset>
+                    <legend className="text-base font-semibold text-gray-900">Organisation Type</legend>
+                    <div className="mt-4 divide-y divide-gray-200 border-t border-b border-gray-200">
+                        <DynamicFilter filter_criteria={filter_criteria} set_filter_criteria={set_filter_criteria} />
+                    </div>
+                </fieldset>
+                <div className="my-4">
+                    <h2 className="text-lg font-semibold">Sort By</h2>
+                    <div className="flex gap-4">
+                        <label className="flex items-center gap-2">
+                            <input
+                                type="radio"
+                                name="sort_order"
+                                value="asc"
+                                checked={sort_order === "asc"}
+                                onChange={() => set_sort_order("asc")}
+                            />
+                            A-Z
+                        </label>
+                        <label className="flex items-center gap-2">
+                            <input
+                                type="radio"
+                                name="sort_order"
+                                value="desc"
+                                checked={sort_order === "desc"}
+                                onChange={() => set_sort_order("desc")}
+                            />
+                            Z-A
+                        </label>
+                    </div>
+                </div>
             </>
-            )
+        </>
+    )
 }

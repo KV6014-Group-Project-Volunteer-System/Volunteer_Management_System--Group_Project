@@ -52,7 +52,7 @@ export default function Featured() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
 
     /**
@@ -75,7 +75,6 @@ export default function Featured() {
 
             const all_events = user.UserOrganisations_on_userID.flatMap(user_organisation => {
                 const org = user_organisation.organisationID;
-                console.log("Organisation: ", org)
 
                 return org.Events_on_organisationID.map(event => ({
                     eventID: event.eventID,

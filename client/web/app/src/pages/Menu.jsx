@@ -34,7 +34,7 @@ export default function Menu() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     return (
         <div>
@@ -51,6 +51,16 @@ export default function Menu() {
             <Link to="/accessibility">
                 <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                     Accessibility
+                </button>
+            </ Link>
+            <Link to="/my-account/analytics-dashboard">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Analytics Dashboard
+                </button>
+            </ Link>
+            <Link to="/retrospective-log-tasks">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Retrospective Log Task
                 </button>
             </ Link>
             <Link to="/notifications/preferences">

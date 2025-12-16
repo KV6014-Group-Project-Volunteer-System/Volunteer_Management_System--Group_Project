@@ -5,7 +5,7 @@ import { BackendRequest } from "../../config/BackendRequest.js";
 import RenderError from "../../errors/RenderError.jsx";
 
 
-export default function DetailsForm({ error, set_error, user, initial_values, set_successful_form }) {
+export default function DetailsForm({ error, set_error, user, initial_values, set_successful_form, onSaveSuccess }) {
     const [firstname, set_firstname] = useState();
     const [surname, set_surname] = useState("");
     const [date_of_birth, set_date_of_birth] = useState("");
@@ -134,15 +134,17 @@ export default function DetailsForm({ error, set_error, user, initial_values, se
             });
             console.log(result)
             set_successful_form(true);
+
+            if (onSaveSuccess) {
+                await onSaveSuccess();
+            }
         } catch (error) {
             console.log(error);
             set_error({ form: `${error}. Please Try Again.` });
         }
     }
 
-    return (
-        <>
-
+    return (        
             <form onSubmit={handle_form_submit} className="md:col-span-2">
                 <div className="min-w-full grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
                     <div className="sm:col-span-6 mt-10 flex items-center gap-x-6">
@@ -250,7 +252,7 @@ export default function DetailsForm({ error, set_error, user, initial_values, se
                                 className="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
                             />
                         </div>
-                         {RenderError(error, "city_residence")}
+                        {RenderError(error, "city_residence")}
                     </div>
 
                     <div className="sm:col-span-2">
@@ -314,7 +316,7 @@ export default function DetailsForm({ error, set_error, user, initial_values, se
                                 name="weekly-hour-availability"
                                 type="number"
                                 min="1"
-                                max="48"
+                                max="168"
                                 value={weekly_hour_preferences}
                                 onChange={e => set_weekly_hour_preferences(e.target.value)}
                                 required
@@ -329,6 +331,5 @@ export default function DetailsForm({ error, set_error, user, initial_values, se
                 </div >
                 {RenderError(error, "form")}
             </form >
-        </>
     );
 }

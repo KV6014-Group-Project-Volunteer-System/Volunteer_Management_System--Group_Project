@@ -40,16 +40,14 @@ export default function AccountDetails() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
-    // Load the field from the database should it exist
     async function load_user_profile() {
         try {
             const details = await get_user_details();
             set_user_details(details?.data.tblUser);
         } catch (error) {
             console.log("Error loading user profile: ", error);
-            
         }
     }
 

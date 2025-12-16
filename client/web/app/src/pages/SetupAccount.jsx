@@ -41,7 +41,7 @@ export default function SetupAccount() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     if (loading) return <LoadingScreen />;
 

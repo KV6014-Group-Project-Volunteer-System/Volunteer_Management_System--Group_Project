@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationDetails, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser } from "@dataconnect/generated";
+import { qryAddUser, qryEditUserDetails, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, mtrAddUserOrganisation, qryUserOrganisationDetails, qryUserOrganisationEvents, qryEventDetails, qryUsersOnEvent, qryUserEventsCount, mtrAddUserToEvent, mtrDeleteEventUser, qryUserOrganisationAndEvents } from "@dataconnect/generated";
 import { DatabaseError } from "../errors/DatabaseError";
 
 // A list of Global functions to used within the application
@@ -27,6 +27,12 @@ export function format_date(timestamp) {
     return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
 }
 
+/**
+ * Converts a timestamp to a Day, suffix and Month format.
+ * 
+ * @param {string} timestamp A string representing an ISO-8601 date/time.
+ * @return {string} The Day followed by a suffix (such as "st", "nd", "rd", "th") and shortform Month. 
+ */
 export function format_date_short(timestamp) {
     const d = new Date(timestamp);
     const day = d.getDate();
@@ -185,6 +191,16 @@ export async function get_user_organisation_membership(organisationID) {
 export async function get_user_events() {
     try {
         const result = await qryUserOrganisationEvents()
+        return result;
+    } catch (error) {
+        console.log(error)
+        throw new DatabaseError("", error.code);
+    }
+}
+
+export async function get_user_organisation_events() {
+    try {
+        const result = await qryUserOrganisationAndEvents()
         return result;
     } catch (error) {
         console.log(error)

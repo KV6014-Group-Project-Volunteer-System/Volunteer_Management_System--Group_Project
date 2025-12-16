@@ -20,7 +20,6 @@ export default function OrganisationPage() {
 
     const { organisation_id } = useParams();
     const [organisation, set_organisation] = useState({});
-    const [events, set_events] = useState([]);
     const [events_to_show, set_events_to_show] = useState([]);
     const [is_member, set_member] = useState(false);
 
@@ -45,11 +44,15 @@ export default function OrganisationPage() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
-                set_loading(true);
-                set_user(user);
-                check_membership();
-                load_organisation();
-                set_loading(false);
+                // Run the async functions in order to avoid removing the loading screen too early
+                async function init() {
+                    set_loading(true);
+                    set_user(user);
+                    await check_membership();
+                    await load_organisation();
+                    set_loading(false);
+                }
+                init();
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -57,7 +60,7 @@ export default function OrganisationPage() {
         });
 
         return () => unsubscribe();
-    }, [navigate, auth]);
+    }, [navigate]);
 
     // Only set the closest event once the rest are loaded
     useEffect(() => {
@@ -126,7 +129,6 @@ export default function OrganisationPage() {
 
             set_future_events(future_org_events);
             set_past_events(past_org_events);
-            set_events(events);
 
         } catch (error) {
             set_error({ page: `${error}. Please Try Again.` })
@@ -143,7 +145,11 @@ export default function OrganisationPage() {
             <div className="grid grid-cols-6 gap-6 p-4">
 
                 <div className="col-span-2 flex flex-col gap-4">
-                    <img className="rounded-full" src={"https://img.logo.dev/name/" + organisation.name + "?token=pk_fSYrHIIkSGyfuQI7jX2WQw&format=webp&retina=true"} alt={organisation.name + "logo"} />
+                    <img
+                        className="aspect-square w-24 sm:w-32 md:w-40 lg:w-48 rounded-full object-contain mx-auto"
+                        src={"https://img.logo.dev/name/" + organisation.name + "?token=pk_fSYrHIIkSGyfuQI7jX2WQw&format=webp&retina=true"}
+                        alt={organisation.name + "logo"}
+                    />
                     <a className="text-gray-400 text-xs post" href="https://logo.dev">Logos provided by Logo.dev</a>
                     {!is_member && (
                         <Link to={"register-form"}>
@@ -170,9 +176,9 @@ export default function OrganisationPage() {
                 ) : (
                     <>
                         <div className="upcoming-event-singular">
-                            
+
                             <EventMoreDetails event={closest_event} />
-                        </div>                
+                        </div>
 
                         <div className="upcoming-events-list-less-details">
                             <ul role="list">
@@ -207,7 +213,7 @@ export default function OrganisationPage() {
                 }
 
             </div>
-            
+
         </>
     )
 }

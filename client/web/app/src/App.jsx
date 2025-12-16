@@ -14,6 +14,7 @@ import Event from "./pages/Event";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import RetrospectiveLogTask from "./pages/RetrospectiveLogTask";
 import Notifications from "./pages/Notifications";
+import NotificationPreferences from "./pages/NotificationPreferences";
 
 export default function App() {
     return (
@@ -27,16 +28,17 @@ export default function App() {
 
                     {/* All other pages use RootLayout */}
                     <Route element={<RootLayout />}>
-                        <Route path="/my-account" element={<AccountDetails />} />
-                        <Route path="/setup-account" element={<SetupAccount />} />
+                        <Route path="/account" element={<AccountDetails />} />
+                        <Route path="/account/settings" element={<SetupAccount />} />
+                        <Route path="/account/notifications/preferences" element={<NotificationPreferences />} />
+                        <Route path="/account/analytics-dashboard" element={<AnalyticsDashboard />} />
                         <Route path="/search/organisation" element={<OrganisationSearch />} />
                         <Route path="/search/organisation/:organisation_id" element={<OrganisationPage />} />
                         <Route path="/search/organisation/:organisation_id/register-form" element={<OrganisationRegister />} />
                         <Route path="/event/:event_id" element={<Event />} />
                         <Route path="/menu" element={<Menu />} />
                         <Route path="/featured" element={<Featured />} />  
-                        <Route path="/my-account/analytics-dashboard" element={<AnalyticsDashboard />} />
-                        <Route path="retrospective-log-tasks" element={<RetrospectiveLogTask />} />              
+                        <Route path="/retrospective-log-tasks" element={<RetrospectiveLogTask />} />              
                         <Route path="/notifications" element={<Notifications />} />
                     </Route>
 

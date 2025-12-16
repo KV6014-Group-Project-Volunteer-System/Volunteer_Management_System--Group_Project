@@ -34,7 +34,6 @@ export const apple_provider = new OAuthProvider("apple.com");
 if (process.env.NODE_ENV === "development") {
   connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
   connectAuthEmulator(auth, "http://localhost:9099");
-  // TODO: Raise a database error in the utils file and handle it in the authentication page
 }
 
 /**

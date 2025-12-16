@@ -14,38 +14,38 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { qryUsers, qryUserDetails, qryOrganisations, qryOrganisationDetails, qryOrganisationEventsFuture, qryOrganisationEventsPast, qryUserOrganisation, retiredqryUserOrganisationMembership, qryUserOrganisationEvents, qryUserOrganisationAndEvents } from '@dataconnect/generated';
+import { qryAddUser, qryEditUserDetails, qryDeleteAllUsers, qryDeleteEvents, qryDeleteUserOrganisations, mtrDeleteEventUser, mtrDeleteUserOrganisation, qryAddOrganisation, addOrganisationEvent, mtrAddUserOrganisation } from '@dataconnect/generated';
 
 
-// Operation qryUsers: 
-const { data } = await QryUsers(dataConnect);
+// Operation qryAddUser:  For variables, look at type QryAddUserVars in ../index.d.ts
+const { data } = await QryAddUser(dataConnect, qryAddUserVars);
 
-// Operation qryUserDetails: 
-const { data } = await QryUserDetails(dataConnect);
+// Operation qryEditUserDetails:  For variables, look at type QryEditUserDetailsVars in ../index.d.ts
+const { data } = await QryEditUserDetails(dataConnect, qryEditUserDetailsVars);
 
-// Operation qryOrganisations: 
-const { data } = await QryOrganisations(dataConnect);
+// Operation qryDeleteAllUsers: 
+const { data } = await QryDeleteAllUsers(dataConnect);
 
-// Operation qryOrganisationDetails:  For variables, look at type QryOrganisationDetailsVars in ../index.d.ts
-const { data } = await QryOrganisationDetails(dataConnect, qryOrganisationDetailsVars);
+// Operation qryDeleteEvents: 
+const { data } = await QryDeleteEvents(dataConnect);
 
-// Operation qryOrganisationEventsFuture:  For variables, look at type QryOrganisationEventsFutureVars in ../index.d.ts
-const { data } = await QryOrganisationEventsFuture(dataConnect, qryOrganisationEventsFutureVars);
+// Operation qryDeleteUserOrganisations: 
+const { data } = await QryDeleteUserOrganisations(dataConnect);
 
-// Operation qryOrganisationEventsPast:  For variables, look at type QryOrganisationEventsPastVars in ../index.d.ts
-const { data } = await QryOrganisationEventsPast(dataConnect, qryOrganisationEventsPastVars);
+// Operation mtrDeleteEventUser:  For variables, look at type MtrDeleteEventUserVars in ../index.d.ts
+const { data } = await MtrDeleteEventUser(dataConnect, mtrDeleteEventUserVars);
 
-// Operation qryUserOrganisation: 
-const { data } = await QryUserOrganisation(dataConnect);
+// Operation mtrDeleteUserOrganisation:  For variables, look at type MtrDeleteUserOrganisationVars in ../index.d.ts
+const { data } = await MtrDeleteUserOrganisation(dataConnect, mtrDeleteUserOrganisationVars);
 
-// Operation RetiredqryUserOrganisationMembership:  For variables, look at type RetiredqryUserOrganisationMembershipVars in ../index.d.ts
-const { data } = await RetiredqryUserOrganisationMembership(dataConnect, retiredqryUserOrganisationMembershipVars);
+// Operation qryAddOrganisation:  For variables, look at type QryAddOrganisationVars in ../index.d.ts
+const { data } = await QryAddOrganisation(dataConnect, qryAddOrganisationVars);
 
-// Operation qryUserOrganisationEvents: 
-const { data } = await QryUserOrganisationEvents(dataConnect);
+// Operation AddOrganisationEvent:  For variables, look at type AddOrganisationEventVars in ../index.d.ts
+const { data } = await AddOrganisationEvent(dataConnect, addOrganisationEventVars);
 
-// Operation qryUserOrganisationAndEvents: 
-const { data } = await QryUserOrganisationAndEvents(dataConnect);
+// Operation mtrAddUserOrganisation:  For variables, look at type MtrAddUserOrganisationVars in ../index.d.ts
+const { data } = await MtrAddUserOrganisation(dataConnect, mtrAddUserOrganisationVars);
 
 
 ```

@@ -43,12 +43,13 @@ export default function Menu() {
                     Account
                 </button>
             </ Link>
+            {/* Could just remove the settings page if we already have accessibility and notification preferences as they pretty much over what we need*/}
             <Link to="/account/settings">
                 <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                     Settings
                 </button>
             </ Link>
-            <Link to="account/accessibility">
+            <Link to="/account/accessibility">
                 <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                     Accessibility
                 </button>
@@ -63,7 +64,7 @@ export default function Menu() {
                     Retrospective Log Task
                 </button>
             </ Link>
-            <Link to="account/notifications/preferences">
+            <Link to="/account/notifications/preferences">
                 <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                     Notification Preferences
                 </button>

@@ -18,7 +18,8 @@ export default function OrganisationSearch() {
     const [sort_order, set_sort_order] = useState("asc"); 
 
 
-    const [loading, set_loading] = useState(true);
+    const [loading_user, set_loading_user] = useState(true);
+    const [loading_organisations, set_loading_organisations] = useState(true);
     const [error, set_error] = useState(null);
     const [user, set_user] = useState("");
 
@@ -38,10 +39,10 @@ export default function OrganisationSearch() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
-                set_loading(true);
+                set_loading_user(true);
                 set_user(user);
                 load_organisations();
-                set_loading(false);
+                set_loading_user(false);
             } else {
                 // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
@@ -56,6 +57,7 @@ export default function OrganisationSearch() {
      * the corresponding array with their values.
      */
     async function load_organisations() {
+        set_loading_organisations(true);
         let organisations = [];
         try {
             const result = await get_organisations();
@@ -64,6 +66,7 @@ export default function OrganisationSearch() {
             set_error({ page: `${error} Please Try Again.` })
         }
         set_organisations(organisations);
+        set_loading_organisations(false);
     }
 
     /**
@@ -82,7 +85,7 @@ export default function OrganisationSearch() {
             : b.name.localeCompare(a.name);
     });
 
-    if (loading) return <LoadingScreen />;
+    if (loading_user || loading_organisations) return <LoadingScreen />;
 
     return (
         <>

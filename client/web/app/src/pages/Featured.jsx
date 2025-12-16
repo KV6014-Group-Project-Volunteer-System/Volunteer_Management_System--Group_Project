@@ -10,20 +10,26 @@ import { apply_filters, generate_date_filter_criteria, generate_filter_criteria,
 import LoadingScreen from "../components/LoadingScreen";
 import { useNavigation } from "../contexts/NavigationContext";
 import Banner from "../components/general/Banner";
-import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
+import { ChevronDownIcon, ChevronRightIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 
 //TODO: Implement this page
 export default function Featured() {
     const navigate = useNavigate();
     const [user, set_user] = useState("");
     const [error, set_error] = useState(null);
-    const [loading, set_loading] = useState(true);
+    const [loading_user, set_loading_user] = useState(true);
+    const [loading_events, set_loading_events] = useState(true);
+    const [show_filters, set_show_filters] = useState(false);
 
     const [events, set_events] = useState([]);
     const [organisation_filter_criteria, set_organisation_filter_criteria] = useState([]);
     const [date_filter_criteria, set_date_filter_criteria] = useState([]);
 
     const { setNav } = useNavigation();
+
+    const toggle_show_filters = () => {
+        set_show_filters(!show_filters);
+    }
 
     const exampleEvents = [
         {
@@ -74,10 +80,10 @@ export default function Featured() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
-                set_loading(true);
+                set_loading_user(true);
                 set_user(user);
                 load_events();
-                set_loading(false);
+                set_loading_user(false);
             } else {
                 navigate("/");
             }
@@ -90,6 +96,7 @@ export default function Featured() {
     //loads the events from the organisations the user has joined
     async function load_events() {
         try {
+            set_loading_events(true);
             const result = await get_user_events();
 
             if (result.data.tblUsers.length === 0) {
@@ -127,6 +134,7 @@ export default function Featured() {
 
             console.log(upcoming_events);
             set_events(upcoming_events);
+            set_loading_events(false);
 
         } catch (error) {
             set_error({ page: `${error}` })
@@ -147,14 +155,14 @@ export default function Featured() {
 
     filtered_events = apply_filters(filtered_events, date_filter_criteria, "date_bucket");
 
-    if (loading) return <LoadingScreen />;
+    if (loading_user || loading_events) return <LoadingScreen />;
 
     return (
         <div className="flex flex-col p-4 space-y-4">
             {RenderError(error, "page")}
             <Link to={"/search/organisation"}>
                 <button className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-                        <MagnifyingGlassIcon className="h-5 w-5 mr-2" /> Search for Organisations
+                    <MagnifyingGlassIcon className="h-5 w-5 mr-2" /> Search for Organisations
                 </button>
             </Link>
 
@@ -162,9 +170,9 @@ export default function Featured() {
                 <h2 className="text-xl font-bold mb-2">Featured Events</h2>
                 {events.length === 0 ? (
                     <>
-                    <Banner type="info">There are no featured events for any organisations you are a part of. Below are examples.</Banner>
-                    <br />
-                    <div className="events-list">
+                        <Banner type="info">There are no featured events for any organisations you are a part of. Below are examples.</Banner>
+                        <br />
+                        <div className="events-list">
                             <ul>
                                 {
                                     exampleEvents.map((event, index) => (
@@ -175,7 +183,7 @@ export default function Featured() {
                                     ))
                                 }
                             </ul>
-                    </div>
+                        </div>
                     </>
                 ) : (
                     <>
@@ -192,23 +200,20 @@ export default function Featured() {
                             </ul>
                         </div>
 
-                        <div className="filter">
-                            <h1>Filter</h1>
-                            <div className="filter-organisation">
-                                <h2>Organisation</h2>
-                                <ul>
-                                    <DynamicFilter filter_criteria={organisation_filter_criteria} set_filter_criteria={set_organisation_filter_criteria} />
-                                </ul>
+                        <button onClick={toggle_show_filters} className="flex items-center pb-2">{show_filters ? <ChevronDownIcon className="h-5 w-5 mr-2" /> : <ChevronRightIcon className="h-5 w-5 mr-2" />} Filters</button>
+                        
+                        <fieldset className={show_filters ? "block" : "hidden"}>
+                            <legend className="text-base font-semibold text-gray-900">Organisation Type</legend>
+                            <div className="mt-4 divide-y divide-gray-200 border-t border-b border-gray-200">
+                                <DynamicFilter filter_criteria={organisation_filter_criteria} set_filter_criteria={set_organisation_filter_criteria} />
                             </div>
-                            <div className="filter-date">
-                                <h2>Date</h2>
-                                <ul>
-                                    <DynamicFilter filter_criteria={date_filter_criteria} set_filter_criteria={set_date_filter_criteria} />
-                                </ul>
+                            <legend className="text-base font-semibold text-gray-900">Date</legend>
+                            <div className="mt-4 divide-y divide-gray-200 border-t border-b border-gray-200">
+                                <DynamicFilter filter_criteria={date_filter_criteria} set_filter_criteria={set_date_filter_criteria} />
                             </div>
+                        </fieldset>
 
 
-                        </div>
                     </>
                 )}
             </div>

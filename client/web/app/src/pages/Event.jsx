@@ -216,7 +216,7 @@ export default function EventPage() {
             {RenderError(error, "page")}
             <div className="py-4">
                 <div className="flex items-center gap-3">
-                    <div className="flex w-14 flex-col items-center justify-center rounded-lg bg-green-600 py-2 text-white text-center">
+                    <div className="flex w-14 flex-col items-center justify-center rounded-lg bg-green-600 py-2 text-white text-center shadow">
                         <span className="text-lg font-bold">
                             {format_date_short(event.startTime)}
                         </span>
@@ -235,6 +235,17 @@ export default function EventPage() {
                 <p className="mt-3 text-sm text-gray-600">
                     {event?.description}
                 </p>
+
+                <a className="flex items-center gap-2 font-bold text-sm"
+                    href={"https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(event.locationAddress)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="size-6">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c .317 .158 .69 .158 .77 .77Z" />
+                    </svg>
+                    Click for map directions
+                </a>
             </div>
             <div className="mb-6 space-y-1 text-sm">
                 {event.type === "Training Session" ? (
@@ -257,7 +268,7 @@ export default function EventPage() {
                         No users have currently signed up.
                     </p>
                 ) : (
-                    <ul className="space-y-2">
+                    <ul className="space-y-2 pb-2">
                         {rota_users.map(volunteer => (
                             <li key={volunteer.userID}>
                                 <UserDetails user={volunteer} current_user={user} />
@@ -270,12 +281,13 @@ export default function EventPage() {
                         disabled={rota_users.length === event.volunteersNeeded && rota_users.length !== 0}
                         onClick={() => handle_register("Rota")}
                         className="
-                            mt-4 w-full rounded-lg bg-blue-600 py-2 text-white
+                            mt-4 w-full rounded-lg bg-green-600 py-2 text-white
                             transition-colors
-                            hover:bg-blue-700
-                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-                            active:bg-blue-800
+                            hover:bg-green-700
+                            focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2
+                            active:bg-green-800
                             disabled:bg-gray-300 disabled:cursor-not-allowed
+                            my-5
                         "
                     >
                         Register for Event
@@ -291,10 +303,10 @@ export default function EventPage() {
                                 No users have currently signed up as reserves.
                             </p>
                         ) : (
-                            <ul className="space-y-2">
+                            <ul className="space-y-2 pb-2">
                                 {reserve_users.map(volunteer => (
                                     <li key={volunteer.userID}>
-                                        <UserDetails user={volunteer} current_user={user}/>
+                                        <UserDetails user={volunteer} current_user={user} />
                                     </li>
                                 ))}
                             </ul>
@@ -323,7 +335,7 @@ export default function EventPage() {
                             <p className="mb-4 text-sm text-gray-700">
                                 This event is {pending_hours_worked.toFixed(1)} hours long, which
                                 exceeds your preferred weekly hours ({user.preferredWeeklyHours})
-                                taking into account your hours already worked ({user.hoursWorkedAlready}). 
+                                taking into account your hours already worked ({user.hoursWorkedAlready}).
                                 Proceed anyway?
                             </p>
 
@@ -333,11 +345,11 @@ export default function EventPage() {
                                         add_user_to_event(pending_volunteer_type, pending_hours_worked)
                                     }
                                     className="
-                                        mt-4 w-full rounded-lg bg-blue-600 py-2 text-white
+                                        mt-4 w-full rounded-lg bg-green-600 py-2 text-white
                                         transition-colors
-                                        hover:bg-blue-700
-                                        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-                                        active:bg-blue-800
+                                        hover:bg-green-700
+                                        focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2
+                                        active:bg-green-800
                                         disabled:bg-gray-300 disabled:cursor-not-allowed
                                     "
                                 >
@@ -369,6 +381,7 @@ export default function EventPage() {
                             hover:bg-red-200
                             focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2
                             active:bg-red-300
+                            my-5
                         "
                     >
                         Unregister from Event

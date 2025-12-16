@@ -15,6 +15,7 @@ import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import RetrospectiveLogTask from "./pages/RetrospectiveLogTask";
 import Notifications from "./pages/Notifications";
 import NotificationPreferences from "./pages/NotificationPreferences";
+import Accessibility from "./pages/Accessibility";
 
 export default function App() {
     return (
@@ -29,6 +30,7 @@ export default function App() {
                     {/* All other pages use RootLayout */}
                     <Route element={<RootLayout />}>
                         <Route path="/account" element={<AccountDetails />} />
+                        <Route path="/account/accessibility" element={<Accessibility />} />
                         <Route path="/account/settings" element={<SetupAccount />} />
                         <Route path="/account/notifications/preferences" element={<NotificationPreferences />} />
                         <Route path="/account/analytics-dashboard" element={<AnalyticsDashboard />} />

@@ -25,23 +25,36 @@ export default function Featured() {
 
     const { setNav } = useNavigation();
 
-    // --- Example Events (UI Design Mode) ---
     const exampleEvents = [
         {
-            title: "Tree Planting",
+            eventID: "example-1",
             organisationName: "Green Park",
+            title: "Tree Planting",
+            type: "Volunteering",
+            startTime: "2025-11-14T09:00:00Z",
+            endTime: "2025-11-14T13:00:00Z",
             description: "Plant trees with a group of thirty!",
-            startTime: "14th November",
             locationAddress: "Green Park",
-            type: "Volunteering"
+            date_bucket: get_date_bucket({
+                startTime: "2025-11-14T09:00:00Z",
+                endTime: "2025-11-14T13:00:00Z"
+            }),
+            is_registered: false,
         },
         {
-            title: "Food Drive",
+            eventID: "example-2",
             organisationName: "Helping Hands",
+            title: "Food Drive",
+            type: "Volunteering",
+            startTime: "2025-11-20T10:00:00Z",
+            endTime: "2025-11-20T14:00:00Z",
             description: "Support your community by distributing food parcels.",
-            startTime: "20th November",
             locationAddress: "Town Hall",
-            type: "Volunteering"
+            date_bucket: get_date_bucket({
+                startTime: "2025-11-20T10:00:00Z",
+                endTime: "2025-11-20T14:00:00Z"
+            }),
+            is_registered: false,
         }
     ];
 
@@ -49,7 +62,7 @@ export default function Featured() {
         setNav({
             showTop: true,
             showBottom: true,
-            title: null, // Use Null to display org name / logo
+            title: null, // use Null to display organsiation name or logo
             leftButton: "filter",
             rightButton: "messages",
         });
@@ -57,7 +70,7 @@ export default function Featured() {
 
 
 
-    // Get the Current User. If they are not signed in, navigate them to the login page.
+    //get current user. if they are not signed in, navigate them to the login page.
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -66,7 +79,6 @@ export default function Featured() {
                 load_events();
                 set_loading(false);
             } else {
-                // Navigate the user to the login screen if they are not signed in.
                 navigate("/");
             }
         });
@@ -75,14 +87,11 @@ export default function Featured() {
     }, [navigate]);
 
 
-    /**
-     * Loads all the events from the organisations the user is a part of.
-     */
+    //loads the events from the organisations the user has joined
     async function load_events() {
         try {
             const result = await get_user_events();
 
-            // If the user is not apart of any organisation
             if (result.data.tblUsers.length === 0) {
                 return;
             }
@@ -110,10 +119,10 @@ export default function Featured() {
                 }));
             });
 
-            // Remove dates in the past
+            // remove dates in the past
             const upcoming_events = all_events.filter(event => new Date(event.startTime) >= new Date());
 
-            // Order the events by start time
+            // events ordered by start time
             upcoming_events.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
 
             console.log(upcoming_events);
@@ -124,10 +133,6 @@ export default function Featured() {
         }
     }
 
-    /**
-     * Whenever the list of events changes, create filter criteria based
-     * on each organisation's name and the dates of events.
-     */
     useEffect(() => {
         set_organisation_filter_criteria(generate_filter_criteria(events, "organisationName"));
 

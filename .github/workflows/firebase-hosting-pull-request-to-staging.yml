@@ -19,8 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install backend dependencies
-        working-directory: ./services
-        run: npm install @dataconnect/generated
+        working-directory: ./client/web/app/src
+        run: firebase dataconnect:sdk:generate
       - name: Build for Deploy
         working-directory: ./client/web/app
         run: npm ci && npm run build

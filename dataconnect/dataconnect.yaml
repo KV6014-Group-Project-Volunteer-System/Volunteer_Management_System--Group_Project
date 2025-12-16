@@ -11,5 +11,3 @@ schema:
         # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
         # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
 connectorDirs: ["./user-connector"]
-javascriptSdk:
-  output: "../client/web/app/src/dataconnect-generated"

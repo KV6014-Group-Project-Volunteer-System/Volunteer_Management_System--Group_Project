@@ -13,6 +13,7 @@ import { NavigationProvider } from "./contexts/NavigationContext";
 import Event from "./pages/Event";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import RetrospectiveLogTask from "./pages/RetrospectiveLogTask";
+import Notifications from "./pages/Notifications";
 
 export default function App() {
     return (
@@ -36,7 +37,7 @@ export default function App() {
                         <Route path="/featured" element={<Featured />} />  
                         <Route path="/my-account/analytics-dashboard" element={<AnalyticsDashboard />} />
                         <Route path="retrospective-log-tasks" element={<RetrospectiveLogTask />} />              
-
+                        <Route path="/notifications" element={<Notifications />} />
                     </Route>
 
                 </Routes>

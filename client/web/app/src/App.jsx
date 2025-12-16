@@ -31,7 +31,7 @@ export default function App() {
                     <Route element={<RootLayout />}>
                         <Route path="/account" element={<AccountDetails />} />
                         <Route path="/account/accessibility" element={<Accessibility />} />
-                        <Route path="/account/settings" element={<SetupAccount />} />
+                        <Route path="/setup-account" element={<SetupAccount />} />
                         <Route path="/account/notifications/preferences" element={<NotificationPreferences />} />
                         <Route path="/account/analytics-dashboard" element={<AnalyticsDashboard />} />
                         <Route path="/search/organisation" element={<OrganisationSearch />} />
@@ -42,6 +42,8 @@ export default function App() {
                         <Route path="/featured" element={<Featured />} />  
                         <Route path="/retrospective-log-tasks" element={<RetrospectiveLogTask />} />              
                         <Route path="/notifications" element={<Notifications />} />
+                        <Route path="/account/notifications/preferences" element={<NotificationPreferences />} />
+
                     </Route>
 
                 </Routes>

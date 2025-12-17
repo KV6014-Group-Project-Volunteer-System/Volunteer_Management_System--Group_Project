@@ -1,7 +1,21 @@
 import { useNavigate } from "react-router-dom";
+import { useNavigation } from "../contexts/NavigationContext";
+import { useEffect } from "react";
 
 export default function CreatePost() {
   const navigate = useNavigate();
+
+    const { setNav } = useNavigation();
+  
+    useEffect(() => {
+      setNav({
+        showTop: true,
+        showBottom: true,
+        title: "Create Post", // Use Null to display org name / logo
+        leftButton: "back",
+        rightButton: null,
+      });
+    }, [setNav]);
 
   return (
     <div className="min-h-screen bg-white flex flex-col">

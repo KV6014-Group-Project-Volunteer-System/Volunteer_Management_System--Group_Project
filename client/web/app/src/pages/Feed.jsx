@@ -1,7 +1,22 @@
 import { useNavigate } from "react-router-dom";
+import { useNavigation } from "../contexts/NavigationContext";
+import { useEffect } from "react";
+import feedImage from "../assets/image.png";
 
 export default function Feed() {
   const navigate = useNavigate();
+
+  const { setNav } = useNavigation();
+
+  useEffect(() => {
+    setNav({
+      showTop: true,
+      showBottom: true,
+      title: "Feed", // Use Null to display org name / logo
+      leftButton: "back",
+      rightButton: null,
+    });
+  }, [setNav]);
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
@@ -32,11 +47,15 @@ export default function Feed() {
           {/* Post header */}
           <div className="flex items-center justify-between px-4 pt-4">
             <div className="flex items-center">
-              <div className="w-10 h-10 rounded-full bg-gray-300 mr-3"></div>
+              <img
+                alt=""
+                src={"https://api.dicebear.com/9.x/dylan/svg?radius=0&seed=" + "Shona Dunn"}
+                className="w-10 h-10 mr-3 rounded-full outline-1 -outline-offset-1 outline-black/5"
+            />
               <div>
                 <p className="text-sm">
-                  <span className="font-semibold">Helena</span>{" "}
-                  <span className="text-gray-500">in Group name</span>
+                  <span className="font-semibold">Shona Dunn</span>{" "}
+                  <span className="text-gray-500">in All Company</span>
                 </p>
                 <p className="text-xs text-gray-400">3 min ago</p>
               </div>
@@ -46,12 +65,17 @@ export default function Feed() {
 
           {/* Post image */}
           <div className="mt-3 mx-4 rounded-lg overflow-hidden">
-            <div className="w-full h-64 bg-gray-200"></div>
+            <img src={feedImage} alt="Post" className="w-full object-cover"/>
           </div>
 
           {/* Description */}
           <div className="mt-3 px-4">
-            <p className="text-sm text-gray-800">Post description</p>
+            <h2 className="font-semibold mb-2">2025 reflections and our vision for 2026</h2>
+            <p className="text-sm text-gray-800">Dear all,
+
+With the end of 2025 fast approaching, I want to take a moment to thank every one of you for your dedication and resilience over the last 12 months.
+
+Change is never easy, and this year has continued to hold more than its fair share of challenges and uncertainty. However, through it all, your commitment and care for ...</p>
           </div>
 
           {/* Likes + Comments */}
@@ -78,7 +102,11 @@ export default function Feed() {
           {/* Post header */}
           <div className="flex items-center justify-between px-4">
             <div className="flex items-center">
-              <div className="w-10 h-10 rounded-full bg-gray-300 mr-3"></div>
+              <img
+                alt=""
+                src={"https://api.dicebear.com/9.x/dylan/svg?radius=0&seed=" + "Daniel"}
+                className="w-10 h-10 mr-3 rounded-full outline-1 -outline-offset-1 outline-black/5"
+            />
               <div>
                 <p className="text-sm">
                   <span className="font-semibold">Daniel</span>{" "}

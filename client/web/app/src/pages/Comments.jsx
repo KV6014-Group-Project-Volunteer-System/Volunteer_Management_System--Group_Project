@@ -1,9 +1,24 @@
 import { useNavigate } from "react-router-dom";
+import { useNavigation } from "../contexts/NavigationContext";
+import { useEffect } from "react";
 
 export default function Comments() {
   const navigate = useNavigate();
 
+  const { setNav } = useNavigation();
+
+  useEffect(() => {
+    setNav({
+      showTop: true,
+      showBottom: true,
+      title: "Comments", // Use Null to display org name / logo
+      leftButton: "back",
+      rightButton: null,
+    });
+  }, [setNav]);
+
   return (
+    <>
     <div className="min-h-screen bg-white flex flex-col">
 
       {/* Header */}
@@ -28,19 +43,27 @@ export default function Comments() {
 
         {/* Comment 1 */}
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-300"></div>
-          <div>
-            <p className="font-semibold text-sm">starryskies23</p>
-            <p className="text-sm text-gray-700">
-              Happy birthday!!! 🎉🎉
-            </p>
-            <p className="text-xs text-gray-400 mt-1">1d</p>
-          </div>
+            <img
+                alt=""
+                src={"https://api.dicebear.com/9.x/dylan/svg?radius=0&seed=" + "starryskies23"}
+                className="size-16 rounded-full outline-1 -outline-offset-1 outline-black/5"
+            />
+            <div>
+              <p className="font-semibold text-sm">starryskies23</p>
+              <p className="text-sm text-gray-700">
+                Happy birthday!!! 🎉🎉
+              </p>
+              <p className="text-xs text-gray-400 mt-1">1d</p>
+            </div>
         </div>
 
         {/* Comment 2 */}
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-300"></div>
+          <img
+                alt=""
+                src={"https://api.dicebear.com/9.x/dylan/svg?radius=0&seed=" + "nebula nomad"}
+                className="size-16 rounded-full outline-1 -outline-offset-1 outline-black/5"
+            />
           <div>
             <p className="font-semibold text-sm">nebula nomad</p>
             <p className="text-sm text-gray-700">
@@ -52,7 +75,11 @@ export default function Comments() {
 
         {/* Comment 3 */}
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-300"></div>
+          <img
+                alt=""
+                src={"https://api.dicebear.com/9.x/dylan/svg?radius=0&seed=" + "lunavoyager"}
+                className="size-16 rounded-full outline-1 -outline-offset-1 outline-black/5"
+            />
           <div>
             <p className="font-semibold text-sm">lunavoyager</p>
             <p className="text-sm text-gray-700">
@@ -61,10 +88,10 @@ export default function Comments() {
             <p className="text-xs text-gray-400 mt-1">2d</p>
           </div>
         </div>
-
+    
       </div>
 
-      {/* Comment input bar */}
+
       <div className="p-4 bg-white">
         <div className="w-full flex items-center bg-white border rounded-full px-4 py-2 shadow-sm">
           <input type="text" placeholder="Add a comment..." className="flex-1 outline-none text-gray-600"/>
@@ -73,7 +100,7 @@ export default function Comments() {
           </button>
         </div>
       </div>
-
-    </div>
+</div>
+    </>
   );
 }

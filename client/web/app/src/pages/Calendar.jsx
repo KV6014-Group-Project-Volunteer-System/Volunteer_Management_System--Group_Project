@@ -1,4 +1,19 @@
+import { useNavigation } from "../contexts/NavigationContext";
+import { useEffect } from "react";
+
 export default function Calendar() {
+  const { setNav } = useNavigation();
+
+  useEffect(() => {
+    setNav({
+      showTop: true,
+      showBottom: true,
+      title: "Calendar", // Use Null to display org name / logo
+      leftButton: "back",
+      rightButton: null,
+    });
+  }, [setNav]);
+
   return (
     <div className="min-h-screen bg-white flex justify-center px-4 pt-8">
 

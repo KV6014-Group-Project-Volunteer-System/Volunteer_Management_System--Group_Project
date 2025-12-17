@@ -41,7 +41,6 @@ Thumbs.db
 .firebase/
 .firebaserc
 .dataconnect/
-dataconnect-generated/
 dataconnect-debug.log
 firebase-debug.log
 pglite-debug.log

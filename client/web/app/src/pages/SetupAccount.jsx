@@ -16,7 +16,7 @@ export default function SetupAccount() {
         showTop: true,
         showBottom: false,
         title: "Setup Account", // Use Null to display org name / logo
-        leftButton: null,
+        leftButton: "back",
         rightButton: null,
     });
     }, [setNav]);

@@ -9,11 +9,6 @@ export default function Chat() {
       {/* Header */}
       <div className="p-4 flex items-center">
 
-        {/* Back arrow */}
-    <div className="text-2xl cursor-pointer p-1 mr-4 hover:text-green-500 transition" onClick={() => navigate(-1)}>
-    ←
-    </div>
-
         {/* Username */}
         <div className="flex-1 flex flex-col items-center -ml-6">
           <p className="font-semibold text-gray-700">Name</p>

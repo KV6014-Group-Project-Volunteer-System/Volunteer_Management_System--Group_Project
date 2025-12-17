@@ -39,7 +39,7 @@ export default function LoadingScreen() {
     const random_phrase = loading_phrases[random_index];
 
     return (
-        <div className="flex items-center justify-center min-h-screen overflow-hidden">
+        <div className="flex items-center justify-center h-[calc(100vh-208px)] overflow-hidden">
             <div className="text-center">
                 <lord-icon
                     src="https://cdn.lordicon.com/ilhuppkd.json"

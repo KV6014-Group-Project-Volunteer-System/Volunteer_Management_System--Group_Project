@@ -19,8 +19,8 @@ export default function BottomNavigationBar( { nav } ) {
                 <Link to="/calendar" title="Calendar Page">
                     {location.pathname === "/calendar" ? <CalendarIconActive className="h-6 text-green-500" aria-hidden="true" /> : <CalendarIcon className="h-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />}
                 </Link>
-                <Link to="/social-feed" title="Social Feed Page">
-                    {location.pathname === "/social-feed" ? <NewspaperIconActive className="h-6 text-green-500" aria-hidden="true" /> : <NewspaperIcon className="h-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />}
+                <Link to="/feed" title="Social Feed Page">
+                    {location.pathname === "/feed" ? <NewspaperIconActive className="h-6 text-green-500" aria-hidden="true" /> : <NewspaperIcon className="h-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />}
                 </Link>
                 <Link to="/Menu" title="Menu Page">
                     {location.pathname === "/Menu" ? <UserCircleIconActive className="h-6 text-green-500" aria-hidden="true" /> : <UserCircleIcon className="h-6 text-black hover:text-green-500 focus:text-green-500" aria-hidden="true" />}

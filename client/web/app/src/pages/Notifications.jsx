@@ -11,7 +11,7 @@ export default function Notifications() {
             showBottom: true,
             title: "Notifications",
             leftButton: "back",
-            rightButton: null,
+            rightButton: "messages",
         });
     }, [setNav]);
 

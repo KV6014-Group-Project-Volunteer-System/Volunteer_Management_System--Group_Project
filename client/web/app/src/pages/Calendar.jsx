@@ -56,6 +56,54 @@ export default function Calendar() {
           </div>
         </div>
 
+        {/* Event */}
+        <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-green-100 transition cursor-pointer">
+          <div className="w-12 text-center">
+            <p className="font-semibold">07</p>
+            <p className="text-xs text-gray-500">JAN</p>
+          </div>
+          <div>
+            <p className="font-medium">St John Social</p>
+            <p className="text-sm text-gray-500">7:30 PM · Alfie's</p>
+          </div>
+        </div>
+
+        {/* Event */}
+        <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-green-100 transition cursor-pointer">
+          <div className="w-12 text-center">
+            <p className="font-semibold">29</p>
+            <p className="text-xs text-gray-500">JAN</p>
+          </div>
+          <div>
+            <p className="font-medium">Tree Planting</p>
+            <p className="text-sm text-gray-500">6:30 PM · Sherwood Forest</p>
+          </div>
+        </div>
+
+        {/* Event */}
+        <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-green-100 transition cursor-pointer">
+          <div className="w-12 text-center">
+            <p className="font-semibold">7</p>
+            <p className="text-xs text-gray-500">FEB</p>
+          </div>
+          <div>
+            <p className="font-medium">River Cleanup</p>
+            <p className="text-sm text-gray-500">12:00 PM · Leeds' Dock</p>
+          </div>
+        </div>
+
+        {/* Event */}
+        <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-green-100 transition cursor-pointer">
+          <div className="w-12 text-center">
+            <p className="font-semibold">15</p>
+            <p className="text-xs text-gray-500">FEB</p>
+          </div>
+          <div>
+            <p className="font-medium">Volunteer Briefing</p>
+            <p className="text-sm text-gray-500">6:30 PM · Online</p>
+          </div>
+        </div>
+
       </div>
     </div>
   );

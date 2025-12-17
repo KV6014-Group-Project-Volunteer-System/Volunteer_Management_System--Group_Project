@@ -4,15 +4,10 @@ export default function Chat() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="h-[calc(100vh-208px)] bg-white flex flex-col">
 
       {/* Header */}
       <div className="p-4 flex items-center">
-
-        {/* Back arrow */}
-    <div className="text-2xl cursor-pointer p-1 mr-4 hover:text-green-500 transition" onClick={() => navigate(-1)}>
-    ←
-    </div>
 
         {/* Username */}
         <div className="flex-1 flex flex-col items-center -ml-6">

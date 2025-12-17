@@ -24,16 +24,6 @@ export default function Comments() {
       {/* Header */}
       <div className="flex items-center p-4">
 
-        <div className="text-2xl cursor-pointer p-1 mr-4 hover:text-green-500 transition" onClick={() => navigate(-1)}>
-        ←
-        </div>
-
-
-        {/* title */}
-        <div className="flex text-center">
-          <h1 className="text-lg font-semibold">Comments</h1>
-        </div>
-
         {/* Spacer */}
         <div className="w-8"></div>
       </div>

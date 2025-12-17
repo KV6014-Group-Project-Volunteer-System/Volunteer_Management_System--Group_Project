@@ -17,7 +17,7 @@ import Notifications from "./pages/Notifications";
 import NotificationPreferences from "./pages/NotificationPreferences";
 import Comments from "./pages/Comments";
 import Calendar from "./pages/Calendar";
-import CreatePost from "./pages/createpost";
+import CreatePost from "./pages/CreatePost";
 import Feed from "./pages/Feed";
 import Messages from "./pages/Messages";
 import Chat from "./pages/Chat";

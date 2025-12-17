@@ -21,6 +21,7 @@ import CreatePost from "./pages/CreatePost";
 import Feed from "./pages/Feed";
 import Messages from "./pages/Messages";
 import Chat from "./pages/Chat";
+import Accessibility from "./pages/Accessibility";
 
 export default function App() {
     return (
@@ -35,6 +36,7 @@ export default function App() {
                     {/* All other pages use RootLayout */}
                     <Route element={<RootLayout />}>
                         <Route path="/account" element={<AccountDetails />} />
+                        <Route path="/account/accessibility" element={<Accessibility />} />
                         <Route path="/setup-account" element={<SetupAccount />} />
                         <Route path="/account/notifications/preferences" element={<NotificationPreferences />} />
                         <Route path="/account/analytics-dashboard" element={<AnalyticsDashboard />} />

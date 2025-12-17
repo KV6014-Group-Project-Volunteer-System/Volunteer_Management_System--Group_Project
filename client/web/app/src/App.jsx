@@ -15,6 +15,12 @@ import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import RetrospectiveLogTask from "./pages/RetrospectiveLogTask";
 import Notifications from "./pages/Notifications";
 import NotificationPreferences from "./pages/NotificationPreferences";
+import Comments from "./pages/Comments";
+import Calendar from "./pages/Calendar";
+import CreatePost from "./pages/createpost";
+import Feed from "./pages/Feed";
+import Messages from "./pages/Messages";
+import Chat from "./pages/Chat";
 
 export default function App() {
     return (
@@ -41,7 +47,12 @@ export default function App() {
                         <Route path="/retrospective-log-tasks" element={<RetrospectiveLogTask />} />              
                         <Route path="/notifications" element={<Notifications />} />
                         <Route path="/account/notifications/preferences" element={<NotificationPreferences />} />
-
+                        <Route path="/comments" element={<Comments />} />
+                        <Route path="/calendar" element={<Calendar />} />
+                        <Route path="/createpost" element={<CreatePost />} />
+                        <Route path="/feed" element={<Feed />} />
+                        <Route path="/messages" element={<Messages />} />
+                        <Route path="/chat" element={<Chat />} />
                     </Route>
 
                 </Routes>

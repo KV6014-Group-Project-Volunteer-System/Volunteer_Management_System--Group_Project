@@ -37,7 +37,13 @@ export default function Menu() {
     }, [navigate]);
 
     return (
-        <div>
+        <div className="mt-10 grid grid-cols-1 gap-y-6 px-4 sm:grid-cols-2 sm:gap-x-8 sm:px-6 lg:px-8">
+            <Link to="/account">
+                <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+                    Account
+                </button>
+            </ Link>
+            {/* Could just remove the settings page if we already have accessibility and notification preferences as they pretty much over what we need*/}
             <Link to="/account/settings">
                 <button type="button" className="sm:col-span-2 flex w-full justify-center rounded-md bg-black px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-green-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
                     Account

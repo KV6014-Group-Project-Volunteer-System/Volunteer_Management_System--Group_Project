@@ -12,6 +12,7 @@
   "dependencies": {
     "@dataconnect/generated": "file:src/dataconnect-generated",
     "@heroicons/react": "^2.2.0",
+    "@lordicon/element": "^2.0.1",
     "@tailwindcss/vite": "^4.1.17",
     "firebase": "^12.5.0",
     "libphonenumber-js": "^1.12.28",

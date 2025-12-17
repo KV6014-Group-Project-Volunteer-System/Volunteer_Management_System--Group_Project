@@ -19,7 +19,7 @@ export default function Comments() {
 
   return (
     <>
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="h-[calc(100vh-208px)] bg-white flex flex-col">
 
       {/* Header */}
       <div className="flex items-center p-4">
@@ -30,7 +30,7 @@ export default function Comments() {
 
 
         {/* title */}
-        <div className="flex-1 text-center">
+        <div className="flex text-center">
           <h1 className="text-lg font-semibold">Comments</h1>
         </div>
 

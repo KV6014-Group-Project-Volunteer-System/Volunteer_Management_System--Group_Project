@@ -21,20 +21,7 @@ export default function CreatePost() {
     <div className="min-h-screen bg-white flex flex-col">
 
       {/* Header */}
-      <div className="flex items-center p-4">
-        {/* Back arrow */}
-        <div className="text-2xl cursor-pointer p-1 mr-4 hover:text-green-400 transition" onClick={() => navigate(-1)}>
-          ←
-        </div>
-
-        {/* Title centered */}
-        <div className="flex-1 text-center">
-          <h1 className="text-lg font-semibold">Create Post</h1>
-        </div>
-
-        {/* Spacer */}
-        <div className="w-8"></div>
-      </div>
+      <div className="flex items-center p-4"/>
 
       {/* PAGE CONTENT */}
       <div className="p-4 flex flex-col gap-5">

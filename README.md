@@ -13,12 +13,12 @@ Table of Contents:
 2. [Folder Breakdown](#Folder-Breakdown)
 3. [Setting up the Project](#Setting-up-the-Project)
 4. [Developing and Working on either end of the Stack](#Developing-and-Working-on-either-end-of-the-Stack) <br>
-4.1. [Frontend](##Frontend) <br>
-4.2. [Backend](##Backend)
+4.1. [Frontend](#Frontend) <br>
+4.2. [Backend](#Backend)
 5. [Useful Commands](#Useful-Commands) <br>
-5.1. [React](##React) <br>
-5.2. [Firebase-related](##Firebase-related) <br>
-5.2.1. [Best Command](###Best-Command) <br>
+5.1. [React](#React) <br>
+5.2. [Firebase-related](#Firebase-related) <br>
+5.2.1. [Best Command](#Best-Command) <br>
    
    
 

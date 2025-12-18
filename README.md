@@ -19,10 +19,8 @@ Table of Contents:
 5.1. [React](#React) <br>
 5.2. [Firebase-related](#Firebase-related) <br>
 5.2.1. [Best-One](#Best-One) <br>
+6. [To Do](#To-Do)  
    
-   
-
-
 # Pre-requisites
 Before being able to run the code within this repository, you're going to need to first download the NodeJS package manager provided you haven't got it installed already. Both Firebase and React manage their lists dependencies using JavaScript package files (in JSON) and so Node is required to run and install them.
 

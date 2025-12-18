@@ -18,7 +18,7 @@ Table of Contents:
 5. [Useful Commands](#Useful-Commands) <br>
 5.1. [React](#React) <br>
 5.2. [Firebase-related](#Firebase-related) <br>
-5.2.1. [Best Command](#Best-One) <br>
+5.2.1. [Best-One](#Best-One) <br>
    
    
 

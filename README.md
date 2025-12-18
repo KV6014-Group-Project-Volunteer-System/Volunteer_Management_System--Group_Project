@@ -8,7 +8,7 @@ Links to Firebase Console Dashboard (access is only permitted to team member's p
 * __Data Connect__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/dataconnect/locations/europe-west2/services/volunteer-management-sys-36160-service/schema
 * __Cloud Functions__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/functions
 
-Table of Contents:
+# Table of Contents:
 1. [Pre-requisites](#Pre-requisites)
 2. [Folder Breakdown](#Folder-Breakdown)
 3. [Setting up the Project](#Setting-up-the-Project)

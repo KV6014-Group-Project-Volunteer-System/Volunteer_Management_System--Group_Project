@@ -1,3 +1,4 @@
+# Links
 Links To Deployed Website (accessible to anyone): 
 * https://volunteer-management-sys-36160.web.app/
 * https://volunteer-management-sys-36160.firebaseapp.com/ 
@@ -6,6 +7,21 @@ Links to Firebase Console Dashboard (access is only permitted to team member's p
 * __Firebase Console__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/overview
 * __Data Connect__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/dataconnect/locations/europe-west2/services/volunteer-management-sys-36160-service/schema
 * __Cloud Functions__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/functions
+
+Table of Contents:
+1. [Pre-requisites](#Pre-requisites)
+2. [Folder Breakdown](#Folder-Breakdown)
+3. [Setting up the Project](#Setting-up-the-Project)
+4. [Developing and Working on either end of the Stack](#Developing-and-Working-on-either-end-of-the-Stack) <br>
+4.1. [Frontend](##Frontend) <br>
+4.2. [Backend](##Backend)
+5. [Useful Commands](#Useful-Commands) <br>
+5.1. [React](##React) <br>
+5.2. [Firebase-related](##Firebase-related) <br>
+5.2.1. [Best Command](###Best-Command) <br>
+   
+   
+
 
 # Pre-requisites
 Before being able to run the code within this repository, you're going to need to first download the NodeJS package manager provided you haven't got it installed already. Both Firebase and React manage their lists dependencies using JavaScript package files (in JSON) and so Node is required to run and install them.

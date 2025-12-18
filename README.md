@@ -1,3 +1,12 @@
+Links To Deployed Website (accessible to anyone): 
+* https://volunteer-management-sys-36160.web.app/
+* https://volunteer-management-sys-36160.firebaseapp.com/ 
+
+Links to Firebase Console Dashboard (access is only permitted to team member's personal emails):
+* __Firebase Console__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/overview
+* __Data Connect__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/dataconnect/locations/europe-west2/services/volunteer-management-sys-36160-service/schema
+* __Cloud Functions__: https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/functions
+
 # Pre-requisites
 Before being able to run the code within this repository, you're going to need to first download the NodeJS package manager provided you haven't got it installed already. Both Firebase and React manage their lists dependencies using JavaScript package files (in JSON) and so Node is required to run and install them.
 
@@ -69,8 +78,4 @@ Folder: /volunteer_management_system/
 
 
 # To Do
-* Add more pages to frontend
-* Set up frontend URL routing
-* Do CSS for the pages
-
-https://console.firebase.google.com/u/0/project/volunteer-management-sys-36160/dataconnect/locations/europe-west2/services/volunteer-management-sys-36160-service/schema
+* We are finished
